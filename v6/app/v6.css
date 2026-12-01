@@ -225,7 +225,7 @@ html[data-style="signature"] {
 
 /* ----------------------------------------------------------- hero --- */
 
-.hx { background: #fff; padding-top: clamp(4rem, 9vw, 7rem); text-align: center; }
+.hx { background: #fff; padding-block: clamp(4rem, 9vw, 7rem) var(--v6-rhythm); text-align: center; }
 .hx-copy { display: flex; flex-direction: column; align-items: center; }
 .hx-h1 {
   max-width: 14ch;
@@ -336,7 +336,7 @@ html[data-style="signature"] {
 .wx-head { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; text-align: center; }
 .wx-more { color: var(--v6-navy); }
 .wx-grid {
-  margin: 2.75rem auto 0;
+  margin: 3rem auto 0;
   max-width: 52rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -347,9 +347,10 @@ html[data-style="signature"] {
   display: block;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 20px;
   background: var(--v6-navy);
   color: #fff;
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 300ms;
 }
 .wx-tile img {
   position: absolute;
@@ -359,34 +360,115 @@ html[data-style="signature"] {
   object-fit: cover;
   transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+/* A quiet wash, only behind the words. */
 .wx-tile::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(8, 24, 60, 0.88) 0%, rgba(8, 24, 60, 0.35) 45%, rgba(8, 24, 60, 0) 70%);
+  background: linear-gradient(to top, rgba(8, 24, 60, 0.82) 0%, rgba(8, 24, 60, 0.28) 38%, rgba(8, 24, 60, 0) 60%);
 }
-.wx-tile:hover img { transform: scale(1.03); }
+.wx-tile:hover img { transform: scale(1.04); }
 .wx-text {
   position: absolute;
   z-index: 1;
-  left: clamp(1rem, 3vw, 1.75rem);
-  right: clamp(1rem, 3vw, 1.75rem);
-  bottom: clamp(1rem, 3vw, 1.75rem);
+  left: clamp(1.1rem, 3vw, 1.75rem);
+  right: clamp(1.1rem, 3vw, 1.75rem);
+  bottom: clamp(1.1rem, 3vw, 1.75rem);
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.35rem;
 }
 .wx-name { font-size: clamp(20px, 0.9rem + 1.2vw, 30px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; }
 .wx-line { font-size: 15px; line-height: 1.4; color: rgba(255, 255, 255, 0.85); }
+.wx-arrow {
+  position: absolute;
+  z-index: 1;
+  top: clamp(0.9rem, 2.4vw, 1.25rem);
+  right: clamp(0.9rem, 2.4vw, 1.25rem);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), background 300ms;
+}
+.wx-tile:hover .wx-arrow { transform: translateX(2px); background: var(--v6-accent); color: var(--v6-accent-ink); }
+
+/* The icons preview: drawn marks on clean cards instead of photographs. */
+.wx-icons .wx-tile {
+  background: var(--v6-light-bg);
+  color: #0b1a33;
+  box-shadow: inset 0 0 0 1px rgba(16, 61, 145, 0.1);
+}
+.wx-icons .wx-tile::after { content: none; }
+.wx-icons .wx-tile:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(16, 61, 145, 0.25), 0 18px 40px -20px rgba(16, 61, 145, 0.45); }
+.wx-icon {
+  position: absolute;
+  top: clamp(1.1rem, 3vw, 1.75rem);
+  left: clamp(1.1rem, 3vw, 1.75rem);
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 2.2rem + 3vw, 4.5rem);
+  height: clamp(3rem, 2.2rem + 3vw, 4.5rem);
+  border-radius: 16px;
+  background: var(--v6-navy);
+  color: #fff;
+}
+.wx-icon svg { width: 52%; height: 52%; }
+.wx-icons .wx-line { color: #4a5562; }
+.wx-icons .wx-arrow { background: rgba(16, 61, 145, 0.08); color: var(--v6-navy); backdrop-filter: none; }
+
 @media (max-width: 519px) {
   .wx-grid { gap: 0.6rem; }
-  .wx-tile { border-radius: 12px; }
+  .wx-tile { border-radius: 14px; }
   .wx-line { display: none; }
+  .wx-arrow { width: 1.9rem; height: 1.9rem; }
 }
 
 .tx :focus-visible,
 .wx-tile:focus-visible { outline-color: var(--v6-focus-dark); }
 .wx-tile:focus-visible { outline: 3px solid var(--v6-accent); outline-offset: 3px; }
+
+/* ----------------------------------------------------- homepage FAQ --- */
+
+/* The FAQ keeps its markup and data; here it joins the page: one
+   centred column, the section headline type, larger questions. */
+.fx > section { background: var(--v6-light-bg); color: #0b1a33; }
+.fx .o-band-in {
+  grid-template-columns: minmax(0, 1fr) !important;
+  max-width: 46rem;
+  gap: 2.75rem;
+  padding-top: var(--v6-rhythm) !important;
+  padding-bottom: var(--v6-rhythm) !important;
+}
+.fx h2 {
+  margin-inline: auto;
+  max-width: 16ch;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.fx h2 > span { display: inline; }
+.fx h2 > span + span::before { content: " "; }
+.fx h2 + p { margin: 0.9rem auto 0; max-width: 36ch; text-align: center; font-size: 17px; color: #4a5562; }
+.fx .o-faq { margin-right: 0; border-top-color: rgba(16, 61, 145, 0.14); }
+.fx .o-faq-item { border-bottom-color: rgba(16, 61, 145, 0.14); }
+.fx .o-faq-item button { grid-template-columns: 2.4rem minmax(0, 1fr) 1.6rem; min-height: 64px; padding: 1.1rem 0; }
+.fx .o-faq-q { font-size: 17px; color: inherit; }
+.fx .o-faq-n { font-size: 11px; }
+.fx .o-faq-a p { padding: 0 2.2rem 1.4rem 3rem; font-size: 15.5px; line-height: 1.6; }
+.fx .o-faq-item[data-on] .o-faq-mark { color: var(--v6-navy); }
+@media (max-width: 519px) {
+  .fx .o-faq-item button { grid-template-columns: 1.8rem minmax(0, 1fr) 1.4rem; }
+  .fx .o-faq-q { font-size: 15.5px; }
+  .fx .o-faq-a p { padding: 0 0 1.2rem 2.4rem; }
+}
 
 /* ------------------------------------------------------ inner pages --- */
 
@@ -550,3 +632,18 @@ html[data-style="signature"] .wx-tile { border-radius: 6px; outline: 1px solid v
 html[data-style="signature"] .wx-name { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 1.2rem + 1.6vw, 40px); letter-spacing: 0.01em; }
 html[data-style="signature"] .hx :focus-visible,
 html[data-style="signature"] .wx :focus-visible { outline-color: var(--v6-focus-dark); }
+
+/* Icons preview and FAQ on the darker styles. */
+html[data-style="blue"] .wx-icons .wx-tile,
+html[data-style="signature"] .wx-icons .wx-tile {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px var(--v6-navy-rule);
+}
+html[data-style="blue"] .wx-icons .wx-line,
+html[data-style="signature"] .wx-icons .wx-line { color: rgba(255, 255, 255, 0.75); }
+html[data-style="blue"] .wx-icon { background: #fff; color: var(--v6-navy); }
+html[data-style="signature"] .wx-icon { background: var(--v6-accent); color: #0b2350; border-radius: 6px; }
+html[data-style="blue"] .wx-icons .wx-arrow,
+html[data-style="signature"] .wx-icons .wx-arrow { background: rgba(255, 255, 255, 0.12); color: #fff; }
+html[data-style="signature"] .fx h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.005em; line-height: 0.92; font-size: clamp(2.8rem, 2rem + 3vw, 4.4rem); }

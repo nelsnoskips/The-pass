@@ -16,10 +16,14 @@ const base = process.env.MOCK_BASE ?? "";
     ORRAVAN_STYLE picks one at build time; the default is blue. */
 const style = process.env.ORRAVAN_STYLE ?? "blue";
 
+/** ORRAVAN_TILES=icons swaps the four photograph squares under
+    "Intelligence, applied" for drawn icons (Nelson, 1 Dec). */
+const tiles = process.env.ORRAVAN_TILES ?? "photos";
+
 const nextConfig: NextConfig = {
   output: "export",
   basePath: base,
-  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_ORRAVAN_STYLE: style },
+  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_ORRAVAN_STYLE: style, NEXT_PUBLIC_ORRAVAN_TILES: tiles },
   // The repo's root lockfile makes Next infer the workspace root one
   // level up, which drags the studio app's middleware into this build.
   turbopack: { root: path.join(__dirname) },

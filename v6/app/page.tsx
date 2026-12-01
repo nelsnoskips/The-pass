@@ -1,7 +1,7 @@
 import { Footer, TopBar } from "@/components/chrome";
 import { Faq } from "@/components/faq";
 import { Assist } from "@/components/assist";
-import { Hero, Timeline, Work } from "@/components/home6";
+import { FaqFrame, Hero, Timeline, Work } from "@/components/home6";
 
 /**
  * The homepage, round 4 (Alex and Nelson, 1 Dec): hero, a short stacked
@@ -18,7 +18,9 @@ export default function Home() {
         <Work />
         {/* The FAQ stays on every version: real question-and-answer text
             plus FAQPage data, for AI search (Nelson, 1 Dec). */}
-        <Faq />
+        <FaqFrame>
+          <Faq />
+        </FaqFrame>
       </main>
       <Footer />
       <Assist />

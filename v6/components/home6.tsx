@@ -111,14 +111,63 @@ export function Timeline() {
 /* ------------------------------------------- intelligence, applied --- */
 
 /** Alex's four squares: Retrofit, Automation, Service, Maintenance.
-    One photograph and one short line each; the page behind it has the
-    rest. */
-const WORK: Record<string, { slot: string; line: string }> = {
-  Retrofit: { slot: "service-hvac", line: "More from the building you have." },
-  Automation: { slot: "service-automation", line: "Controls that know what is running." },
-  Service: { slot: "decision-field", line: "People who know your building." },
-  Maintenance: { slot: "service-monitoring", line: "Small problems, caught early." },
+    One picture (or, on the icons preview, one drawn icon) and one short
+    line each; the page behind it has the rest. */
+const WORK: Record<string, { slot: string; line: string; icon: React.ReactNode }> = {
+  Retrofit: {
+    slot: "service-hvac",
+    line: "More from the building you have.",
+    // a fan in its housing
+    icon: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="4" />
+        <circle cx="12" cy="12" r="1.2" />
+        <path d="M12 10.8c-.4-2.6.6-4.6 2.8-5 M13.1 12.6c2.4 1 3.5 3 2.6 5 M10.9 12.6c-2 1.6-4.3 1.6-5.6-.2" />
+      </>
+    ),
+  },
+  Automation: {
+    slot: "service-automation",
+    line: "Controls that know what is running.",
+    // a controller chip
+    icon: (
+      <>
+        <rect x="6" y="6" width="12" height="12" rx="2" />
+        <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+        <path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3" />
+      </>
+    ),
+  },
+  Service: {
+    slot: "decision-field",
+    line: "People who know your building.",
+    // a wrench
+    icon: <path d="M15.5 3.5a5 5 0 0 0-4.8 6.6L3.9 16.9a2 2 0 0 0 2.8 2.8l6.8-6.8a5 5 0 0 0 6.6-4.8l-2.9 2.9-2.6-.7-.7-2.6z" />,
+  },
+  Maintenance: {
+    slot: "service-monitoring",
+    line: "Small problems, caught early.",
+    // a calendar with a tick
+    icon: (
+      <>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+        <path d="M8 3v4M16 3v4M3.5 10h17M9 15.2l2 2 4-4" />
+      </>
+    ),
+  },
 };
+
+const ICONS = process.env.NEXT_PUBLIC_ORRAVAN_TILES === "icons";
+
+function Arrow() {
+  return (
+    <span className="wx-arrow" aria-hidden>
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 8h10M9 4l4 4-4 4" />
+      </svg>
+    </span>
+  );
+}
 
 export function Work() {
   return (
@@ -132,15 +181,24 @@ export function Work() {
             Explore services
           </a>
         </header>
-        <ul className="wx-grid">
+        <ul className={`wx-grid${ICONS ? " wx-icons" : ""}`}>
           {PILLARS.map((p) => {
             const w = WORK[p.name];
             const photo = IMAGES[w.slot];
             return (
               <li key={p.name}>
                 <a href={asset(p.href)} className="wx-tile">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset(photo.src)} alt="" loading="lazy" />
+                  {ICONS ? (
+                    <span className="wx-icon" aria-hidden>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        {w.icon}
+                      </svg>
+                    </span>
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={asset(photo.src)} alt="" loading="lazy" />
+                  )}
+                  <Arrow />
                   <span className="wx-text">
                     <span className="wx-name">{p.name}</span>
                     <span className="wx-line">{w.line}</span>
@@ -153,4 +211,13 @@ export function Work() {
       </div>
     </section>
   );
+}
+
+/* ------------------------------------------------------------ FAQ --- */
+
+/** The FAQ keeps its own markup and FAQPage data (components/faq.tsx);
+    on the homepage it sits in this wrapper so it reads as part of the
+    same page: one centred column, the same headline type. */
+export function FaqFrame({ children }: { children: React.ReactNode }) {
+  return <div className="fx">{children}</div>;
 }
