@@ -137,7 +137,7 @@ export function Team() {
               {TEAM.primary}
             </a>
             <a
-              href="#close"
+              href={asset("/team#careers")}
               className="inline-flex min-h-[44px] items-center border border-ink/30 px-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:bg-ink/5"
             >
               {TEAM.secondary}
