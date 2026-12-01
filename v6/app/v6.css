@@ -686,7 +686,7 @@ html[data-style="signature"] .fx h2 { text-transform: uppercase; font-family: va
 .sx-item + .sx-item { border-left: 1px solid rgba(16, 61, 145, 0.14); }
 .sx-value {
   white-space: nowrap;
-  font-size: clamp(1.6rem, 0.9rem + 2.6vw, 3.4rem);
+  font-size: clamp(1.6rem, 0.9rem + 2.2vw, 2.8rem);
   font-weight: 650;
   letter-spacing: -0.035em;
   line-height: 1;
@@ -712,6 +712,8 @@ html[data-motion="on"] .hx { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
       animation-range: entry 60% cover 50%;
     }
     html[data-motion="on"] .hx-media img { border-radius: 0; max-height: 82vh; }
+    /* Blue hero: the photo opens edge to edge, so no navy band under it. */
+    html[data-style="blue"][data-motion="on"] .hx { padding-bottom: 0; }
     @keyframes v6-open {
       from { clip-path: inset(0 max(var(--v6-gutter), calc((100% - var(--v6-max)) / 2 + var(--v6-gutter))) round 18px); }
       to { clip-path: inset(0 0 round 0); }
