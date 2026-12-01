@@ -20,7 +20,7 @@ export function Hero() {
     <section className="v6-sec v6-hero" aria-labelledby="v6-hero-h">
       <div className="v6-wrap v6-hero-in">
         <div className="v6-hero-copy">
-          <p className="v6-meta">Commercial mechanical and HVAC, since 2014</p>
+          <p className="v6-meta">Commercial mechanical and HVAC</p>
           <h1 id="v6-hero-h" className="v6-h1">
             {ENTRANCE.headA} {ENTRANCE.headB}
           </h1>

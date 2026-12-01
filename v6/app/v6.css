@@ -382,7 +382,7 @@ html[data-style="signature"] .v6-h2 {
   letter-spacing: 0.005em;
   line-height: 0.92;
 }
-html[data-style="signature"] .v6-h1 { font-size: clamp(3.4rem, 2.4rem + 4.4vw, 6.4rem); max-width: 14ch; }
+html[data-style="signature"] .v6-h1 { font-size: clamp(3.2rem, 2.4rem + 3.4vw, 5.4rem); max-width: 16ch; }
 html[data-style="signature"] .v6-h2 { font-size: clamp(2.4rem, 1.9rem + 2.2vw, 3.6rem); }
 html[data-style="signature"] .v6-meta,
 html[data-style="signature"] .v6-phone { color: rgba(255, 255, 255, 0.72); }
