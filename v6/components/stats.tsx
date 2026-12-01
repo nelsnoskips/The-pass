@@ -26,7 +26,13 @@ function Count({ value, from }: { value: number; from: number }) {
     let raf = 0;
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        // Already scrolled past (a jump to a later section): show the number.
+        if (entry.boundingClientRect.bottom < 0) {
+          io.disconnect();
+          node.textContent = String(value);
+          return;
+        }
+        if (entry.intersectionRatio < 0.5) return;
         io.disconnect();
         const start = performance.now();
         const run = (t: number) => {
@@ -37,7 +43,7 @@ function Count({ value, from }: { value: number; from: number }) {
         };
         raf = requestAnimationFrame(run);
       },
-      { threshold: 0.5 },
+      { threshold: [0, 0.5] },
     );
     io.observe(node);
     return () => {

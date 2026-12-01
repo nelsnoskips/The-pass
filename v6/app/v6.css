@@ -784,7 +784,7 @@ html[data-motion="on"] .hx { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
   gap: 0.3rem;
 }
 .tr-year { font-size: clamp(1.5rem, 1rem + 1.2vw, 2.1rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1; }
-.tr-title { font-size: 13.5px; font-weight: 600; line-height: 1.3; color: rgba(255, 255, 255, 0.9); }
+.tr-title { min-height: 2.6em; font-size: 13.5px; font-weight: 600; line-height: 1.3; color: rgba(255, 255, 255, 0.9); }
 .tr-marks {
   position: absolute;
   inset: 0 0 38% 0;
@@ -823,7 +823,7 @@ html[data-motion="on"] .hx { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
   .tr-card { aspect-ratio: 4 / 5; }
   .tr-card:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
   .tr-year { font-size: 1.9rem; }
-  .tr-title { font-size: 14px; }
+  .tr-title { min-height: 0; font-size: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
