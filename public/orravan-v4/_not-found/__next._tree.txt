@@ -1,0 +1,2 @@
+:HL["/orravan-v4/_next/static/chunks/3d233fb1b05ad0e5.css","style"]
+0:{"buildId":"F3ybEskheP5itANz5u_lI","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"/_not-found","paramType":null,"paramKey":"/_not-found","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
