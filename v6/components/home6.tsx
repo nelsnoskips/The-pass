@@ -121,8 +121,10 @@ const WORK: Record<string, { slot: string; line: string; icon: React.ReactNode }
     icon: (
       <>
         <rect x="3" y="3" width="18" height="18" rx="4" />
-        <circle cx="12" cy="12" r="1.2" />
-        <path d="M12 10.8c-.4-2.6.6-4.6 2.8-5 M13.1 12.6c2.4 1 3.5 3 2.6 5 M10.9 12.6c-2 1.6-4.3 1.6-5.6-.2" />
+        {[0, 120, 240].map((r) => (
+          <path key={r} transform={`rotate(${r} 12 12)`} d="M12 12c-.2-2.6.9-4.9 2.9-5.3 1.4-.3 2.2.9 1.4 2.2-.9 1.5-2.4 2.4-4.3 3.1" />
+        ))}
+        <circle cx="12" cy="12" r="1" />
       </>
     ),
   },
