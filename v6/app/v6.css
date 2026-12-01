@@ -1,0 +1,400 @@
+/* ======================================================================
+   Round 4 (Alex, 1 Dec): simpler, narrower, modern.
+
+   One column for the whole site (64rem, 1.5rem gutters), body copy
+   under 65 characters, one navy for the opening sections, one accent
+   for every primary button. The same markup ships three ways; the
+   build sets html[data-style] to light, blue or signature.
+   ====================================================================== */
+
+:root {
+  --v6-max: 64rem;
+  --v6-gutter: 1.5rem;
+  --v6-rhythm: clamp(4rem, 8vw, 7rem);
+
+  /* The one navy. Hero, timeline and pillars all draw from this, in
+     every style, so the blues match from the top of the page down. */
+  --v6-navy: #103d91;
+  --v6-navy-rule: rgba(255, 255, 255, 0.16);
+  --v6-light-bg: #f5f8fb;
+
+  /* Accent per style; defaults are blue's. Ink is the text on it. */
+  --v6-accent: #f59e0b;
+  --v6-accent-hover: #d97706;
+  --v6-accent-ink: #0b2350;
+  --v6-focus: #103d91;
+  --v6-focus-dark: #ffc72c;
+
+  /* Inner pages share the narrower rhythm. */
+  --band-y: clamp(3rem, 6vw, 5.5rem);
+  --bar-h: 64px;
+}
+
+html[data-style="light"] {
+  --v6-accent: #c2410c;
+  --v6-accent-hover: #9a3412;
+  --v6-accent-ink: #ffffff;
+}
+html[data-style="signature"] {
+  --v6-accent: #ffc72c;
+  --v6-accent-hover: #f2b705;
+  --v6-accent-ink: #0b2350;
+}
+
+/* ---------------------------------------------------------- frame --- */
+
+.v6-wrap {
+  width: 100%;
+  max-width: var(--v6-max);
+  margin-inline: auto;
+  padding-inline: var(--v6-gutter);
+}
+
+/* Every inner-page band now sits in the same column, with a fixed
+   heading column instead of a fifth of the viewport. */
+.o-band-in {
+  max-width: var(--v6-max);
+  margin-inline: auto;
+  padding-left: var(--v6-gutter) !important;
+  padding-right: var(--v6-gutter) !important;
+}
+@media (min-width: 1024px) {
+  .o-band-in {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+.o-band-in > * { min-width: 0; }
+
+.o-below-bar { padding-top: var(--bar-h) !important; }
+
+:focus-visible {
+  outline: 3px solid var(--v6-focus);
+  outline-offset: 3px;
+}
+
+/* ----------------------------------------------------------- bar --- */
+
+.v6-bar {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #e3e7ec;
+  backdrop-filter: saturate(1.2) blur(8px);
+}
+.v6-nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: #2b3440;
+  transition: color 160ms;
+}
+.v6-nav-link:hover { color: var(--v6-navy); }
+
+/* ------------------------------------------------------- buttons --- */
+
+.v6-btn,
+.o-btn,
+.o-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: 6px;
+  background: var(--v6-accent) !important;
+  color: var(--v6-accent-ink) !important;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none !important;
+  transition: background-color 160ms;
+}
+.v6-btn:hover,
+.o-btn:hover,
+.o-btn-solid:hover { background: var(--v6-accent-hover) !important; }
+.v6-btn-sm { min-height: 40px; padding: 0 1rem; font-size: 14px; }
+
+.v6-btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 6px;
+  border: 1.5px solid currentColor;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--v6-navy);
+  transition: background-color 160ms;
+}
+.v6-btn-line:hover { background: rgba(16, 61, 145, 0.06); }
+
+.v6-link {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* ----------------------------------------------------------- type --- */
+
+.v6-sec { padding-block: var(--v6-rhythm); }
+
+.v6-meta {
+  font-family: var(--font-technical);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: #5b6672;
+}
+.v6-h1 {
+  margin-top: 1rem;
+  max-width: 18ch;
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 2.17rem + 1.57vw, 3.4rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.v6-h2 {
+  max-width: 20ch;
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 1.6rem + 1.2vw, 2.6rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.v6-lede {
+  margin-top: 1.25rem;
+  max-width: 60ch;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #3a4450;
+}
+.v6-body {
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.v6-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.v6-phone { margin-top: 1.25rem; font-size: 15px; color: #5b6672; }
+.v6-phone a { font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ----------------------------------------------------------- hero --- */
+
+.v6-hero { background: #fff; }
+.v6-hero-in { display: grid; gap: 3rem; align-items: center; }
+.v6-hero-fig img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+@media (min-width: 900px) {
+  .v6-hero-in { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+
+/* The one motion moment: the hero copy settles in once, on load. */
+@keyframes v6-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.v6-hero-copy { animation: v6-rise 640ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .v6-hero-copy { animation: none; }
+}
+
+/* ------------------------------------------------------- timeline --- */
+
+.v6-tl { background: var(--v6-navy); color: #fff; }
+.v6-tl-in { max-width: 44rem; }
+.v6-tl .v6-body { margin-top: 1rem; color: rgba(255, 255, 255, 0.78); }
+.v6-tl-list { margin-top: 2.5rem; border-top: 1px solid var(--v6-navy-rule); }
+.v6-tl-row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.25rem 1.25rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--v6-navy-rule);
+}
+.v6-tl-year {
+  font-family: var(--font-technical);
+  font-size: 14px;
+  font-weight: 600;
+  padding-top: 2px;
+  color: rgba(255, 255, 255, 0.9);
+}
+.v6-tl-title { font-size: 17px; font-weight: 600; line-height: 1.35; }
+.v6-tl-line { margin-top: 0.3rem; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.74); max-width: 52ch; }
+.v6-tl-photo {
+  grid-column: 2;
+  width: 100%;
+  max-width: 14rem;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+}
+@media (min-width: 640px) {
+  .v6-tl-row { grid-template-columns: 4.5rem minmax(0, 1fr) 7.5rem; }
+  .v6-tl-photo { grid-column: 3; grid-row: 1; margin-top: 0; aspect-ratio: 4 / 3; }
+}
+.v6-tl .v6-link { margin-top: 2rem; color: #fff; }
+
+.v6-badges { margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.v6-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.8rem 0.4rem 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+}
+.v6-badge-mark {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--v6-navy);
+  font-family: var(--font-technical);
+  font-size: 12px;
+  font-weight: 600;
+}
+.v6-badge-name { font-size: 13px; color: rgba(255, 255, 255, 0.9); }
+
+/* -------------------------------------------------------- pillars --- */
+
+.v6-pillars { background: var(--v6-light-bg); padding-block: clamp(3rem, 6vw, 5rem); }
+.v6-pillar-list { display: grid; gap: 2rem; }
+@media (min-width: 640px) { .v6-pillar-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .v6-pillar-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.v6-pillar-n { font-family: var(--font-technical); font-size: 13px; color: var(--v6-navy); }
+.v6-pillar-name { margin-top: 0.4rem; font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
+.v6-pillar-detail { margin-top: 0.4rem; font-size: 15px; line-height: 1.55; color: #4a5562; }
+
+/* ------------------------------------------------------- services --- */
+
+.v6-services { background: #fff; }
+.v6-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.v6-service-grid { margin-top: 2.5rem; display: grid; gap: 2.5rem 2rem; }
+@media (min-width: 640px) { .v6-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.v6-service img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.v6-service-name { margin-top: 1rem; font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
+.v6-service-name a { color: inherit; }
+.v6-service-name a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.v6-service-detail { margin-top: 0.3rem; font-size: 15px; color: #4a5562; }
+
+/* ------------------------------------------------------ inner pages --- */
+
+.o-faq, #faq .o-band-in > * { max-width: 100%; }
+.v6-foot-h {
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* ======================================================================
+   light: white and pale grey, the photo inset beside the headline, navy
+   only behind the timeline. Burnt-orange buttons, white text (5.2:1).
+   ====================================================================== */
+
+/* (The defaults above are already this layout; only the accent differs.) */
+
+/* ======================================================================
+   blue: the first three sections in one navy, centred, buttoned up.
+   Amber buttons with navy text (6.8:1), white outline as the second.
+   ====================================================================== */
+
+html[data-style="blue"] .v6-hero,
+html[data-style="blue"] .v6-pillars {
+  background: var(--v6-navy);
+  color: #fff;
+}
+html[data-style="blue"] .v6-hero { padding-bottom: clamp(3rem, 6vw, 5rem); }
+html[data-style="blue"] .v6-hero-in { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+html[data-style="blue"] .v6-hero-copy { max-width: 48rem; display: flex; flex-direction: column; align-items: center; }
+html[data-style="blue"] .v6-hero-fig { display: none; }
+html[data-style="blue"] .v6-meta { color: rgba(255, 255, 255, 0.72); }
+html[data-style="blue"] .v6-lede { color: rgba(255, 255, 255, 0.82); }
+html[data-style="blue"] .v6-actions { justify-content: center; }
+html[data-style="blue"] .v6-phone { color: rgba(255, 255, 255, 0.72); }
+html[data-style="blue"] .v6-hero .v6-btn-line { color: #fff; }
+html[data-style="blue"] .v6-hero .v6-btn-line:hover { background: rgba(255, 255, 255, 0.08); }
+html[data-style="blue"] .v6-tl { border-top: 1px solid var(--v6-navy-rule); }
+html[data-style="blue"] .v6-tl-head { text-align: center; display: flex; flex-direction: column; align-items: center; }
+html[data-style="blue"] .v6-tl .v6-link { display: table; margin-inline: auto; }
+html[data-style="blue"] .v6-pillars { border-top: 1px solid var(--v6-navy-rule); }
+html[data-style="blue"] .v6-pillar-list { text-align: center; }
+html[data-style="blue"] .v6-pillar-n { color: var(--v6-accent); }
+html[data-style="blue"] .v6-pillar-detail { color: rgba(255, 255, 255, 0.76); }
+html[data-style="blue"] .v6-sec-head { flex-direction: column; align-items: center; text-align: center; }
+html[data-style="blue"] .v6-hero :focus-visible,
+html[data-style="blue"] .v6-tl :focus-visible,
+html[data-style="blue"] .v6-pillars :focus-visible { outline-color: var(--v6-focus-dark); }
+
+/* ======================================================================
+   signature: our own. The same navy under a faint blueprint grid, the
+   oversized Bebas headline, Plex Mono years, safety-yellow buttons with
+   navy text (9:1), and one yellow rule.
+   ====================================================================== */
+
+html[data-style="signature"] .v6-hero,
+html[data-style="signature"] .v6-tl,
+html[data-style="signature"] .v6-pillars {
+  color: #fff;
+  background-color: var(--v6-navy);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+html[data-style="signature"] .v6-tl,
+html[data-style="signature"] .v6-pillars { border-top: 1px solid var(--v6-navy-rule); }
+html[data-style="signature"] .v6-hero-copy::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 4px;
+  background: var(--v6-accent);
+  margin-bottom: 1.5rem;
+}
+html[data-style="signature"] .v6-h1,
+html[data-style="signature"] .v6-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 0.92;
+}
+html[data-style="signature"] .v6-h1 { font-size: clamp(3.4rem, 2.4rem + 4.4vw, 6.4rem); max-width: 14ch; }
+html[data-style="signature"] .v6-h2 { font-size: clamp(2.4rem, 1.9rem + 2.2vw, 3.6rem); }
+html[data-style="signature"] .v6-meta,
+html[data-style="signature"] .v6-phone { color: rgba(255, 255, 255, 0.72); }
+html[data-style="signature"] .v6-lede { color: rgba(255, 255, 255, 0.82); }
+html[data-style="signature"] .v6-hero .v6-btn-line { color: #fff; }
+html[data-style="signature"] .v6-hero .v6-btn-line:hover { background: rgba(255, 255, 255, 0.08); }
+html[data-style="signature"] .v6-hero-fig img { border-radius: 4px; outline: 1px solid var(--v6-navy-rule); outline-offset: 8px; }
+html[data-style="signature"] .v6-tl-year,
+html[data-style="signature"] .v6-pillar-n { color: var(--v6-accent); }
+html[data-style="signature"] .v6-pillar-detail { color: rgba(255, 255, 255, 0.76); }
+html[data-style="signature"] .v6-pillar-name { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: 0.01em; }
+html[data-style="signature"] .v6-service-name { font-family: var(--font-sans); }
+html[data-style="signature"] .v6-hero :focus-visible,
+html[data-style="signature"] .v6-tl :focus-visible,
+html[data-style="signature"] .v6-pillars :focus-visible { outline-color: var(--v6-focus-dark); }
