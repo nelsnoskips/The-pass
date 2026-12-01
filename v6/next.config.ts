@@ -24,10 +24,13 @@ const tiles = process.env.ORRAVAN_TILES ?? "photos";
     preview only for now (Nelson, 1 Dec). */
 const motion = process.env.ORRAVAN_MOTION ?? "off";
 
+/** ORRAVAN_TIMELINE=rail shows the history as swipeable photo cards. */
+const timeline = process.env.ORRAVAN_TIMELINE ?? "list";
+
 const nextConfig: NextConfig = {
   output: "export",
   basePath: base,
-  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_ORRAVAN_STYLE: style, NEXT_PUBLIC_ORRAVAN_TILES: tiles, NEXT_PUBLIC_ORRAVAN_MOTION: motion },
+  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_ORRAVAN_STYLE: style, NEXT_PUBLIC_ORRAVAN_TILES: tiles, NEXT_PUBLIC_ORRAVAN_MOTION: motion, NEXT_PUBLIC_ORRAVAN_TIMELINE: timeline },
   // The repo's root lockfile makes Next infer the workspace root one
   // level up, which drags the studio app's middleware into this build.
   turbopack: { root: path.join(__dirname) },

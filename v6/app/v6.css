@@ -734,3 +734,125 @@ html[data-motion="on"] .hx { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
     }
   }
 }
+
+/* ======================================================================
+   The history as swipeable photo cards (ORRAVAN_TIMELINE=rail).
+   ====================================================================== */
+
+.tr { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.tr-row {
+  --tr-edge: max(var(--v6-gutter), calc((100vw - var(--v6-max)) / 2 + var(--v6-gutter)));
+  margin-top: 3rem;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--tr-edge);
+  padding-inline: var(--tr-edge);
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+.tr-row::-webkit-scrollbar { display: none; }
+.tr-card {
+  position: relative;
+  flex: 0 0 clamp(15rem, 26vw, 19rem);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  scroll-snap-align: start;
+}
+.tr-card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tr-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 24, 60, 0.86) 0%, rgba(8, 24, 60, 0.3) 40%, rgba(8, 24, 60, 0) 65%);
+  pointer-events: none;
+}
+.tr-card-marks { background: linear-gradient(160deg, #1b4fae 0%, #0b2f73 100%); }
+.tr-card-marks::after { content: none; }
+.tr-text {
+  position: absolute;
+  z-index: 1;
+  left: 1.4rem;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.tr-year { font-size: clamp(2.4rem, 1.8rem + 1.6vw, 3.2rem); font-weight: 650; letter-spacing: -0.04em; line-height: 1; }
+.tr-title { font-size: 16px; font-weight: 600; line-height: 1.3; color: rgba(255, 255, 255, 0.9); }
+.tr-marks {
+  position: absolute;
+  inset: 0 0 35% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+.tr-mark {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--v6-navy);
+  font-family: var(--font-technical);
+  font-size: 17px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+}
+.tr-mark-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.tr-foot {
+  margin-top: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.tr-more { margin: 0; color: #fff; }
+.tr-arrows { display: flex; gap: 0.6rem; }
+.tr-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  transition: background 200ms, opacity 200ms;
+}
+.tr-arrow:hover:not(:disabled) { background: rgba(255, 255, 255, 0.26); }
+.tr-arrow:disabled { opacity: 0.35; cursor: default; }
+.tr :focus-visible { outline: 3px solid var(--v6-focus-dark); outline-offset: 3px; }
+@media (max-width: 519px) {
+  .tr-card { flex-basis: 72vw; border-radius: 16px; }
+  .tr-arrows { display: none; }
+  .tr-foot { justify-content: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html[data-motion="on"] .tr-row {
+      animation: v6-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
