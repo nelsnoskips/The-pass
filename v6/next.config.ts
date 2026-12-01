@@ -20,10 +20,14 @@ const style = process.env.ORRAVAN_STYLE ?? "blue";
     "Intelligence, applied" for drawn icons (Nelson, 1 Dec). */
 const tiles = process.env.ORRAVAN_TILES ?? "photos";
 
+/** ORRAVAN_MOTION=on adds the scroll motion and the number strip, on one
+    preview only for now (Nelson, 1 Dec). */
+const motion = process.env.ORRAVAN_MOTION ?? "off";
+
 const nextConfig: NextConfig = {
   output: "export",
   basePath: base,
-  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_ORRAVAN_STYLE: style, NEXT_PUBLIC_ORRAVAN_TILES: tiles },
+  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_ORRAVAN_STYLE: style, NEXT_PUBLIC_ORRAVAN_TILES: tiles, NEXT_PUBLIC_ORRAVAN_MOTION: motion },
   // The repo's root lockfile makes Next infer the workspace root one
   // level up, which drags the studio app's middleware into this build.
   turbopack: { root: path.join(__dirname) },

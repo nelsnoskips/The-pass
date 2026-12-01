@@ -660,3 +660,75 @@ html[data-style="signature"] .wx-icon { background: var(--v6-accent); color: #0b
 html[data-style="blue"] .wx-icons .wx-arrow,
 html[data-style="signature"] .wx-icons .wx-arrow { background: rgba(255, 255, 255, 0.12); color: #fff; }
 html[data-style="signature"] .fx h2 { text-transform: uppercase; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.005em; line-height: 0.92; font-size: clamp(2.8rem, 2rem + 3vw, 4.4rem); }
+
+/* ======================================================================
+   Motion preview (Nelson, 1 Dec: "try that on one"). Only when the build
+   sets html[data-motion="on"]. Scroll-linked where the browser supports
+   it, still and complete where it does not or motion is reduced.
+   ====================================================================== */
+
+/* The number strip under the hero. */
+.sx { background: #fff; padding-bottom: var(--v6-rhythm); }
+.sx-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(16, 61, 145, 0.14);
+}
+.sx-item {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 2rem 0.75rem 0;
+  text-align: center;
+}
+.sx-item + .sx-item { border-left: 1px solid rgba(16, 61, 145, 0.14); }
+.sx-value {
+  font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--v6-navy);
+  font-variant-numeric: tabular-nums;
+}
+.sx-label { font-size: 15px; color: #4a5562; }
+@media (max-width: 519px) {
+  .sx-item { padding-top: 1.5rem; }
+  .sx-value { font-size: 1.75rem; }
+  .sx-label { font-size: 12.5px; }
+}
+html[data-motion="on"] .hx { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The hero photograph opens out to the full width as it rises. */
+    html[data-motion="on"] .hx-media {
+      max-width: none;
+      padding-inline: 0;
+      animation: v6-open linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+    html[data-motion="on"] .hx-media img { border-radius: 0; max-height: 82vh; }
+    @keyframes v6-open {
+      from { clip-path: inset(0 max(var(--v6-gutter), calc((100% - var(--v6-max)) / 2 + var(--v6-gutter))) round 18px); }
+      to { clip-path: inset(0 0 round 0); }
+    }
+
+    /* The history rows, the four cards and the stats rise in one by one. */
+    html[data-motion="on"] .tx-item,
+    html[data-motion="on"] .wx-grid > li,
+    html[data-motion="on"] .sx-item {
+      animation: v6-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    html[data-motion="on"] .wx-grid > li:nth-child(2) { animation-range: entry 8% entry 98%; }
+    html[data-motion="on"] .wx-grid > li:nth-child(3) { animation-range: entry 16% cover 30%; }
+    html[data-motion="on"] .wx-grid > li:nth-child(4) { animation-range: entry 24% cover 35%; }
+    @keyframes v6-in {
+      from { opacity: 0; transform: translateY(28px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+}
