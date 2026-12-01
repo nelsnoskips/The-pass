@@ -88,6 +88,41 @@ html[data-style="signature"] {
 }
 .v6-nav-link:hover { color: var(--v6-navy); }
 
+/* The dot menu (after Alex's Snap reference): one small grid of dots
+   at the top left opens every page, at every width. */
+.v6-dots {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: #2b3440;
+  transition: background-color 160ms;
+}
+.v6-dots:hover, .v6-dots[aria-expanded="true"] { background: #eef2f6; }
+.v6-dots svg { width: 18px; height: 18px; }
+.v6-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 15rem;
+  padding: 0.5rem;
+  background: #fff;
+  border: 1px solid #e3e7ec;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(11, 35, 80, 0.12);
+}
+.v6-menu a {
+  display: block;
+  padding: 0.6rem 0.85rem;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2b3440;
+}
+.v6-menu a:hover, .v6-menu a[aria-current="page"] { background: #f1f4f8; color: var(--v6-navy); }
+.v6-menu hr { margin: 0.4rem 0.5rem; border: 0; border-top: 1px solid #e3e7ec; }
+
 /* ------------------------------------------------------- buttons --- */
 
 .v6-btn,
@@ -272,6 +307,33 @@ html[data-style="signature"] {
 .v6-pillar-list { display: grid; gap: 2rem; }
 @media (min-width: 640px) { .v6-pillar-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .v6-pillar-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.v6-pillar-list { gap: 1rem; }
+.v6-pillar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 1.5rem;
+  border: 1px solid #d9dee5;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  transition: border-color 160ms, background-color 160ms;
+}
+.v6-pillar:hover { border-color: var(--v6-navy); }
+.v6-pillar .v6-pillar-detail { margin-top: auto; padding-top: 0.75rem; font-size: 14px; }
+@media (max-width: 639px) { .v6-pillar { aspect-ratio: auto; min-height: 9rem; } }
+html[data-style="blue"] .v6-pillar,
+html[data-style="signature"] .v6-pillar {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--v6-navy-rule);
+}
+html[data-style="blue"] .v6-pillar:hover,
+html[data-style="signature"] .v6-pillar:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--v6-accent);
+}
+html[data-style="blue"] .v6-pillar { align-items: center; }
 .v6-pillar-n { font-family: var(--font-technical); font-size: 13px; color: var(--v6-navy); }
 .v6-pillar-name { margin-top: 0.4rem; font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
 .v6-pillar-detail { margin-top: 0.4rem; font-size: 15px; line-height: 1.55; color: #4a5562; }

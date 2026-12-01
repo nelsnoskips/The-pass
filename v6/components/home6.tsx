@@ -124,9 +124,13 @@ export function Pillars6() {
         <ol className="v6-pillar-list">
           {PILLARS.map((p, i) => (
             <li key={p.name}>
-              <span className="v6-pillar-n">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="v6-pillar-name">{p.name}</h3>
-              <p className="v6-pillar-detail">{p.detail}</p>
+              {/* Round 4 follow-up: Alex's four squares, one per line of
+                  work, each opening its own page. */}
+              <a href={asset(p.href)} className="v6-pillar">
+                <span className="v6-pillar-n">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="v6-pillar-name">{p.name}</h3>
+                <p className="v6-pillar-detail">{p.detail}</p>
+              </a>
             </li>
           ))}
         </ol>

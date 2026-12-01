@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { FOOTER, NAV, ORRAVAN } from "@/lib/site";
 import { IMAGES, asset } from "@/lib/images";
 
@@ -13,28 +14,72 @@ import { IMAGES, asset } from "@/lib/images";
 export function TopBar({ waits = false }: { waits?: boolean }) {
   return (
     <header data-waits={waits || undefined} className="o-bar v6-bar fixed inset-x-0 top-0 z-50">
-      {/* Round 4: one narrow row. The Service Portal moved to the
-          Services page and the footer; the quick row is gone. */}
-      <div className="v6-wrap grid h-[64px] grid-cols-[auto_1fr_auto] items-center gap-6">
+      {/* Round 4 follow-up: the row of tabs is gone. One dot menu at the
+          top left opens every page, the way Alex's Snap reference does,
+          and it is the phone menu too. The Service Portal stays on the
+          Services page and in the footer. */}
+      <div className="v6-wrap flex h-[64px] items-center gap-3">
+        <DotMenu />
         <a href={asset("/")} aria-label={`${ORRAVAN.name} home`} className="shrink-0">
           <Logo className="h-7" />
         </a>
-
-        <nav className="hidden items-center justify-center gap-6 lg:flex" aria-label="Main">
-          {NAV.menus.map((menu) => (
-            <a key={menu.label} href={asset(menu.href)} className="v6-nav-link">
-              {menu.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="col-start-3 flex items-center justify-end">
+        <div className="ml-auto flex items-center">
           <a href={asset("/request-quote")} className="v6-btn v6-btn-sm">
             {NAV.request}
           </a>
         </div>
       </div>
     </header>
+  );
+}
+
+function DotMenu() {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onDown = (e: PointerEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={box} className="relative">
+      <button
+        type="button"
+        className="v6-dots"
+        aria-label="Menu"
+        aria-expanded={open}
+        aria-controls="v6-menu"
+        onClick={() => setOpen((v) => !v)}
+      >
+        <svg viewBox="0 0 18 18" aria-hidden="true" fill="currentColor">
+          {[3, 9, 15].flatMap((y) => [3, 9, 15].map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.7" />))}
+        </svg>
+      </button>
+      {open && (
+        <nav id="v6-menu" className="v6-menu" aria-label="Main">
+          <a href={asset("/")}>Home</a>
+          {NAV.menus.map((menu) => (
+            <a key={menu.label} href={asset(menu.href)}>
+              {menu.label}
+            </a>
+          ))}
+          <hr />
+          <a href={asset("/contact")}>Contact</a>
+        </nav>
+      )}
+    </div>
   );
 }
 

@@ -88,18 +88,22 @@ export const ENTRANCE = {
 export const PILLARS = [
   {
     name: "Retrofit",
+    href: "/services/hvac",
     detail: "Mechanical retrofits that lift performance, reliability and comfort in buildings already running.",
   },
   {
     name: "Automation",
+    href: "/services/building-automation",
     detail: "Building automation and DDC controls: upgrades, integration, programming and support.",
   },
   {
     name: "Service",
+    href: "/services/support",
     detail: "Commercial HVAC service with people who know the building before they arrive.",
   },
   {
     name: "Maintenance",
+    href: "/services/support",
     detail: "Planned maintenance that finds the problem while it is still small.",
   },
 ] as const;
