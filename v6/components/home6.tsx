@@ -1,46 +1,45 @@
-import { ENTRANCE, PILLARS, SERVICES } from "@/lib/site";
+import { ENTRANCE, PILLARS } from "@/lib/site";
 import { CHAPTERS, STORY } from "@/lib/company";
-import { IMAGES, asset } from "@/lib/images";
+import { ENTRY_SLIDES, IMAGES, asset } from "@/lib/images";
 
 /**
- * Round 4 (Alex, 1 Dec): the homepage, simpler and narrower.
+ * Round 4, second pass (Nelson and Alex, 1 Dec): less to read, more to
+ * see. The homepage directs and impresses, the way a product page does;
+ * the detail lives on the inner pages.
  *
- * Four sections and the FAQ. Every block sits in one 64rem column, body
- * copy stays under 65 characters, and the opening three sections (hero,
- * timeline, pillars) share a single navy so the blues match. The three
- * review styles (light, blue, signature) are the same markup; v6.css
- * reads `html[data-style]` and dresses it.
+ * Three sections, then the FAQ (kept on every version for AI search):
+ *   1. the hero: our landing photograph, one line, two doors;
+ *   2. the history, stacked and short: a year, a title, a picture;
+ *   3. "Intelligence, applied": Alex's four squares, one per line of
+ *      work, each a photograph that opens its page.
+ *
+ * Everything sits in one narrow column. The three review styles share
+ * this markup; v6.css reads html[data-style] and dresses it.
  */
 
 /* ------------------------------------------------------------ hero --- */
 
 export function Hero() {
-  const team = IMAGES["story-2024"];
+  const plate = ENTRY_SLIDES[0];
   return (
-    <section className="v6-sec v6-hero" aria-labelledby="v6-hero-h">
-      <div className="v6-wrap v6-hero-in">
-        <div className="v6-hero-copy">
-          <p className="v6-meta">Commercial mechanical and HVAC</p>
-          <h1 id="v6-hero-h" className="v6-h1">
-            {ENTRANCE.headA} {ENTRANCE.headB}
-          </h1>
-          <p className="v6-lede">{ENTRANCE.body}</p>
-          <div className="v6-actions">
-            <a href={asset("/request-quote")} className="v6-btn">
-              {ENTRANCE.primary}
-            </a>
-            <a href={asset("/request-quote")} className="v6-btn-line">
-              {ENTRANCE.secondary}
-            </a>
-          </div>
-          <p className="v6-phone">
-            Or call <a href={ENTRANCE.phoneHref}>{ENTRANCE.phone}</a>
-          </p>
+    <section className="hx" aria-labelledby="hx-h">
+      <div className="hx-copy v6-wrap">
+        <h1 id="hx-h" className="hx-h1">
+          <span>{ENTRANCE.headA}</span> <span>{ENTRANCE.headB}</span>
+        </h1>
+        <p className="hx-sub">Commercial mechanical and HVAC, backed by intelligence.</p>
+        <div className="hx-actions">
+          <a href={asset("/request-quote")} className="v6-btn">
+            {ENTRANCE.primary}
+          </a>
+          <a href={asset("/request-quote")} className="v6-btn-line hx-line">
+            {ENTRANCE.secondary}
+          </a>
         </div>
-        <figure className="v6-hero-fig">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset(team.src)} alt={team.alt} />
-        </figure>
+      </div>
+      <div className="hx-media">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset(plate.src)} alt={plate.alt} style={{ objectPosition: plate.focus }} fetchPriority="high" />
       </div>
     </section>
   );
@@ -56,55 +55,52 @@ function initials(words: string) {
     .join("");
 }
 
-/** The history, stacked: one row per year in a narrow column, a small
-    photograph where there is one, the 2018 certifications as badges. */
+/** The history, stacked and short: a year, a title, a picture. The
+    one-line stories stay on the Team page. */
 export function Timeline() {
   return (
-    <section id="story" className="v6-sec v6-tl" aria-labelledby="v6-tl-h">
-      <div className="v6-wrap v6-tl-in">
-        <header className="v6-tl-head">
-          <h2 id="v6-tl-h" className="v6-h2">
+    <section id="story" className="tx" aria-labelledby="tx-h">
+      <div className="v6-wrap tx-in">
+        <header className="tx-head">
+          <h2 id="tx-h" className="tx-h2">
             {STORY.head.join(" ")}
           </h2>
-          <p className="v6-body">{STORY.copy}</p>
+          <p className="tx-sub">One truck became a union shop of fifty.</p>
         </header>
 
-        <ol className="v6-tl-list">
+        <ol className="tx-list">
           {CHAPTERS.map((c) => {
             const photo = c.slot ? IMAGES[c.slot] : undefined;
             return (
-              <li key={c.id} className="v6-tl-row">
-                <span className="v6-tl-year">{c.year}</span>
-                <div className="v6-tl-text">
-                  <h3 className="v6-tl-title">{c.title}</h3>
-                  <p className="v6-tl-line">{c.line}</p>
-                  {c.words && (
-                    <ul className="v6-badges" aria-label="Certifications">
-                      {c.words.map((w) => (
-                        <li key={w} className="v6-badge">
-                          <span className="v6-badge-mark">{initials(w)}</span>
-                          <span className="v6-badge-name">{w}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+              <li key={c.id} className={`tx-item${photo ? "" : " tx-item-badges"}`}>
                 {photo && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    className="v6-tl-photo"
+                    className="tx-photo"
                     src={asset(photo.src)}
                     alt={photo.alt}
                     loading="lazy"
                     style={{ objectPosition: c.focus }}
                   />
                 )}
+                <span className="tx-year">{c.year}</span>
+                <h3 className="tx-title">{c.title}</h3>
+                {c.words && (
+                  <ul className="tx-badges" aria-label="Certifications">
+                    {c.words.map((w) => (
+                      <li key={w} className="tx-badge">
+                        <span className="tx-badge-mark">{initials(w)}</span>
+                        <span className="tx-badge-name">{w}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             );
           })}
         </ol>
 
-        <a href={asset("/team")} className="v6-link">
+        <a href={asset("/team")} className="v6-link tx-more">
           {STORY.cta}
         </a>
       </div>
@@ -112,58 +108,44 @@ export function Timeline() {
   );
 }
 
-/* --------------------------------------------------------- pillars --- */
+/* ------------------------------------------- intelligence, applied --- */
 
-export function Pillars6() {
+/** Alex's four squares: Retrofit, Automation, Service, Maintenance.
+    One photograph and one short line each; the page behind it has the
+    rest. */
+const WORK: Record<string, { slot: string; line: string }> = {
+  Retrofit: { slot: "service-hvac", line: "More from the building you have." },
+  Automation: { slot: "service-automation", line: "Controls that know what is running." },
+  Service: { slot: "decision-field", line: "People who know your building." },
+  Maintenance: { slot: "service-monitoring", line: "Small problems, caught early." },
+};
+
+export function Work() {
   return (
-    <section id="pillars" className="v6-sec v6-pillars" aria-labelledby="v6-pillars-h">
+    <section id="services" className="wx" aria-labelledby="wx-h">
       <div className="v6-wrap">
-        <h2 id="v6-pillars-h" className="sr-only">
-          What we do
-        </h2>
-        <ol className="v6-pillar-list">
-          {PILLARS.map((p, i) => (
-            <li key={p.name}>
-              {/* Round 4 follow-up: Alex's four squares, one per line of
-                  work, each opening its own page. */}
-              <a href={asset(p.href)} className="v6-pillar">
-                <span className="v6-pillar-n">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="v6-pillar-name">{p.name}</h3>
-                <p className="v6-pillar-detail">{p.detail}</p>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* --------------------------------------------- intelligence, applied --- */
-
-export function Services6() {
-  return (
-    <section id="services" className="v6-sec v6-services" aria-labelledby="v6-services-h">
-      <div className="v6-wrap">
-        <div className="v6-sec-head">
-          <h2 id="v6-services-h" className="v6-h2">
-            {SERVICES.head.join(" ")}
+        <header className="wx-head">
+          <h2 id="wx-h" className="tx-h2">
+            Intelligence, applied.
           </h2>
-          <a href={asset("/services")} className="v6-btn-line">
-            {SERVICES.cta}
+          <a href={asset("/services")} className="v6-link wx-more">
+            Explore services
           </a>
-        </div>
-        <ul className="v6-service-grid">
-          {SERVICES.items.map((item) => {
-            const photo = IMAGES[item.slot];
+        </header>
+        <ul className="wx-grid">
+          {PILLARS.map((p) => {
+            const w = WORK[p.name];
+            const photo = IMAGES[w.slot];
             return (
-              <li key={item.name} id={item.slot} className="v6-service">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset(photo.src)} alt={photo.alt} loading="lazy" />
-                <h3 className="v6-service-name">
-                  <a href={asset(item.href)}>{item.name}</a>
-                </h3>
-                <p className="v6-service-detail">{item.detail}</p>
+              <li key={p.name}>
+                <a href={asset(p.href)} className="wx-tile">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={asset(photo.src)} alt="" loading="lazy" />
+                  <span className="wx-text">
+                    <span className="wx-name">{p.name}</span>
+                    <span className="wx-line">{w.line}</span>
+                  </span>
+                </a>
               </li>
             );
           })}

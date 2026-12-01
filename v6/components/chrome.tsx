@@ -77,6 +77,7 @@ function DotMenu() {
           ))}
           <hr />
           <a href={asset("/contact")}>Contact</a>
+          <a href={`tel:${ORRAVAN.phone.replace(/\D/g, "")}`}>Call {ORRAVAN.phone}</a>
         </nav>
       )}
     </div>
