@@ -397,9 +397,18 @@ html[data-style="signature"] {
 }
 .wx-tile:hover .wx-arrow { transform: translateX(2px); background: var(--v6-accent); color: var(--v6-accent-ink); }
 
-/* The icons preview: drawn marks on clean cards instead of photographs. */
+/* The icons preview: drawn marks on compact cards instead of
+   photographs. No fixed shape: each card is as tall as its words, four
+   across on a wide screen, two by two below that (Nelson, 1 Dec: the
+   squares left too much empty space). */
+.wx-icons { max-width: var(--v6-max); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 899px) { .wx-icons { max-width: 40rem; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .wx-icons .wx-tile {
-  aspect-ratio: 5 / 4;
+  aspect-ratio: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
   background: var(--v6-light-bg);
   color: #0b1a33;
   box-shadow: inset 0 0 0 1px rgba(16, 61, 145, 0.1);
@@ -407,27 +416,28 @@ html[data-style="signature"] {
 .wx-icons .wx-tile::after { content: none; }
 .wx-icons .wx-tile:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(16, 61, 145, 0.25), 0 18px 40px -20px rgba(16, 61, 145, 0.45); }
 .wx-icon {
-  position: absolute;
-  top: clamp(1.1rem, 3vw, 1.75rem);
-  left: clamp(1.1rem, 3vw, 1.75rem);
   display: grid;
   place-items: center;
-  width: clamp(3rem, 2.2rem + 3vw, 4.5rem);
-  height: clamp(3rem, 2.2rem + 3vw, 4.5rem);
-  border-radius: 16px;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
   background: var(--v6-navy);
   color: #fff;
 }
-.wx-icon svg { width: 52%; height: 52%; }
+.wx-icon svg { width: 55%; height: 55%; }
+.wx-icons .wx-text { position: static; gap: 0.3rem; }
+.wx-icons .wx-name { font-size: 20px; }
 .wx-icons .wx-line { color: #4a5562; }
-.wx-icons .wx-arrow { background: rgba(16, 61, 145, 0.08); color: var(--v6-navy); backdrop-filter: none; }
+.wx-icons .wx-arrow { top: 1.25rem; right: 1.25rem; width: 2rem; height: 2rem; background: rgba(16, 61, 145, 0.08); color: var(--v6-navy); backdrop-filter: none; }
 
 @media (max-width: 519px) {
   .wx-grid { gap: 0.6rem; }
   .wx-tile { border-radius: 14px; }
   .wx-line { display: none; }
   .wx-arrow { width: 1.9rem; height: 1.9rem; }
-  .wx-icons .wx-tile { aspect-ratio: 1 / 1; }
+  .wx-icons .wx-tile { padding: 1.1rem; gap: 1.1rem; }
+  .wx-icons .wx-line { display: block; font-size: 13.5px; }
+  .wx-icons .wx-name { font-size: 17px; }
 }
 
 .tx :focus-visible,
