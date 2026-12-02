@@ -1,6 +1,7 @@
 import { ENTRANCE, PILLARS } from "@/lib/site";
 import { CHAPTERS, STORY } from "@/lib/company";
 import { ENTRY_SLIDES, IMAGES, asset } from "@/lib/images";
+import { REFINED_HERO_SUB } from "@/lib/refined";
 
 /**
  * Round 4, second pass (Nelson and Alex, 1 Dec): less to read, more to
@@ -27,7 +28,9 @@ export function Hero() {
         <h1 id="hx-h" className="hx-h1">
           <span>{ENTRANCE.headA}</span> <span>{ENTRANCE.headB}</span>
         </h1>
-        <p className="hx-sub">Commercial mechanical and HVAC, backed by intelligence.</p>
+        <p className="hx-sub">
+          {process.env.NEXT_PUBLIC_ORRAVAN_EDITION === "refined" ? REFINED_HERO_SUB : "Commercial mechanical and HVAC, backed by intelligence."}
+        </p>
         <div className="hx-actions">
           <a href={asset("/request-quote")} className="v6-btn">
             {ENTRANCE.primary}

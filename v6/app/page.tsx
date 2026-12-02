@@ -4,6 +4,9 @@ import { Assist } from "@/components/assist";
 import { FaqFrame, Hero, Timeline, Work } from "@/components/home6";
 import { Stats } from "@/components/stats";
 import { TimelineRail } from "@/components/timeline-rail";
+import { Expertise, Industries, Story } from "@/components/refined";
+
+const REFINED = process.env.NEXT_PUBLIC_ORRAVAN_EDITION === "refined";
 
 /**
  * The homepage, round 4 (Alex and Nelson, 1 Dec): hero, a short stacked
@@ -17,8 +20,20 @@ export default function Home() {
       <main className="o-below-bar">
         <Hero />
         {process.env.NEXT_PUBLIC_ORRAVAN_MOTION === "on" && <Stats />}
-        {process.env.NEXT_PUBLIC_ORRAVAN_TIMELINE === "rail" ? <TimelineRail /> : <Timeline />}
-        <Work />
+        {REFINED ? (
+          /* Version A, refined (Danny, 2 Dec): six milestones, the four
+             services named for what they do, then the industries we serve. */
+          <>
+            <Story />
+            <Expertise />
+            <Industries />
+          </>
+        ) : (
+          <>
+            {process.env.NEXT_PUBLIC_ORRAVAN_TIMELINE === "rail" ? <TimelineRail /> : <Timeline />}
+            <Work />
+          </>
+        )}
         {/* The FAQ stays on every version: real question-and-answer text
             plus FAQPage data, for AI search (Nelson, 1 Dec). */}
         <FaqFrame>

@@ -840,3 +840,134 @@ html[data-motion="on"] .hx { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
     html[data-motion="on"] .tr-card:nth-child(5) { animation-range: entry 24% entry 94%; }
   }
 }
+
+/* ======================================================================
+   Version A, refined (ORRAVAN_EDITION=refined; Danny's direction, 2 Dec).
+   Same type and colours as A; three sections re-laid: six milestone
+   cards, the four services with photo above and words below, and the
+   industries we serve above the FAQ.
+   ====================================================================== */
+
+.rx-eyebrow {
+  font-family: var(--font-technical);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 0.9rem;
+}
+.rx-h2 { max-width: 22ch; }
+.rx-h2 > span { display: block; }
+.rx-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.rx-copy { margin-top: 1rem; max-width: 52ch; font-size: 18px; line-height: 1.5; color: #4a5562; }
+
+/* History: three across, two rows; each card a photo, year, title, line. */
+.rs { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.rs-in { max-width: var(--v6-max); }
+.rs-copy { color: rgba(255, 255, 255, 0.78); }
+.rs-grid {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.rs-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.rs-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rs-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 24, 60, 0.9) 0%, rgba(8, 24, 60, 0.4) 45%, rgba(8, 24, 60, 0) 72%);
+  pointer-events: none;
+}
+.rs-card-marks { background: linear-gradient(160deg, #1b4fae 0%, #0b2f73 100%); }
+.rs-card-marks::after { content: none; }
+.rs-card .tr-marks { inset: 0 0 42% 0; }
+.rs-text { position: absolute; z-index: 1; left: 1.1rem; right: 1.1rem; bottom: 1rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.rs-year { font-size: clamp(1.6rem, 1.1rem + 1.2vw, 2.2rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1; margin-bottom: 0.25rem; }
+.rs-title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.rs-line { font-size: 13.5px; line-height: 1.35; color: rgba(255, 255, 255, 0.8); }
+@media (max-width: 679px) {
+  .rs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rs-card { aspect-ratio: 4 / 5; }
+  .rs-text { left: 0.85rem; right: 0.85rem; bottom: 0.85rem; }
+  .rs-year { font-size: 1.6rem; }
+  .rs-title { font-size: 14px; }
+  .rs-line { font-size: 12.5px; }
+}
+
+/* Expertise: two by two, photo above, words below. */
+.rw { background: #fff; padding-block: var(--v6-rhythm); }
+.rw .rx-eyebrow { color: var(--v6-navy); opacity: 1; }
+.rw-grid {
+  margin: 3rem auto 0;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 1.25rem;
+}
+.rw-card { display: flex; flex-direction: column; color: #0b1a33; }
+.rw-media { display: block; overflow: hidden; border-radius: 16px; aspect-ratio: 16 / 10; background: var(--v6-light-bg); }
+.rw-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rw-card:hover .rw-media img { transform: scale(1.04); }
+.rw-kicker {
+  margin-top: 1.1rem;
+  font-family: var(--font-technical);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v6-navy);
+}
+.rw-name { margin-top: 0.4rem; font-size: clamp(20px, 0.9rem + 0.8vw, 24px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
+.rw-line { margin-top: 0.35rem; font-size: 15.5px; line-height: 1.45; color: #4a5562; }
+.rw-cta { margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.35rem; font-size: 14px; font-weight: 600; color: var(--v6-navy); }
+.rw-card:hover .rw-cta { text-decoration: underline; text-underline-offset: 3px; }
+.rw-card:focus-visible { outline: 3px solid var(--v6-focus); outline-offset: 6px; border-radius: 16px; }
+@media (max-width: 599px) {
+  .rw-grid { grid-template-columns: 1fr; gap: 2.25rem; max-width: 30rem; }
+}
+
+/* Industries we serve: six marks, three across, on the light ground. */
+.ri { background: var(--v6-light-bg); padding-block: var(--v6-rhythm); }
+.ri .rx-eyebrow { color: #4a5562; }
+.ri-grid {
+  margin: 3rem auto 0;
+  max-width: 48rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1rem;
+}
+.ri-item { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; }
+.ri-icon { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 14px; background: #fff; color: var(--v6-navy); box-shadow: inset 0 0 0 1px rgba(16, 61, 145, 0.12); }
+.ri-icon svg { width: 55%; height: 55%; }
+.ri-name { font-size: 15.5px; font-weight: 600; color: #0b1a33; }
+.ri-foot { margin-top: 2.75rem; display: flex; justify-content: center; }
+.ri-more { color: var(--v6-navy); }
+@media (max-width: 519px) {
+  .ri-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 0.75rem; }
+  .ri-name { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html[data-motion="on"] .rs-card,
+    html[data-motion="on"] .rw-card,
+    html[data-motion="on"] .ri-item {
+      animation: v6-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    html[data-motion="on"] .rs-card:nth-child(3n+2),
+    html[data-motion="on"] .rw-grid > li:nth-child(2n) .rw-card,
+    html[data-motion="on"] .ri-item:nth-child(3n+2) { animation-range: entry 8% entry 78%; }
+    html[data-motion="on"] .rs-card:nth-child(3n),
+    html[data-motion="on"] .ri-item:nth-child(3n) { animation-range: entry 16% entry 86%; }
+  }
+}
