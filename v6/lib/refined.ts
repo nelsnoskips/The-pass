@@ -56,16 +56,18 @@ export const MILESTONES: Milestone[] = [
   { year: "2025", title: "Continued growth", line: "A team of fifty.", slot: "story-2024", focus: "50% 55%" },
 ];
 
+/** altSlot: the second photo set (ORRAVAN_CARDS=alt), all Orravan's own
+    job photos not otherwise on that homepage. */
 export const EXPERTISE = {
   eyebrow: "Our Expertise",
   head: "Where mechanical meets intelligence.",
   copy: "Integrated mechanical and building automation solutions for complex commercial environments.",
   cta: "Explore capabilities",
   cards: [
-    { n: "01", kicker: "Modernization", name: "Mechanical Retrofit", line: "Modernizing infrastructure. Extending asset life.", slot: "service-hvac", href: "/services/hvac" },
-    { n: "02", kicker: "Intelligence", name: "Building Automation", line: "Intelligent control. Complete system visibility.", slot: "service-automation", href: "/services/building-automation" },
-    { n: "03", kicker: "Reliability", name: "Mechanical Service", line: "Technical expertise when performance matters.", slot: "decision-field", href: "/services/support" },
-    { n: "04", kicker: "Asset Performance", name: "Preventive Maintenance", line: "Protecting assets. Preserving performance.", slot: "service-monitoring", href: "/services/support" },
+    { n: "01", kicker: "Modernization", name: "Mechanical Retrofit", line: "Modernizing infrastructure. Extending asset life.", slot: "service-hvac", altSlot: "difference-experience", href: "/services/hvac" },
+    { n: "02", kicker: "Intelligence", name: "Building Automation", line: "Intelligent control. Complete system visibility.", slot: "service-automation", altSlot: "difference-software", href: "/services/building-automation" },
+    { n: "03", kicker: "Reliability", name: "Mechanical Service", line: "Technical expertise when performance matters.", slot: "decision-field", altSlot: "story-2023", href: "/services/support" },
+    { n: "04", kicker: "Asset Performance", name: "Preventive Maintenance", line: "Protecting assets. Preserving performance.", slot: "service-monitoring", altSlot: "decision-remote", href: "/services/support" },
   ],
 } as const;
 

@@ -8,6 +8,9 @@ import { IMAGES, asset } from "@/lib/images";
  * homepage's type and colours; only the layout of each section is new.
  */
 
+const TEXT_STORY = process.env.NEXT_PUBLIC_ORRAVAN_STORY === "text";
+const ALT_CARDS = process.env.NEXT_PUBLIC_ORRAVAN_CARDS === "alt";
+
 function initials(words: string) {
   return words
     .split(" ")
@@ -31,8 +34,19 @@ export function Story() {
           <p className="rx-copy rs-copy">{REFINED_STORY.copy}</p>
         </header>
 
-        <ol className="rs-grid" aria-label="Orravan, year by year">
+        <ol className={`rs-grid${TEXT_STORY ? " rs-plain" : ""}`} aria-label="Orravan, year by year">
           {MILESTONES.map((m) => {
+            if (TEXT_STORY) {
+              return (
+                <li key={m.year} className="rs-card rs-card-plain">
+                  <span className="rs-text">
+                    <span className="rs-year">{m.year}</span>
+                    <span className="rs-title">{m.title}</span>
+                    <span className="rs-line">{m.line}</span>
+                  </span>
+                </li>
+              );
+            }
             const photo = m.slot ? IMAGES[m.slot] : undefined;
             return (
               <li key={m.year} className={`rs-card${photo ? "" : " rs-card-marks"}`}>
@@ -87,7 +101,7 @@ export function Expertise() {
         </header>
         <ul className="rw-grid">
           {EXPERTISE.cards.map((c) => {
-            const photo = IMAGES[c.slot];
+            const photo = IMAGES[ALT_CARDS ? c.altSlot : c.slot];
             return (
               <li key={c.name}>
                 <a href={asset(c.href)} className="rw-card">

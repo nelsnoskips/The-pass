@@ -1053,3 +1053,22 @@ html[data-edition="refined"] .bg-\[\#111214\] a[href^="tel:"] {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* History, words only (ORRAVAN_STORY=text): Danny's mockups show the six
+   milestones as text, so each card is a quiet panel with a rule on top. */
+.rs-plain { gap: 0.75rem; }
+.rs-card-plain {
+  aspect-ratio: auto;
+  min-height: 11.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+}
+.rs-card-plain::after { content: none; }
+.rs-card-plain .rs-text { position: static; padding: 1.5rem 1.4rem 1.4rem; justify-content: flex-end; width: 100%; }
+.rs-card-plain .rs-year { font-size: clamp(2.2rem, 1.4rem + 2vw, 3.2rem); margin-bottom: 0.6rem; color: #fff; }
+@media (max-width: 679px) {
+  .rs-card-plain { aspect-ratio: auto; min-height: 9.5rem; }
+  .rs-card-plain .rs-text { padding: 1.1rem 1rem 1rem; }
+  .rs-card-plain .rs-year { font-size: 2rem; }
+}
