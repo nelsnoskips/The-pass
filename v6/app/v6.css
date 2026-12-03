@@ -1029,3 +1029,27 @@ html[data-edition="refined"] .o-list-block li::before { background: var(--v6-nav
 html[data-edition="refined"] .o-card { border-radius: 16px; border-color: #e3e7ec; }
 html[data-edition="refined"] main .o-band-in img { border-radius: 16px; }
 html[data-edition="refined"] .o-chip { border-color: #dfe5ec; background: var(--v6-light-bg); }
+/* One column for every band, as on the homepage: no empty rail on the
+   left. A band whose first column holds a heading stacks it on top. */
+html[data-edition="refined"] main .o-band-in {
+  grid-template-columns: minmax(0, 1fr) !important;
+  max-width: 56rem;
+  padding-left: var(--v6-gutter) !important;
+}
+html[data-edition="refined"] main .o-band-in > div:empty { display: none; }
+html[data-edition="refined"] main .o-band-in > * { padding-right: 0 !important; }
+/* The closing band, centred like the homepage sections. */
+html[data-edition="refined"] .bg-\[\#111214\] .o-band-in { justify-items: center; text-align: center; }
+html[data-edition="refined"] .bg-\[\#111214\] .o-band-in .flex { justify-content: center; }
+html[data-edition="refined"] .bg-\[\#111214\] .o-band-in p { margin-inline: auto; color: rgba(255, 255, 255, 0.78); }
+html[data-edition="refined"] .bg-\[\#111214\] h2 span { display: inline; }
+html[data-edition="refined"] .bg-\[\#111214\] h2 span + span::before { content: " "; }
+html[data-edition="refined"] .bg-\[\#111214\] a[href^="tel:"] {
+  min-height: 48px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
