@@ -971,3 +971,61 @@ html[data-motion="on"] .hx { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
     html[data-motion="on"] .ri-item:nth-child(3n) { animation-range: entry 16% entry 86%; }
   }
 }
+
+/* ----------------------------------------------------------------------
+   Refined edition, inner pages: the same template as the homepage (Alex,
+   2 Dec: "match the template so it looks like it all ties together").
+   White ground, the homepage's Inter headlines in place of Bebas, the
+   opening centred, navy instead of black for the closing band, soft
+   rounded cards and photographs. Markup is unchanged.
+   ---------------------------------------------------------------------- */
+
+html[data-edition="refined"] {
+  --paper: #fff;
+  --bone: #fff;
+  --rule: #e3e7ec;
+}
+html[data-edition="refined"] body { background: #fff; }
+html[data-edition="refined"] .o-display {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: -0.03em !important;
+  line-height: 1.06 !important;
+  text-wrap: balance;
+}
+/* The opening: eyebrow, headline and lede in one centred column. */
+html[data-edition="refined"] .o-page-hero { border-bottom: 0; }
+html[data-edition="refined"] .o-page-hero .o-band-in {
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-items: center;
+  text-align: center;
+  gap: 1.25rem !important;
+}
+html[data-edition="refined"] .o-page-hero h1 { font-size: clamp(2.4rem, 1.8rem + 2.6vw, 3.8rem) !important; }
+html[data-edition="refined"] .o-page-hero .o-label {
+  font-size: 12.5px !important;
+  letter-spacing: 0.14em;
+  color: var(--v6-navy) !important;
+}
+html[data-edition="refined"] .o-page-hero .o-band-in > div:last-child { justify-items: center; padding-right: 0 !important; }
+html[data-edition="refined"] .o-page-hero .o-band-in > div:last-child > p:first-child {
+  margin-inline: auto;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #4a5562;
+}
+html[data-edition="refined"] .o-page-hero ul { justify-content: center; }
+/* The closing band and any other dark band: the homepage navy. */
+html[data-edition="refined"] .bg-\[\#111214\] { background: var(--v6-navy) !important; }
+/* Cards and photographs: rounded, quiet. */
+html[data-edition="refined"] .o-list-block {
+  border: 0;
+  border-radius: 16px;
+  background: var(--v6-light-bg);
+  box-shadow: inset 0 0 0 1px rgba(16, 61, 145, 0.08);
+}
+html[data-edition="refined"] .o-list-block li::before { background: var(--v6-navy); }
+html[data-edition="refined"] .o-card { border-radius: 16px; border-color: #e3e7ec; }
+html[data-edition="refined"] main .o-band-in img { border-radius: 16px; }
+html[data-edition="refined"] .o-chip { border-color: #dfe5ec; background: var(--v6-light-bg); }
