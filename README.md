@@ -47,6 +47,17 @@ npm run build      # production build
 | `/settings` | Brand settings, demo role switching, notification preferences |
 | `/api/reports/campaign-performance` | Scoped reporting endpoint |
 
+The restaurant platform (one agent, The Pass, with stations):
+
+| Route | Purpose |
+| --- | --- |
+| `/platform` | Platform homepage: "One agent runs your front of house." |
+| `/r/[org]` | Home: the morning pass, today vs last week, approvals, stations |
+| `/r/[org]/chat` | Ask The Pass: one conversation across every station |
+| `/r/[org]/agents`, `/r/[org]/agents/[id]` | Stations: the approval queue, each station's on/off, instructions, limits and activity (`/stations` redirects here) |
+| `/r/[org]/settings/morning-pass` | When and to whom the morning pass is sent |
+| `/api/jobs/brief` | Hourly job: sends due morning passes (bearer `AGENT_CRON_SECRET`) |
+
 Concept rooms (the Test Kitchen — demo restaurant sites, not part of the app):
 
 | Route | Concept |
@@ -67,6 +78,13 @@ Concept rooms (the Test Kitchen — demo restaurant sites, not part of the app):
   metrics render `—`, never a false `$0`. Money is stored in integer cents.
 - **Filters:** brand/location/platform/date/comparison state lives in the
   URL and persists across pages and exports.
+
+- **Toast (point of sale):** an owner pastes read-only Standard API access
+  credentials in Settings → Connections (`lib/integrations/toast.ts`).
+  `/api/jobs/pos-sync` runs hourly: closed checks become visits and spend
+  on matching guests, and Toast's 86 list sets the ordering sold-out
+  lever. "Import menu as a website draft" never publishes. Optional
+  `TOAST_API_HOST` (default `https://ws-api.toasttab.com`).
 
 Deploying: `netlify.toml` is included; connect the repo in Netlify (or
 Vercel) and deploy with defaults.
