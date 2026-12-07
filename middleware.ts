@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE } from "@/lib/studio/cookie";
+import { MEMBER_COOKIE } from "@/lib/platform/cookie";
 
 /**
  * The client platform and the project portal were reachable by anyone
@@ -20,12 +21,25 @@ import { SESSION_COOKIE } from "@/lib/studio/cookie";
  * noindex but meant to be forwarded.
  */
 const PROTECTED = [
-  "/dashboard", "/calendar", "/campaigns", "/conversions", "/integrations",
+  "/dashboard", "/agents", "/calendar", "/campaigns", "/conversions", "/integrations",
   "/keywords", "/locations", "/reports", "/settings", "/welcome", "/portal",
 ];
 
+/** The restaurant platform: a restaurant session or a studio one. */
+const PLATFORM = "/r";
+
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  if (pathname === PLATFORM || pathname.startsWith(`${PLATFORM}/`)) {
+    if (req.cookies.get(MEMBER_COOKIE)?.value || req.cookies.get(SESSION_COOKIE)?.value) {
+      return NextResponse.next();
+    }
+    const url = req.nextUrl.clone();
+    url.pathname = "/login";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
   const guarded = PROTECTED.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`),
   );
@@ -41,11 +55,11 @@ export function middleware(req: NextRequest) {
 
 export const config = {
   matcher: [
-    "/dashboard/:path*", "/calendar/:path*", "/campaigns/:path*",
+    "/dashboard/:path*", "/agents/:path*", "/calendar/:path*", "/campaigns/:path*",
     "/conversions/:path*", "/integrations/:path*", "/keywords/:path*",
     "/locations/:path*", "/reports/:path*", "/settings/:path*",
-    "/welcome/:path*", "/portal/:path*",
-    "/dashboard", "/calendar", "/campaigns", "/conversions", "/integrations",
+    "/welcome/:path*", "/portal/:path*", "/r", "/r/:path*",
+    "/dashboard", "/agents", "/calendar", "/campaigns", "/conversions", "/integrations",
     "/keywords", "/locations", "/reports", "/settings", "/welcome", "/portal",
   ],
 };
