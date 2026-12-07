@@ -10,6 +10,7 @@ import { IMAGES, asset } from "@/lib/images";
 
 const TEXT_STORY = process.env.NEXT_PUBLIC_ORRAVAN_STORY === "text";
 const ALT_CARDS = process.env.NEXT_PUBLIC_ORRAVAN_CARDS === "alt";
+const R3 = process.env.NEXT_PUBLIC_ORRAVAN_R3 === "on";
 
 function initials(words: string) {
   return words
@@ -34,6 +35,9 @@ export function Story() {
           <p className="rx-copy rs-copy">{REFINED_STORY.copy}</p>
         </header>
 
+        {/* Round 3 (Alex): the milestones scroll inside the blue band, so
+            the whole history reads without leaving it. */}
+        <div className={R3 ? "rs-scroll" : undefined} tabIndex={R3 ? 0 : undefined} role={R3 ? "region" : undefined} aria-label={R3 ? "Milestones, scrollable" : undefined}>
         <ol className={`rs-grid${TEXT_STORY ? " rs-plain" : ""}`} aria-label="Orravan, year by year">
           {MILESTONES.map((m) => {
             if (TEXT_STORY) {
@@ -49,12 +53,22 @@ export function Story() {
             }
             const photo = m.slot ? IMAGES[m.slot] : undefined;
             return (
-              <li key={m.year} className={`rs-card${photo ? "" : " rs-card-marks"}`}>
+              <li key={m.year} className={`rs-card${photo ? "" : " rs-card-marks"}${R3 && m.logos ? " rs-card-logos" : ""}`}>
                 {photo && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={asset(photo.src)} alt={photo.alt} loading="lazy" style={{ objectPosition: m.focus }} />
                 )}
-                {m.marks && (
+                {m.marks && R3 && m.logos && (
+                  <ul className="rs-logos" aria-label="Certifications">
+                    {m.marks.map((w, i) => (
+                      <li key={w}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={asset(m.logos![i])} alt={`${w} certified`} loading="lazy" />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {m.marks && !(R3 && m.logos) && (
                   <ul className="tr-marks" aria-label="Certifications">
                     {m.marks.map((w) => (
                       <li key={w}>
@@ -75,6 +89,7 @@ export function Story() {
             );
           })}
         </ol>
+        </div>
 
         <div className="tr-foot">
           <a href={asset("/team")} className="v6-link tx-more tr-more">
@@ -101,7 +116,8 @@ export function Expertise() {
         </header>
         <ul className="rw-grid">
           {EXPERTISE.cards.map((c) => {
-            const photo = IMAGES[ALT_CARDS ? c.altSlot : c.slot];
+            const slot = ALT_CARDS ? c.altSlot : R3 && "r3Slot" in c ? c.r3Slot : c.slot;
+            const photo = IMAGES[slot];
             return (
               <li key={c.name}>
                 <a href={asset(c.href)} className="rw-card">

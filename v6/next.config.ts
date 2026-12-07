@@ -36,10 +36,16 @@ const edition = process.env.ORRAVAN_EDITION ?? "review";
 const story = process.env.ORRAVAN_STORY ?? "photos";
 const cards = process.env.ORRAVAN_CARDS ?? "current";
 
+/** ORRAVAN_R3=on applies Alex's round 3 notes on Version 1 (7 Dec):
+    the hero line, no number strip, a headshot carousel, the green
+    chiller on the first card, the history scrolling inside the blue
+    band, and the real SBE and MBE logos. */
+const r3 = process.env.ORRAVAN_R3 ?? "off";
+
 const nextConfig: NextConfig = {
   output: "export",
   basePath: base,
-  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_ORRAVAN_STYLE: style, NEXT_PUBLIC_ORRAVAN_TILES: tiles, NEXT_PUBLIC_ORRAVAN_MOTION: motion, NEXT_PUBLIC_ORRAVAN_TIMELINE: timeline, NEXT_PUBLIC_ORRAVAN_EDITION: edition, NEXT_PUBLIC_ORRAVAN_STORY: story, NEXT_PUBLIC_ORRAVAN_CARDS: cards },
+  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_ORRAVAN_STYLE: style, NEXT_PUBLIC_ORRAVAN_TILES: tiles, NEXT_PUBLIC_ORRAVAN_MOTION: motion, NEXT_PUBLIC_ORRAVAN_TIMELINE: timeline, NEXT_PUBLIC_ORRAVAN_EDITION: edition, NEXT_PUBLIC_ORRAVAN_STORY: story, NEXT_PUBLIC_ORRAVAN_CARDS: cards, NEXT_PUBLIC_ORRAVAN_R3: r3 },
   // The repo's root lockfile makes Next infer the workspace root one
   // level up, which drags the studio app's middleware into this build.
   turbopack: { root: path.join(__dirname) },

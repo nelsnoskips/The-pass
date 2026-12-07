@@ -1072,3 +1072,69 @@ html[data-edition="refined"] .bg-\[\#111214\] a[href^="tel:"] {
   .rs-card-plain .rs-text { padding: 1.1rem 1rem 1rem; }
   .rs-card-plain .rs-year { font-size: 2rem; }
 }
+
+/* ----------------------------------------------------------------------
+   Round 3 on Version 1 (Alex, 7 Dec; ORRAVAN_R3=on).
+   ---------------------------------------------------------------------- */
+
+/* The team's headshots, three at a time, under the hero. */
+.tc { background: #fff; padding-bottom: var(--v6-rhythm); }
+.tc-eyebrow { text-align: center; color: var(--v6-navy); opacity: 1; }
+.tc-row {
+  margin: 1.5rem auto 0;
+  max-width: 48rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.tc-card { display: flex; flex-direction: column; align-items: center; text-align: center; animation: tc-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.tc-card:nth-child(2) { animation-delay: 80ms; }
+.tc-card:nth-child(3) { animation-delay: 160ms; }
+.tc-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: var(--v6-light-bg); }
+.tc-name { margin-top: 0.85rem; font-size: 16px; font-weight: 600; color: #0b1a33; }
+.tc-role { margin-top: 0.15rem; font-size: 14px; color: #4a5562; }
+.tc-foot { margin-top: 2rem; display: flex; justify-content: center; }
+.tc-more { color: var(--v6-navy); }
+@keyframes tc-in {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-card { animation: none; }
+}
+@media (max-width: 519px) {
+  .tc-row { gap: 0.6rem; }
+  .tc-name { font-size: 13.5px; }
+  .tc-role { font-size: 12px; }
+}
+
+/* The history scrolls inside the blue band: header and link stay put,
+   the six milestones move under a soft fade. */
+.rs-scroll {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  max-height: min(62vh, 34rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+  padding-right: 0.4rem;
+  border-radius: 16px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
+  padding-bottom: 2.5rem;
+}
+.rs-scroll:focus-visible { outline: 3px solid var(--v6-focus-dark); outline-offset: 4px; }
+.rs-scroll .rs-grid { margin-top: 0; }
+
+/* 2018: Orravan's own SBE and MBE certificates in place of the initials. */
+.rs-logos {
+  position: absolute;
+  inset: 0 0 40% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+.rs-logos li { height: 100%; max-height: 7.5rem; aspect-ratio: 1; display: grid; place-items: center; background: #fff; border-radius: 14px; padding: 0.4rem; }
+.rs-logos img { width: 100%; height: 100%; object-fit: contain; }

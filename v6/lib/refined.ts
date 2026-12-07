@@ -44,13 +44,15 @@ export type Milestone = {
   /** A photo slot in lib/images.ts; 2018 shows the certification marks. */
   slot?: string;
   marks?: string[];
+  /** The certification logos Alex sent (7 Dec), same order as marks. */
+  logos?: string[];
   focus?: string;
 };
 
 export const MILESTONES: Milestone[] = [
   { year: "2014", title: "The foundation", line: "Orravan established.", slot: "story-2014", focus: "50% 30%" },
   { year: "2016", title: "Technical expansion", line: "Building automation and controls.", slot: "story-2016", focus: "50% 50%" },
-  { year: "2018", title: "Industry recognition", line: "SBE and MBE certifications.", marks: ["Small Business Enterprise", "Minority Business Enterprise"] },
+  { year: "2018", title: "Industry recognition", line: "SBE and MBE certifications.", marks: ["Small Business Enterprise", "Minority Business Enterprise"], logos: ["/images/certs/sbe.webp", "/images/certs/mbe.webp"] },
   { year: "2020", title: "Operational expansion", line: "Dedicated company facility.", slot: "story-2020", focus: "50% 35%" },
   { year: "2023", title: "Workforce investment", line: "Union craftsmanship.", slot: "story-2023", focus: "50% 35%" },
   { year: "2025", title: "Continued growth", line: "A team of fifty.", slot: "story-2024", focus: "50% 55%" },
@@ -64,7 +66,7 @@ export const EXPERTISE = {
   copy: "Integrated mechanical and building automation solutions for complex commercial environments.",
   cta: "Explore capabilities",
   cards: [
-    { n: "01", kicker: "Modernization", name: "Mechanical Retrofit", line: "Modernizing infrastructure. Extending asset life.", slot: "service-hvac", altSlot: "difference-experience", href: "/services/hvac" },
+    { n: "01", kicker: "Modernization", name: "Mechanical Retrofit", line: "Modernizing infrastructure. Extending asset life.", slot: "service-hvac", altSlot: "difference-experience", r3Slot: "difference-experience", href: "/services/hvac" },
     { n: "02", kicker: "Intelligence", name: "Building Automation", line: "Intelligent control. Complete system visibility.", slot: "service-automation", altSlot: "difference-software", href: "/services/building-automation" },
     { n: "03", kicker: "Reliability", name: "Mechanical Service", line: "Technical expertise when performance matters.", slot: "decision-field", altSlot: "story-2023", href: "/services/support" },
     { n: "04", kicker: "Asset Performance", name: "Preventive Maintenance", line: "Protecting assets. Preserving performance.", slot: "service-monitoring", altSlot: "decision-remote", href: "/services/support" },

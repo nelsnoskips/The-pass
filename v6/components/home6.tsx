@@ -26,7 +26,16 @@ export function Hero() {
     <section className="hx" aria-labelledby="hx-h">
       <div className="hx-copy v6-wrap">
         <h1 id="hx-h" className="hx-h1">
-          <span>{ENTRANCE.headA}</span> <span>{ENTRANCE.headB}</span>
+          {process.env.NEXT_PUBLIC_ORRAVAN_R3 === "on" ? (
+            /* Alex, round 3 (7 Dec): capitals, and the year comes out. */
+            <>
+              <span>Delivering Senior Level</span> <span>Service.</span>
+            </>
+          ) : (
+            <>
+              <span>{ENTRANCE.headA}</span> <span>{ENTRANCE.headB}</span>
+            </>
+          )}
         </h1>
         <p className="hx-sub">
           {process.env.NEXT_PUBLIC_ORRAVAN_EDITION === "refined" ? REFINED_HERO_SUB : "Commercial mechanical and HVAC, backed by intelligence."}
