@@ -1218,6 +1218,7 @@ html[data-r3="on"] .rs-card-logos {
     linear-gradient(180deg, #ebe6dc 0%, #ddd6c9 100%);
 }
 html[data-r3="on"] .rs-card-logos::after {
+  content: "";
   background: linear-gradient(to top, rgba(8, 24, 60, 0.92) 0%, rgba(8, 24, 60, 0.55) 34%, rgba(8, 24, 60, 0) 56%);
 }
 html[data-r3="on"] .rs-logos { inset: 0 0 36% 0; gap: 7%; padding: 1rem 1rem 0.25rem; }
