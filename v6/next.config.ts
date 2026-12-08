@@ -42,10 +42,16 @@ const cards = process.env.ORRAVAN_CARDS ?? "current";
     band, and the real SBE and MBE logos. */
 const r3 = process.env.ORRAVAN_R3 ?? "off";
 
+/** ORRAVAN_BLUE=on builds the second version from the 7 Dec call with
+    Alex: everything from the history down to the FAQ on one blue field,
+    with parallax and a faint HVAC drawing behind it, after Apple's
+    iPad Pro page (Nelson, 8 Dec). Needs ORRAVAN_R3=on. */
+const blue = process.env.ORRAVAN_BLUE ?? "off";
+
 const nextConfig: NextConfig = {
   output: "export",
   basePath: base,
-  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_ORRAVAN_STYLE: style, NEXT_PUBLIC_ORRAVAN_TILES: tiles, NEXT_PUBLIC_ORRAVAN_MOTION: motion, NEXT_PUBLIC_ORRAVAN_TIMELINE: timeline, NEXT_PUBLIC_ORRAVAN_EDITION: edition, NEXT_PUBLIC_ORRAVAN_STORY: story, NEXT_PUBLIC_ORRAVAN_CARDS: cards, NEXT_PUBLIC_ORRAVAN_R3: r3 },
+  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_ORRAVAN_STYLE: style, NEXT_PUBLIC_ORRAVAN_TILES: tiles, NEXT_PUBLIC_ORRAVAN_MOTION: motion, NEXT_PUBLIC_ORRAVAN_TIMELINE: timeline, NEXT_PUBLIC_ORRAVAN_EDITION: edition, NEXT_PUBLIC_ORRAVAN_STORY: story, NEXT_PUBLIC_ORRAVAN_CARDS: cards, NEXT_PUBLIC_ORRAVAN_R3: r3, NEXT_PUBLIC_ORRAVAN_BLUE: blue },
   // The repo's root lockfile makes Next infer the workspace root one
   // level up, which drags the studio app's middleware into this build.
   turbopack: { root: path.join(__dirname) },

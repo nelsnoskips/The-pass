@@ -1114,7 +1114,6 @@ html[data-edition="refined"] .bg-\[\#111214\] a[href^="tel:"] {
   margin-top: clamp(2rem, 4vw, 3rem);
   max-height: min(62vh, 34rem);
   overflow-y: auto;
-  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
   padding-right: 0.4rem;
@@ -1138,3 +1137,334 @@ html[data-edition="refined"] .bg-\[\#111214\] a[href^="tel:"] {
 }
 .rs-logos li { height: 100%; max-height: 7.5rem; aspect-ratio: 1; display: grid; place-items: center; background: #fff; border-radius: 14px; padding: 0.4rem; }
 .rs-logos img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ======================================================================
+   The 7 Dec call with Alex (ORRAVAN_R3=on), both versions.
+   ====================================================================== */
+
+/* Tighter: one shorter rhythm between sections, and less air inside
+   each, so the page reads as one piece instead of spread out. */
+html[data-r3="on"] {
+  --v6-rhythm: clamp(3rem, 5.5vw, 4.5rem);
+  --band-y: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+html[data-r3="on"] .hx { padding-top: clamp(2.5rem, 5.5vw, 4rem); }
+html[data-r3="on"] .hx-sub { margin-top: 1rem; }
+html[data-r3="on"] .hx-actions { margin-top: 1.5rem; }
+html[data-r3="on"] .hx-media { margin-top: clamp(2rem, 4vw, 2.75rem); }
+html[data-r3="on"] .rx-eyebrow { margin-bottom: 0.6rem; }
+html[data-r3="on"] .rx-copy { margin-top: 0.75rem; }
+html[data-r3="on"] .rs { padding-block: var(--v6-rhythm); }
+html[data-r3="on"] .rs-scroll { margin-top: 2rem; }
+html[data-r3="on"] .tr-more, html[data-r3="on"] .tx-more { margin-top: 1.5rem; }
+html[data-r3="on"] .rw-grid { margin-top: 2.25rem; gap: 2rem 1.25rem; }
+html[data-r3="on"] .ri-grid { margin-top: 2.25rem; gap: 1.75rem 1rem; }
+html[data-r3="on"] .ri-foot { margin-top: 2rem; }
+html[data-r3="on"] .fx .o-band-in { gap: 2rem; }
+
+/* "Where mechanical meets intelligence": the same type, in a box as wide
+   as the photo row, so it reaches out to the cards' edges. */
+html[data-r3="on"] .rw-head { max-width: 56rem; margin-inline: auto; }
+html[data-r3="on"] .rw-head .rx-h2,
+html[data-r3="on"] .rw-head .rx-copy { max-width: none; }
+
+/* Meet the team: under the industries, above the FAQ. */
+html[data-r3="on"] .tc { background: #fff; padding-block: var(--v6-rhythm); }
+.tc-head { margin-bottom: 0; }
+html[data-r3="on"] .tc-row { margin-top: 2.25rem; max-width: 52rem; }
+.tc-link { display: flex; flex-direction: column; align-items: center; color: inherit; border-radius: 18px; }
+.tc-link:focus-visible { outline: 3px solid var(--v6-focus); outline-offset: 6px; }
+.tc-photo { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 18px; }
+.tc-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0 !important; transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tc-link:hover .tc-photo img { transform: scale(1.04); }
+.tc-link:hover .tc-name { color: var(--v6-navy); }
+.tc-card img { border-radius: 0; }
+.tc-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: var(--v6-navy);
+  color: #fff;
+  font-family: var(--font-technical);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: tag-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes tag-in {
+  from { opacity: 0; transform: translate(-10px, -6px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-tag { animation: none; }
+  .tc-link:hover .tc-photo img { transform: none; }
+}
+@media (max-width: 519px) {
+  .tc-tag { top: 0.4rem; left: 0.4rem; padding: 0.25rem 0.45rem; font-size: 9px; }
+}
+
+/* 2018: the SBE and MBE certificates as framed plaques on an office wall
+   (Nelson offered a photographic version on the call; this is the drawn
+   stand-in until that is approved). */
+html[data-r3="on"] .rs-card-logos {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.16), transparent 60%),
+    linear-gradient(180deg, #e9e4da 0%, #d9d2c5 100%);
+}
+html[data-r3="on"] .rs-card-logos::after {
+  background: linear-gradient(to top, rgba(8, 24, 60, 0.92) 0%, rgba(8, 24, 60, 0.55) 38%, rgba(8, 24, 60, 0) 62%);
+}
+html[data-r3="on"] .rs-logos { inset: 0 0 34% 0; gap: 1.1rem; padding: 1.1rem 1rem 0.5rem; }
+html[data-r3="on"] .rs-logos li {
+  height: auto;
+  max-height: none;
+  width: min(38%, 8.5rem);
+  aspect-ratio: 4 / 5;
+  padding: 0.5rem;
+  border-radius: 2px;
+  background: #fff;
+  border: 6px solid #2a2118;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 10px 18px rgba(40, 28, 12, 0.35), 0 2px 4px rgba(40, 28, 12, 0.3);
+}
+html[data-r3="on"] .rs-logos li:nth-child(2) { transform: translateY(6%); }
+
+/* Team page: softer grey behind the photos (done in the files), the dark
+   corners gone, a simple thicker border, and a corner tag on each photo
+   that slides in as the card arrives. */
+html[data-r3="on"] .o-team-portrait {
+  position: relative;
+  background: #e2e6eb;
+  border: 6px solid #eef2f6;
+  border-radius: 20px;
+}
+html[data-r3="on"] main .o-band-in .o-team-portrait img { border-radius: 14px; }
+html[data-r3="on"] .o-team-portrait img { filter: none; }
+html[data-r3="on"] .o-team-portrait[data-big] { border-width: 4px; border-radius: 16px; }
+.o-team-tag {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--v6-navy);
+  font-family: var(--font-technical);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(11, 35, 80, 0.12);
+  opacity: 0;
+  transform: translate(-8px, -6px);
+  transition: opacity 500ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 500ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 200ms, color 200ms;
+}
+.o-reveal[data-in="true"] .o-team-tag { opacity: 1; transform: none; }
+.o-team-card:hover .o-team-tag,
+.o-team-card:focus-visible .o-team-tag { background: var(--v6-navy); color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .o-team-tag { opacity: 1; transform: none; transition: none; }
+}
+/* The careers points: no black boxes on the navy, just quiet panels. */
+html[data-r3="on"] .o-team-values { background: transparent; border: 0; gap: 0.75rem; }
+html[data-r3="on"] .o-team-values li {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 1.1rem 1rem;
+}
+html[data-r3="on"] .o-team-values p { color: rgba(255, 255, 255, 0.78); font-size: 14px; }
+html[data-r3="on"] .o-team-values span { color: #fff; font-size: 11px; }
+
+/* Inner pages: title and paragraph closer, and less air between the
+   opening and the first section (the Automation page, and the rest). */
+html[data-r3="on"][data-edition="refined"] .o-page-hero .o-band-in {
+  gap: 0.9rem !important;
+  padding-bottom: 0 !important;
+}
+html[data-r3="on"][data-edition="refined"] .o-page-hero h1 { margin-top: 0.6rem; }
+
+/* ======================================================================
+   Version 2 (ORRAVAN_BLUE=on): one blue field from the history to the
+   FAQ, after Apple's iPad Pro page in Orravan's colours: big type, one
+   idea per screen, glass panels, depth on scroll, and an HVAC line
+   drawing with cold air running through it behind everything.
+   ====================================================================== */
+
+html[data-blue="on"] {
+  --bz-ink: #fff;
+  --bz-soft: rgba(255, 255, 255, 0.74);
+  --bz-ice: #9fd6ff;
+  --bz-panel: rgba(255, 255, 255, 0.06);
+  --bz-rule: rgba(255, 255, 255, 0.14);
+}
+
+/* The hero stays white and minimal (Alex and Danny like the first page
+   as it is); the headline gets the bigger, tighter Apple set. */
+html[data-blue="on"] .hx-h1 {
+  font-size: clamp(2.8rem, 1.6rem + 5vw, 5.6rem);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+html[data-blue="on"] .hx { padding-bottom: 0; }
+
+html[data-blue="on"] .bz {
+  position: relative;
+  isolation: isolate;
+  color: var(--bz-ink);
+  background:
+    radial-gradient(90% 50% at 50% 0%, #1a4fb0 0%, transparent 70%),
+    linear-gradient(180deg, #103d91 0%, #0c2f72 45%, #0a2862 100%);
+}
+.bz-art {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-bottom: -100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.bz-grid {
+  position: absolute;
+  inset: -10% 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: translate3d(0, calc(var(--bz-p, 0) * -8vh), 0);
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 85%);
+}
+.bz-hvac {
+  position: absolute;
+  inset: -6% -4%;
+  width: 108%;
+  height: 112%;
+  opacity: 0.9;
+  transform: translate3d(0, calc(var(--bz-p, 0) * -14vh), 0);
+}
+.bz-line { fill: none; stroke: rgba(255, 255, 255, 0.11); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.bz-air { fill: none; stroke: var(--bz-ice); stroke-opacity: 0.55; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 22; animation: bz-flow 2.6s linear infinite; }
+.bz-water { fill: none; stroke: #7cc4ff; stroke-opacity: 0.35; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 10 16; animation: bz-flow 4s linear infinite; }
+@keyframes bz-flow { to { stroke-dashoffset: -96; } }
+.bz-body { position: relative; z-index: 1; }
+
+/* Every section on the field: no ground of its own, white type. */
+html[data-blue="on"] .bz .rs, html[data-blue="on"] .bz .rw, html[data-blue="on"] .bz .ri, html[data-blue="on"] .bz .tc, html[data-blue="on"] .bz .fx > section{ background: transparent; color: var(--bz-ink); }
+html[data-blue="on"] .bz .rx-eyebrow, html[data-blue="on"] .bz .rw .rx-eyebrow, html[data-blue="on"] .bz .ri .rx-eyebrow, html[data-blue="on"] .bz .tc-eyebrow{ color: #ffc72c; opacity: 1; }
+html[data-blue="on"] .bz .rx-copy, html[data-blue="on"] .bz .rs-copy, html[data-blue="on"] .bz .fx h2 + p{ color: var(--bz-soft); }
+html[data-blue="on"] .bz .tx-h2, html[data-blue="on"] .bz .fx h2{
+  font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+/* The second line of each headline in ice blue, as Apple tints theirs. */
+html[data-blue="on"] .bz .rx-h2 > span + span,
+html[data-blue="on"] .bz .rw .rx-h2{
+  background: linear-gradient(90deg, #ffffff 0%, var(--bz-ice) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-blue="on"] .bz .rs, html[data-blue="on"] .bz .rw, html[data-blue="on"] .bz .ri, html[data-blue="on"] .bz .tc{ padding-block: clamp(4rem, 8vw, 6.5rem); }
+html[data-blue="on"] .bz .v6-link, html[data-blue="on"] .bz .tx-more, html[data-blue="on"] .bz .ri-more, html[data-blue="on"] .bz .tc-more{ color: #fff; }
+html[data-blue="on"] .bz :focus-visible{ outline-color: var(--v6-focus-dark); }
+
+/* History: the heading holds on the left while the six milestones pass
+   it on the right, so the story reads in the blue without a box of its
+   own to scroll. */
+@media (min-width: 1000px) {
+  html[data-blue="on"] .bz .rs-in{
+    max-width: 72rem;
+    display: grid;
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    column-gap: 3.5rem;
+    align-items: start;
+  }
+  html[data-blue="on"] .bz .rs .tx-head{
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--bar-h) + 3rem);
+    align-items: flex-start;
+    text-align: left;
+  }
+  html[data-blue="on"] .bz .rs .tx-h2{ font-size: clamp(2.6rem, 1.4rem + 2.6vw, 3.9rem); }
+  html[data-blue="on"] .bz .rs-flow{ grid-column: 2; grid-row: 1 / span 2; }
+  html[data-blue="on"] .bz .rs-flow .rs-grid{ margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  html[data-blue="on"] .bz .rs .tr-foot{ grid-column: 2; grid-row: 3; }
+  html[data-blue="on"] .bz .rs .tr-more{ margin: 2rem 0 0; }
+}
+html[data-blue="on"] .bz .rs-flow .rs-grid{ margin-top: 2rem; }
+html[data-blue="on"] .bz .rs-card{ border-radius: 22px; aspect-ratio: 4 / 5; box-shadow: 0 30px 60px rgba(4, 14, 40, 0.35); }
+html[data-blue="on"] .bz .rs-year{ font-size: clamp(2.2rem, 1.4rem + 2vw, 3.2rem); }
+
+/* Expertise: four glass panels, photo on top, roomier than Version 1. */
+html[data-blue="on"] .bz .rw-grid { max-width: 64rem; gap: 1.25rem; }
+html[data-blue="on"] .bz .rw-head{ max-width: 64rem; }
+html[data-blue="on"] .bz .rw-card{
+  height: 100%;
+  padding: 0.75rem 0.75rem 1.4rem;
+  border-radius: 26px;
+  background: var(--bz-panel);
+  border: 1px solid var(--bz-rule);
+  color: #fff;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 300ms, border-color 300ms, transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html[data-blue="on"] .bz .rw-card:hover{ background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-4px); }
+html[data-blue="on"] .bz .rw-media{ border-radius: 18px; background: rgba(255, 255, 255, 0.05); }
+html[data-blue="on"] .bz .rw-kicker, html[data-blue="on"] .bz .rw-name, html[data-blue="on"] .bz .rw-line, html[data-blue="on"] .bz .rw-cta{ padding-inline: 0.6rem; }
+html[data-blue="on"] .bz .rw-kicker{ color: var(--bz-ice); }
+html[data-blue="on"] .bz .rw-line{ color: var(--bz-soft); }
+html[data-blue="on"] .bz .rw-cta{ color: #ffc72c; }
+html[data-blue="on"] .bz .rw-grid > li{ height: 100%; }
+
+/* Industries: white line marks on glass tiles. */
+html[data-blue="on"] .bz .ri-icon { background: var(--bz-panel); color: #fff; box-shadow: inset 0 0 0 1px var(--bz-rule); width: 4rem; height: 4rem; border-radius: 18px; }
+html[data-blue="on"] .bz .ri-name{ color: #fff; }
+html[data-blue="on"] .bz .ri .rx-eyebrow{ color: #ffc72c; }
+
+/* Meet the team, on the blue. */
+html[data-blue="on"] .bz .tc-name { color: #fff; }
+html[data-blue="on"] .bz .tc-role{ color: var(--bz-soft); }
+html[data-blue="on"] .bz .tc-link:hover .tc-name{ color: var(--bz-ice); }
+html[data-blue="on"] .bz .tc-photo{ border-radius: 22px; box-shadow: 0 24px 50px rgba(4, 14, 40, 0.35); }
+html[data-blue="on"] .bz .tc-tag{ background: #ffc72c; color: #0b2350; }
+
+/* FAQ, on the blue: hairlines and the open answer in white. */
+html[data-blue="on"] .bz .fx .o-faq { border-top-color: var(--bz-rule); }
+html[data-blue="on"] .bz .fx .o-faq-item{ border-bottom-color: var(--bz-rule); }
+html[data-blue="on"] .bz .fx .o-faq-q, html[data-blue="on"] .bz .fx .o-faq-mark, html[data-blue="on"] .bz .fx button{ color: #fff; }
+html[data-blue="on"] .bz .fx .o-faq-n{ color: var(--bz-ice); }
+html[data-blue="on"] .bz .fx .o-faq-a p{ color: var(--bz-soft); }
+html[data-blue="on"] .bz .fx .o-faq-item[data-on] .o-faq-mark{ color: #ffc72c; }
+html[data-blue="on"] .bz .fx .o-band-in{ padding-top: clamp(4rem, 8vw, 6rem) !important; padding-bottom: clamp(5rem, 10vw, 8rem) !important; }
+
+/* The scroll-driven card entrances of Version 1 give way to the field's
+   own: each piece rises and settles as it arrives. */
+html[data-blue="on"] .bz .rs-card, html[data-blue="on"] .bz .rw-card, html[data-blue="on"] .bz .ri-item{ animation: none !important; }
+html[data-blue="on"] .bz[data-live] [data-rise]{
+  opacity: 0;
+  transform: translate3d(0, 48px, 0) scale(0.97);
+  transition: opacity 900ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[data-blue="on"] .bz[data-live] [data-rise][data-in]{ opacity: 1; transform: none; }
+html[data-blue="on"] .bz[data-live] .rs-card:nth-child(2n)[data-rise],
+html[data-blue="on"] .bz[data-live] .rw-grid > li:nth-child(2n)[data-rise],
+html[data-blue="on"] .bz[data-live] .ri-item:nth-child(3n+2)[data-rise]{ transition-delay: 90ms; }
+html[data-blue="on"] .bz[data-live] .ri-item:nth-child(3n)[data-rise]{ transition-delay: 180ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bz-air, .bz-water { animation: none; }
+  .bz-grid, .bz-hvac { transform: none; }
+}
+@media (max-width: 699px) {
+  .bz-hvac { opacity: 0.6; }
+  html[data-blue="on"] .bz .rs-card{ aspect-ratio: 4 / 5; }
+}

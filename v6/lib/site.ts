@@ -35,14 +35,27 @@ export const QUOTE = {
 export const NAV = {
   /** Where each menu item goes. Paths are site-relative; "/#…" jumps to
       a homepage section from any page. Company became Team on 21 Oct. */
-  menus: [
-    { label: "Intelligence", href: "/intelligence" },
-    { label: "Services", href: "/services" },
-    { label: "Industries", href: "/industries" },
-    { label: "Inventory", href: "/inventory" },
-    { label: "About", href: "/about" },
-    { label: "Team", href: "/team" },
-  ],
+  menus:
+    process.env.NEXT_PUBLIC_ORRAVAN_R3 === "on"
+      ? /* The 7 Dec call (Alex): About and Team first, Services, the
+           automation page, Industries, Inventory kept for reference;
+           Intelligence comes out. */
+        [
+          { label: "About", href: "/about" },
+          { label: "Team", href: "/team" },
+          { label: "Services", href: "/services" },
+          { label: "Automation", href: "/services/building-automation" },
+          { label: "Industries", href: "/industries" },
+          { label: "Inventory", href: "/inventory" },
+        ]
+      : [
+          { label: "Intelligence", href: "/intelligence" },
+          { label: "Services", href: "/services" },
+          { label: "Industries", href: "/industries" },
+          { label: "Inventory", href: "/inventory" },
+          { label: "About", href: "/about" },
+          { label: "Team", href: "/team" },
+        ],
   /** The quick row under the bar: each one lands on the part of the
       homepage it names. HVAC and Inventory land on their own cards in
       Services, which light up when arrived at. */

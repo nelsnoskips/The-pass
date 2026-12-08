@@ -11,6 +11,7 @@ import {
 import { Band, Head } from "./sections-a";
 import { Reveal } from "./ui";
 import { asset } from "@/lib/images";
+import { R3, tagFor, teamPhoto } from "@/lib/r3";
 
 /**
  * Meet the team.
@@ -103,10 +104,13 @@ function Portrait({ p, big }: { p: Person; big?: boolean }) {
     <span className="o-team-portrait" data-big={big || undefined} aria-hidden>
       {p.photo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={asset(p.photo)} alt="" loading={big ? "eager" : "lazy"} decoding="async" />
+        <img src={asset(teamPhoto(p.photo))} alt="" loading={big ? "eager" : "lazy"} decoding="async" />
       ) : (
         <span className="o-display">{p.initials}</span>
       )}
+      {/* 7 Dec call: a corner tag on each photo that slides in as the
+          card arrives, and turns blue on hover. */}
+      {R3 && !big && <span className="o-team-tag">{tagFor(p)}</span>}
     </span>
   );
 }

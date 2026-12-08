@@ -165,6 +165,13 @@ export const IMAGES: Record<string, Slot> = {
     alt: "Two of the Orravan leadership outside the shop at 3323",
     brief: "The shop, Feb 2021. Portrait.",
   },
+  /* The 7 Dec call: the rooftop crew moves to the Mechanical Service
+     card, so 2023 takes the crew in the mechanical room instead. */
+  "story-2023-crew": {
+    src: img("38-hero-slide-4-crew.webp"),
+    alt: "Five Orravan technicians in hard hats in a mechanical room",
+    brief: "Hero slide 4, the crew in a mechanical room.",
+  },
   "story-2023": {
     src: img("30-story-2023-crew.webp"),
     alt: "Nine Orravan technicians on a rooftop beside the equipment",

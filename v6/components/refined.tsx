@@ -11,6 +11,10 @@ import { IMAGES, asset } from "@/lib/images";
 const TEXT_STORY = process.env.NEXT_PUBLIC_ORRAVAN_STORY === "text";
 const ALT_CARDS = process.env.NEXT_PUBLIC_ORRAVAN_CARDS === "alt";
 const R3 = process.env.NEXT_PUBLIC_ORRAVAN_R3 === "on";
+/** Version 2 from the 7 Dec call: the history flows with the page on the
+    blue field instead of scrolling inside its own box. */
+const BLUE = process.env.NEXT_PUBLIC_ORRAVAN_BLUE === "on";
+const INNER_SCROLL = R3 && !BLUE;
 
 function initials(words: string) {
   return words
@@ -37,7 +41,7 @@ export function Story() {
 
         {/* Round 3 (Alex): the milestones scroll inside the blue band, so
             the whole history reads without leaving it. */}
-        <div className={R3 ? "rs-scroll" : undefined} tabIndex={R3 ? 0 : undefined} role={R3 ? "region" : undefined} aria-label={R3 ? "Milestones, scrollable" : undefined}>
+        <div className={INNER_SCROLL ? "rs-scroll" : "rs-flow"} tabIndex={INNER_SCROLL ? 0 : undefined} role={INNER_SCROLL ? "region" : undefined} aria-label={INNER_SCROLL ? "Milestones, scrollable" : undefined}>
         <ol className={`rs-grid${TEXT_STORY ? " rs-plain" : ""}`} aria-label="Orravan, year by year">
           {MILESTONES.map((m) => {
             if (TEXT_STORY) {
@@ -51,7 +55,8 @@ export function Story() {
                 </li>
               );
             }
-            const photo = m.slot ? IMAGES[m.slot] : undefined;
+            const slot = R3 && m.r3Slot ? m.r3Slot : m.slot;
+            const photo = slot ? IMAGES[slot] : undefined;
             return (
               <li key={m.year} className={`rs-card${photo ? "" : " rs-card-marks"}${R3 && m.logos ? " rs-card-logos" : ""}`}>
                 {photo && (
@@ -93,7 +98,7 @@ export function Story() {
 
         <div className="tr-foot">
           <a href={asset("/team")} className="v6-link tx-more tr-more">
-            {REFINED_STORY.cta}
+            {R3 ? REFINED_STORY.r3Cta : REFINED_STORY.cta}
           </a>
         </div>
       </div>
@@ -107,7 +112,7 @@ export function Expertise() {
   return (
     <section id="services" className="rw" aria-labelledby="rw-h">
       <div className="v6-wrap">
-        <header className="rx-head">
+        <header className="rx-head rw-head">
           <p className="rx-eyebrow">{EXPERTISE.eyebrow}</p>
           <h2 id="rw-h" className="tx-h2 rx-h2">
             {EXPERTISE.head}

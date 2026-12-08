@@ -19,6 +19,8 @@ export const REFINED_STORY = {
   head: ["Built on expertise.", "Driven by excellence."],
   copy: "From a single service truck to a multidisciplinary commercial mechanical and building automation company. Built with purpose since 2014.",
   cta: "Our people. Our story.",
+  /** The 7 Dec call (Alex): the link reads "Meet the team". */
+  r3Cta: "Meet the team",
 } as const;
 
 /** Danny's second wording, same six years. Not shown. */
@@ -46,6 +48,8 @@ export type Milestone = {
   marks?: string[];
   /** The certification logos Alex sent (7 Dec), same order as marks. */
   logos?: string[];
+  /** The photo on the round 3 builds, where it differs. */
+  r3Slot?: string;
   focus?: string;
 };
 
@@ -54,7 +58,7 @@ export const MILESTONES: Milestone[] = [
   { year: "2016", title: "Technical expansion", line: "Building automation and controls.", slot: "story-2016", focus: "50% 50%" },
   { year: "2018", title: "Industry recognition", line: "SBE and MBE certifications.", marks: ["Small Business Enterprise", "Minority Business Enterprise"], logos: ["/images/certs/sbe.webp", "/images/certs/mbe.webp"] },
   { year: "2020", title: "Operational expansion", line: "Dedicated company facility.", slot: "story-2020", focus: "50% 35%" },
-  { year: "2023", title: "Workforce investment", line: "Union craftsmanship.", slot: "story-2023", focus: "50% 35%" },
+  { year: "2023", title: "Workforce investment", line: "Union craftsmanship.", slot: "story-2023", r3Slot: "story-2023-crew", focus: "50% 35%" },
   { year: "2025", title: "Continued growth", line: "A team of fifty.", slot: "story-2024", focus: "50% 55%" },
 ];
 
@@ -68,7 +72,7 @@ export const EXPERTISE = {
   cards: [
     { n: "01", kicker: "Modernization", name: "Mechanical Retrofit", line: "Modernizing infrastructure. Extending asset life.", slot: "service-hvac", altSlot: "difference-experience", r3Slot: "difference-experience", href: "/services/hvac" },
     { n: "02", kicker: "Intelligence", name: "Building Automation", line: "Intelligent control. Complete system visibility.", slot: "service-automation", altSlot: "difference-software", href: "/services/building-automation" },
-    { n: "03", kicker: "Reliability", name: "Mechanical Service", line: "Technical expertise when performance matters.", slot: "decision-field", altSlot: "story-2023", href: "/services/support" },
+    { n: "03", kicker: "Reliability", name: "Mechanical Service", line: "Technical expertise when performance matters.", slot: "decision-field", altSlot: "story-2023", r3Slot: "story-2023", href: "/services/support" },
     { n: "04", kicker: "Asset Performance", name: "Preventive Maintenance", line: "Protecting assets. Preserving performance.", slot: "service-monitoring", altSlot: "decision-remote", href: "/services/support" },
   ],
 } as const;
