@@ -1243,8 +1243,11 @@ html[data-r3="on"] .o-team-portrait {
 html[data-r3="on"] main .o-band-in .o-team-portrait img { border-radius: 14px; }
 html[data-r3="on"] .o-team-portrait img { filter: none; }
 html[data-r3="on"] .o-team-portrait[data-big] { border-width: 4px; border-radius: 16px; }
-.o-team-tag {
+.o-team-portrait .o-team-tag {
   position: absolute;
+  z-index: 1;
+  line-height: 1;
+  white-space: nowrap;
   top: 0.6rem;
   left: 0.6rem;
   padding: 0.3rem 0.6rem;
@@ -1261,11 +1264,11 @@ html[data-r3="on"] .o-team-portrait[data-big] { border-width: 4px; border-radius
   transform: translate(-8px, -6px);
   transition: opacity 500ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 500ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 200ms, color 200ms;
 }
-.o-reveal[data-in="true"] .o-team-tag { opacity: 1; transform: none; }
-.o-team-card:hover .o-team-tag,
-.o-team-card:focus-visible .o-team-tag { background: var(--v6-navy); color: #fff; }
+.o-reveal[data-in="true"] .o-team-portrait .o-team-tag { opacity: 1; transform: none; }
+.o-team-card:hover .o-team-portrait .o-team-tag,
+.o-team-card:focus-visible .o-team-portrait .o-team-tag { background: var(--v6-navy); color: #fff; }
 @media (prefers-reduced-motion: reduce) {
-  .o-team-tag { opacity: 1; transform: none; transition: none; }
+  .o-team-portrait .o-team-tag { opacity: 1; transform: none; transition: none; }
 }
 /* The careers points: no black boxes on the navy, just quiet panels. */
 html[data-r3="on"] .o-team-values { background: transparent; border: 0; gap: 0.75rem; }
