@@ -1,0 +1,1615 @@
+/* ======================================================================
+   Round 4 (Alex, 1 Dec): simpler, narrower, modern.
+
+   One column for the whole site (64rem, 1.5rem gutters), body copy
+   under 65 characters, one navy for the opening sections, one accent
+   for every primary button. The same markup ships three ways; the
+   build sets html[data-style] to light, blue or signature.
+   ====================================================================== */
+
+:root {
+  --v6-max: 64rem;
+  --v6-gutter: 1.5rem;
+  --v6-rhythm: clamp(4rem, 8vw, 7rem);
+
+  /* The one navy. Hero, timeline and pillars all draw from this, in
+     every style, so the blues match from the top of the page down. */
+  --v6-navy: #103d91;
+  --v6-navy-rule: rgba(255, 255, 255, 0.16);
+  --v6-light-bg: #f5f8fb;
+
+  /* Accent per style; defaults are blue's. Ink is the text on it. */
+  --v6-accent: #f59e0b;
+  --v6-accent-hover: #d97706;
+  --v6-accent-ink: #0b2350;
+  --v6-focus: #103d91;
+  --v6-focus-dark: #ffc72c;
+
+  /* Inner pages share the narrower rhythm. */
+  --band-y: clamp(3rem, 6vw, 5.5rem);
+  --bar-h: 64px;
+}
+
+html[data-style="light"] {
+  --v6-accent: #c2410c;
+  --v6-accent-hover: #9a3412;
+  --v6-accent-ink: #ffffff;
+}
+html[data-style="signature"] {
+  --v6-accent: #ffc72c;
+  --v6-accent-hover: #f2b705;
+  --v6-accent-ink: #0b2350;
+}
+
+/* ---------------------------------------------------------- frame --- */
+
+.v6-wrap {
+  width: 100%;
+  max-width: var(--v6-max);
+  margin-inline: auto;
+  padding-inline: var(--v6-gutter);
+}
+
+/* Every inner-page band now sits in the same column, with a fixed
+   heading column instead of a fifth of the viewport. */
+.o-band-in {
+  max-width: var(--v6-max);
+  margin-inline: auto;
+  padding-left: var(--v6-gutter) !important;
+  padding-right: var(--v6-gutter) !important;
+}
+@media (min-width: 1024px) {
+  .o-band-in {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+.o-band-in > * { min-width: 0; }
+
+.o-below-bar { padding-top: var(--bar-h) !important; }
+
+:focus-visible {
+  outline: 3px solid var(--v6-focus);
+  outline-offset: 3px;
+}
+
+/* ----------------------------------------------------------- bar --- */
+
+.v6-bar {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #e3e7ec;
+  backdrop-filter: saturate(1.2) blur(8px);
+}
+.v6-nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: #2b3440;
+  transition: color 160ms;
+}
+.v6-nav-link:hover { color: var(--v6-navy); }
+
+/* The dot menu (after Alex's Snap reference): one small grid of dots
+   at the top left opens every page, at every width. */
+.v6-dots {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: #2b3440;
+  transition: background-color 160ms;
+}
+.v6-dots:hover, .v6-dots[aria-expanded="true"] { background: #eef2f6; }
+.v6-dots svg { width: 18px; height: 18px; }
+.v6-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 15rem;
+  padding: 0.5rem;
+  background: #fff;
+  border: 1px solid #e3e7ec;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(11, 35, 80, 0.12);
+}
+.v6-menu a {
+  display: block;
+  padding: 0.6rem 0.85rem;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2b3440;
+}
+.v6-menu a:hover, .v6-menu a[aria-current="page"] { background: #f1f4f8; color: var(--v6-navy); }
+.v6-menu hr { margin: 0.4rem 0.5rem; border: 0; border-top: 1px solid #e3e7ec; }
+
+/* ------------------------------------------------------- buttons --- */
+
+.v6-btn,
+.o-btn,
+.o-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: 6px;
+  background: var(--v6-accent) !important;
+  color: var(--v6-accent-ink) !important;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none !important;
+  transition: background-color 160ms;
+}
+.v6-btn:hover,
+.o-btn:hover,
+.o-btn-solid:hover { background: var(--v6-accent-hover) !important; }
+.v6-btn-sm { min-height: 40px; padding: 0 1rem; font-size: 14px; }
+
+.v6-btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 6px;
+  border: 1.5px solid currentColor;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--v6-navy);
+  transition: background-color 160ms;
+}
+.v6-btn-line:hover { background: rgba(16, 61, 145, 0.06); }
+
+.v6-link {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* ----------------------------------------------------------- type --- */
+
+.v6-sec { padding-block: var(--v6-rhythm); }
+
+.v6-meta {
+  font-family: var(--font-technical);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: #5b6672;
+}
+.v6-h1 {
+  margin-top: 1rem;
+  max-width: 18ch;
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 2.17rem + 1.57vw, 3.4rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.v6-h2 {
+  max-width: 20ch;
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 1.6rem + 1.2vw, 2.6rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.v6-lede {
+  margin-top: 1.25rem;
+  max-width: 60ch;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #3a4450;
+}
+.v6-body {
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.v6-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.v6-phone { margin-top: 1.25rem; font-size: 15px; color: #5b6672; }
+.v6-phone a { font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ======================================================================
+   The homepage, second pass of round 4 (1 Dec): less to read, more to
+   see. Big type, one photograph at a time, generous space, two doors.
+   Base rules below are the light style; blue and signature follow.
+   ====================================================================== */
+
+/* ----------------------------------------------------------- hero --- */
+
+.hx { background: #fff; padding-block: clamp(4rem, 9vw, 7rem) var(--v6-rhythm); text-align: center; }
+.hx-copy { display: flex; flex-direction: column; align-items: center; }
+.hx-h1 {
+  max-width: 14ch;
+  font-family: var(--font-sans);
+  font-size: clamp(2.6rem, 1.9rem + 3.4vw, 4.6rem);
+  font-weight: 650;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.hx-sub {
+  margin-top: 1.25rem;
+  max-width: 36ch;
+  font-size: clamp(18px, 1rem + 0.5vw, 22px);
+  line-height: 1.45;
+  color: #4a5562;
+}
+.hx-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.hx-media {
+  max-width: var(--v6-max);
+  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+  padding-inline: var(--v6-gutter);
+}
+.hx-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; }
+
+/* The one motion moment: the hero settles in once, on load. */
+@keyframes v6-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.hx-copy { animation: v6-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hx-media { animation: v6-rise 900ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hx-copy, .hx-media { animation: none; }
+}
+
+/* ------------------------------------------------------- timeline --- */
+
+.tx { background: var(--v6-navy); color: #fff; padding-block: var(--v6-rhythm); }
+.tx-in { max-width: 46rem; }
+.tx-head { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.tx-h2 {
+  max-width: 16ch;
+  font-family: var(--font-sans);
+  font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.tx-sub { margin-top: 0.9rem; font-size: 19px; color: rgba(255, 255, 255, 0.75); }
+.tx-list { margin-top: 3rem; display: grid; gap: 0.75rem; }
+.tx-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 6.5rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.tx-year { grid-column: 1; grid-row: 1; font-size: 1.9rem; font-weight: 650; letter-spacing: -0.02em; }
+.tx-title { grid-column: 2; grid-row: 1; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.tx-photo {
+  grid-column: 3;
+  grid-row: 1;
+  width: 5rem;
+  height: 5rem;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.tx-badges { grid-column: 3; grid-row: 1; display: flex; gap: 0.4rem; }
+.tx-badge-mark {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--v6-navy);
+  font-family: var(--font-technical);
+  font-size: 12px;
+  font-weight: 600;
+}
+.tx-badge-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.tx-more { display: table; margin: 2.25rem auto 0; color: #fff; }
+@media (max-width: 519px) {
+  .tx-item { grid-template-columns: 3.75rem minmax(0, 1fr) auto; gap: 0.9rem; padding-left: 1rem; }
+  .tx-year { font-size: 1.35rem; }
+  .tx-title { font-size: 15px; }
+  .tx-photo { width: 4rem; height: 4rem; }
+  .tx-badge-mark { width: 2rem; height: 2rem; font-size: 11px; }
+}
+
+/* ------------------------------------------- intelligence, applied --- */
+
+.wx { background: #fff; padding-block: var(--v6-rhythm); }
+.wx-head { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; text-align: center; }
+.wx-more { color: var(--v6-navy); }
+.wx-grid {
+  margin: 3rem auto 0;
+  max-width: 52rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.wx-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--v6-navy);
+  color: #fff;
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 300ms;
+}
+.wx-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* A quiet wash, only behind the words. */
+.wx-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 24, 60, 0.82) 0%, rgba(8, 24, 60, 0.28) 38%, rgba(8, 24, 60, 0) 60%);
+}
+.wx-tile:hover img { transform: scale(1.04); }
+.wx-text {
+  position: absolute;
+  z-index: 1;
+  left: clamp(1.1rem, 3vw, 1.75rem);
+  right: clamp(1.1rem, 3vw, 1.75rem);
+  bottom: clamp(1.1rem, 3vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.wx-name { font-size: clamp(20px, 0.9rem + 1.2vw, 30px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; }
+.wx-line { font-size: 15px; line-height: 1.4; color: rgba(255, 255, 255, 0.85); }
+.wx-arrow {
+  position: absolute;
+  z-index: 1;
+  top: clamp(0.9rem, 2.4vw, 1.25rem);
+  right: clamp(0.9rem, 2.4vw, 1.25rem);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), background 300ms;
+}
+.wx-tile:hover .wx-arrow { transform: translateX(2px); background: var(--v6-accent); color: var(--v6-accent-ink); }
+
+/* The icons preview: drawn marks on compact cards instead of
+   photographs. No fixed shape: each card is as tall as its words, four
+   across on a wide screen, two by two below that (Nelson, 1 Dec: the
+   squares left too much empty space). */
+.wx-icons { max-width: var(--v6-max); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 899px) { .wx-icons { max-width: 40rem; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wx-icons .wx-tile {
+  aspect-ratio: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--v6-light-bg);
+  color: #0b1a33;
+  box-shadow: inset 0 0 0 1px rgba(16, 61, 145, 0.1);
+}
+.wx-icons .wx-tile::after { content: none; }
+.wx-icons .wx-tile:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(16, 61, 145, 0.25), 0 18px 40px -20px rgba(16, 61, 145, 0.45); }
+.wx-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  background: var(--v6-navy);
+  color: #fff;
+}
+.wx-icon svg { width: 55%; height: 55%; }
+.wx-icons .wx-text { position: static; gap: 0.3rem; }
+.wx-icons .wx-name { font-size: 20px; }
+.wx-icons .wx-line { color: #4a5562; }
+.wx-icons .wx-arrow { top: 1.25rem; right: 1.25rem; width: 2rem; height: 2rem; background: rgba(16, 61, 145, 0.08); color: var(--v6-navy); backdrop-filter: none; }
+
+@media (max-width: 519px) {
+  .wx-grid { gap: 0.6rem; }
+  .wx-tile { border-radius: 14px; }
+  .wx-line { display: none; }
+  .wx-arrow { width: 1.9rem; height: 1.9rem; }
+  .wx-icons .wx-tile { padding: 1.1rem; gap: 1.1rem; }
+  .wx-icons .wx-line { display: block; font-size: 13.5px; }
+  .wx-icons .wx-name { font-size: 17px; }
+}
+
+.tx :focus-visible,
+.wx-tile:focus-visible { outline-color: var(--v6-focus-dark); }
+.wx-tile:focus-visible { outline: 3px solid var(--v6-accent); outline-offset: 3px; }
+
+/* ----------------------------------------------------- homepage FAQ --- */
+
+/* The FAQ keeps its markup and data; here it joins the page: one
+   centred column, the section headline type, larger questions. */
+.fx > section { background: var(--v6-light-bg); color: #0b1a33; }
+.fx .o-band-in {
+  grid-template-columns: minmax(0, 1fr) !important;
+  max-width: 46rem;
+  gap: 2.75rem;
+  padding-top: var(--v6-rhythm) !important;
+  padding-bottom: var(--v6-rhythm) !important;
+}
+.fx h2 {
+  margin-inline: auto;
+  text-transform: none;
+  max-width: 16ch;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.fx h2 > span { display: inline; }
+.fx h2 > span + span::before { content: " "; }
+.fx h2 + p { margin: 0.9rem auto 0; max-width: 36ch; text-align: center; font-size: 17px; color: #4a5562; }
+.fx .o-faq { margin-right: 0; border-top-color: rgba(16, 61, 145, 0.14); }
+.fx .o-faq-item { border-bottom-color: rgba(16, 61, 145, 0.14); }
+.fx .o-faq-item button { grid-template-columns: 2.4rem minmax(0, 1fr) 1.6rem; min-height: 64px; padding: 1.1rem 0; }
+.fx .o-faq-q { font-size: 17px; color: inherit; }
+.fx .o-faq-n { font-size: 11px; }
+.fx .o-faq-a p { padding: 0 2.2rem 1.4rem 3rem; font-size: 15.5px; line-height: 1.6; }
+.fx .o-faq-item[data-on] .o-faq-mark { color: var(--v6-navy); }
+@media (max-width: 519px) {
+  .fx .o-faq-item button { grid-template-columns: 1.8rem minmax(0, 1fr) 1.4rem; }
+  .fx .o-faq-q { font-size: 15.5px; }
+  .fx .o-faq-a p { padding: 0 0 1.2rem 2.4rem; }
+}
+
+/* ------------------------------------------------------ inner pages --- */
+
+
+.o-faq, #faq .o-band-in > * { max-width: 100%; }
+.v6-foot-h {
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* ======================================================================
+   light: white, one photograph under the headline, navy only behind
+   the history. Burnt-orange buttons, white text (5.2:1). The base
+   rules above are this style.
+   ====================================================================== */
+
+/* ======================================================================
+   blue: the first three sections in one navy, all centred, buttoned
+   up. Amber buttons with navy text (6.8:1), white outline second.
+   ====================================================================== */
+
+html[data-style="blue"] .hx,
+html[data-style="blue"] .tx,
+html[data-style="blue"] .wx {
+  background: var(--v6-navy);
+  color: #fff;
+}
+html[data-style="blue"] .hx { padding-bottom: clamp(3rem, 6vw, 5rem); }
+html[data-style="blue"] .hx-sub { color: rgba(255, 255, 255, 0.8); }
+html[data-style="blue"] .hx-line { color: #fff; }
+html[data-style="blue"] .hx-line:hover { background: rgba(255, 255, 255, 0.08); }
+html[data-style="blue"] .hx-media img { outline: 1px solid var(--v6-navy-rule); outline-offset: 10px; }
+html[data-style="blue"] .tx,
+html[data-style="blue"] .wx { border-top: 1px solid var(--v6-navy-rule); }
+html[data-style="blue"] .wx-more { color: #fff; }
+html[data-style="blue"] .hx :focus-visible,
+html[data-style="blue"] .wx :focus-visible { outline-color: var(--v6-focus-dark); }
+
+/* ======================================================================
+   signature: ours, as on the current site but narrow. Our landing
+   photograph full bleed under a navy wash, the Bebas headline, the
+   history as photo cards with big years, a faint blueprint grid behind
+   it all. Safety-yellow buttons with navy text (9:1).
+   ====================================================================== */
+
+html[data-style="signature"] .hx {
+  position: relative;
+  display: grid;
+  min-height: min(92vh, 56rem);
+  padding: 0;
+  background: var(--v6-navy);
+  color: #fff;
+  overflow: hidden;
+}
+html[data-style="signature"] .hx > * { grid-area: 1 / 1; }
+html[data-style="signature"] .hx-media {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  animation: none;
+}
+html[data-style="signature"] .hx-media img { height: 100%; aspect-ratio: auto; border-radius: 0; }
+html[data-style="signature"] .hx-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 61, 145, 0.62) 0%, rgba(11, 35, 80, 0.88) 100%);
+}
+html[data-style="signature"] .hx-copy {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding-block: 7rem 5rem;
+}
+html[data-style="signature"] .hx-copy::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 4px;
+  margin-bottom: 1.75rem;
+  background: var(--v6-accent);
+}
+html[data-style="signature"] .hx-h1,
+html[data-style="signature"] .tx-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 0.92;
+}
+html[data-style="signature"] .hx-h1 { max-width: 12ch; font-size: clamp(3.4rem, 2.2rem + 5vw, 6.6rem); }
+html[data-style="signature"] .tx-h2 { font-size: clamp(2.8rem, 2rem + 3vw, 4.4rem); }
+html[data-style="signature"] .hx-sub { color: rgba(255, 255, 255, 0.86); }
+html[data-style="signature"] .hx-line { color: #fff; }
+html[data-style="signature"] .hx-line:hover { background: rgba(255, 255, 255, 0.08); }
+
+html[data-style="signature"] .tx,
+html[data-style="signature"] .wx {
+  color: #fff;
+  background-color: var(--v6-navy);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border-top: 1px solid var(--v6-navy-rule);
+}
+html[data-style="signature"] .wx-more { color: #fff; }
+
+/* The history as the current site's photo cards, stacked and short. */
+html[data-style="signature"] .tx-item {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  gap: 0.35rem;
+  min-height: 10rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+}
+html[data-style="signature"] .tx-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 35, 80, 0.94) 0%, rgba(11, 35, 80, 0.6) 55%, rgba(11, 35, 80, 0.2) 100%);
+}
+html[data-style="signature"] .tx-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+html[data-style="signature"] .tx-year,
+html[data-style="signature"] .tx-title,
+html[data-style="signature"] .tx-badges {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: auto;
+}
+html[data-style="signature"] .tx-year {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 2.2rem + 2vw, 3.8rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+}
+html[data-style="signature"] .tx-title {
+  font-family: var(--font-technical);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+html[data-style="signature"] .tx-badges { margin-top: 0.4rem; }
+html[data-style="signature"] .tx-badge-mark { background: var(--v6-accent); color: #0b2350; }
+html[data-style="signature"] .wx-tile { border-radius: 6px; outline: 1px solid var(--v6-navy-rule); }
+html[data-style="signature"] .wx-name { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 1.2rem + 1.6vw, 40px); letter-spacing: 0.01em; }
+html[data-style="signature"] .hx :focus-visible,
+html[data-style="signature"] .wx :focus-visible { outline-color: var(--v6-focus-dark); }
+
+/* Icons preview and FAQ on the darker styles. */
+html[data-style="blue"] .wx-icons .wx-tile,
+html[data-style="signature"] .wx-icons .wx-tile {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px var(--v6-navy-rule);
+}
+html[data-style="blue"] .wx-icons .wx-line,
+html[data-style="signature"] .wx-icons .wx-line { color: rgba(255, 255, 255, 0.75); }
+html[data-style="blue"] .wx-icon { background: #fff; color: var(--v6-navy); }
+html[data-style="signature"] .wx-icon { background: var(--v6-accent); color: #0b2350; border-radius: 6px; }
+html[data-style="blue"] .wx-icons .wx-arrow,
+html[data-style="signature"] .wx-icons .wx-arrow { background: rgba(255, 255, 255, 0.12); color: #fff; }
+html[data-style="signature"] .fx h2 { text-transform: uppercase; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.005em; line-height: 0.92; font-size: clamp(2.8rem, 2rem + 3vw, 4.4rem); }
+
+/* ======================================================================
+   Motion preview (Nelson, 1 Dec: "try that on one"). Only when the build
+   sets html[data-motion="on"]. Scroll-linked where the browser supports
+   it, still and complete where it does not or motion is reduced.
+   ====================================================================== */
+
+/* The number strip under the hero. */
+.sx { background: #fff; padding-bottom: var(--v6-rhythm); }
+.sx-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 52rem;
+  border-top: 1px solid rgba(16, 61, 145, 0.14);
+}
+.sx-item {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 2rem 0.75rem 0;
+  text-align: center;
+}
+.sx-item + .sx-item { border-left: 1px solid rgba(16, 61, 145, 0.14); }
+.sx-value {
+  white-space: nowrap;
+  font-size: clamp(1.6rem, 0.9rem + 2.2vw, 2.8rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--v6-navy);
+  font-variant-numeric: tabular-nums;
+}
+.sx-label { font-size: 15px; color: #4a5562; }
+@media (max-width: 519px) {
+  .sx-item { padding-top: 1.5rem; }
+  .sx-value { font-size: 1.5rem; }
+  .sx-label { font-size: 12.5px; }
+}
+html[data-motion="on"] .hx { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The hero photograph opens out to the full width as it rises. */
+    html[data-motion="on"] .hx-media {
+      max-width: none;
+      padding-inline: 0;
+      animation: v6-open linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+    html[data-motion="on"] .hx-media img { border-radius: 0; max-height: 82vh; }
+    /* Blue hero: the photo opens edge to edge, so no navy band under it. */
+    html[data-style="blue"][data-motion="on"] .hx { padding-bottom: 0; }
+    @keyframes v6-open {
+      from { clip-path: inset(0 max(var(--v6-gutter), calc((100% - var(--v6-max)) / 2 + var(--v6-gutter))) round 18px); }
+      to { clip-path: inset(0 0 round 0); }
+    }
+
+    /* The history rows, the four cards and the stats rise in one by one. */
+    html[data-motion="on"] .tx-item,
+    html[data-motion="on"] .wx-grid > li,
+    html[data-motion="on"] .sx-item {
+      animation: v6-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    html[data-motion="on"] .wx-grid > li:nth-child(2) { animation-range: entry 8% entry 98%; }
+    html[data-motion="on"] .wx-grid > li:nth-child(3) { animation-range: entry 16% cover 30%; }
+    html[data-motion="on"] .wx-grid > li:nth-child(4) { animation-range: entry 24% cover 35%; }
+    @keyframes v6-in {
+      from { opacity: 0; transform: translateY(28px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+}
+
+/* ======================================================================
+   The history as a grid of year cards (ORRAVAN_TIMELINE=rail). Every year
+   shows at once inside the page column (Nelson, 1 Dec: "We should be able
+   to fit all of those on and not have it so wide").
+   ====================================================================== */
+
+.tr { padding-bottom: clamp(3rem, 6vw, 5rem); }
+/* Same width as the service cards below, so the two sections line up. */
+.tr .tx-in { max-width: var(--v6-max); }
+.tr-row {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.tr-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.tr-card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tr-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 24, 60, 0.88) 0%, rgba(8, 24, 60, 0.35) 42%, rgba(8, 24, 60, 0) 68%);
+  pointer-events: none;
+}
+.tr-card-marks { background: linear-gradient(160deg, #1b4fae 0%, #0b2f73 100%); }
+.tr-card-marks::after { content: none; }
+.tr-text {
+  position: absolute;
+  z-index: 1;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.tr-year { font-size: clamp(1.5rem, 1rem + 1.2vw, 2.1rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1; }
+.tr-title { min-height: 2.6em; font-size: 13.5px; font-weight: 600; line-height: 1.3; color: rgba(255, 255, 255, 0.9); }
+.tr-marks {
+  position: absolute;
+  inset: 0 0 38% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.tr-mark {
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--v6-navy);
+  font-family: var(--font-technical);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+}
+.tr-mark-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.tr-foot { margin-top: 1.75rem; display: flex; justify-content: center; }
+.tr-more { margin: 0; color: #fff; }
+.tr :focus-visible { outline: 3px solid var(--v6-focus-dark); outline-offset: 3px; }
+/* Narrow screens: two across, the latest year full width underneath. */
+@media (max-width: 679px) {
+  .tr-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tr-card { aspect-ratio: 4 / 5; }
+  .tr-card:last-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .tr-year { font-size: 1.9rem; }
+  .tr-title { min-height: 0; font-size: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html[data-motion="on"] .tr-card {
+      animation: v6-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    html[data-motion="on"] .tr-card:nth-child(2) { animation-range: entry 6% entry 76%; }
+    html[data-motion="on"] .tr-card:nth-child(3) { animation-range: entry 12% entry 82%; }
+    html[data-motion="on"] .tr-card:nth-child(4) { animation-range: entry 18% entry 88%; }
+    html[data-motion="on"] .tr-card:nth-child(5) { animation-range: entry 24% entry 94%; }
+  }
+}
+
+/* ======================================================================
+   Version A, refined (ORRAVAN_EDITION=refined; Danny's direction, 2 Dec).
+   Same type and colours as A; three sections re-laid: six milestone
+   cards, the four services with photo above and words below, and the
+   industries we serve above the FAQ.
+   ====================================================================== */
+
+.rx-eyebrow {
+  font-family: var(--font-technical);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 0.9rem;
+}
+.rx-h2 { max-width: 22ch; }
+.rx-h2 > span { display: block; }
+.rx-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.rx-copy { margin-top: 1rem; max-width: 52ch; font-size: 18px; line-height: 1.5; color: #4a5562; }
+
+/* History: three across, two rows; each card a photo, year, title, line. */
+.rs { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.rs-in { max-width: var(--v6-max); }
+.rs-copy { color: rgba(255, 255, 255, 0.78); }
+.rs-grid {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.rs-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.rs-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rs-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 24, 60, 0.9) 0%, rgba(8, 24, 60, 0.4) 45%, rgba(8, 24, 60, 0) 72%);
+  pointer-events: none;
+}
+.rs-card-marks { background: linear-gradient(160deg, #1b4fae 0%, #0b2f73 100%); }
+.rs-card-marks::after { content: none; }
+.rs-card .tr-marks { inset: 0 0 42% 0; }
+.rs-text { position: absolute; z-index: 1; left: 1.1rem; right: 1.1rem; bottom: 1rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.rs-year { font-size: clamp(1.6rem, 1.1rem + 1.2vw, 2.2rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1; margin-bottom: 0.25rem; }
+.rs-title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.rs-line { font-size: 13.5px; line-height: 1.35; color: rgba(255, 255, 255, 0.8); }
+@media (max-width: 679px) {
+  .rs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rs-card { aspect-ratio: 4 / 5; }
+  .rs-text { left: 0.85rem; right: 0.85rem; bottom: 0.85rem; }
+  .rs-year { font-size: 1.6rem; }
+  .rs-title { font-size: 14px; }
+  .rs-line { font-size: 12.5px; }
+}
+
+/* Expertise: two by two, photo above, words below. */
+.rw { background: #fff; padding-block: var(--v6-rhythm); }
+.rw .rx-eyebrow { color: var(--v6-navy); opacity: 1; }
+.rw-grid {
+  margin: 3rem auto 0;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 1.25rem;
+}
+.rw-card { display: flex; flex-direction: column; color: #0b1a33; }
+.rw-media { display: block; overflow: hidden; border-radius: 16px; aspect-ratio: 16 / 10; background: var(--v6-light-bg); }
+.rw-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rw-card:hover .rw-media img { transform: scale(1.04); }
+.rw-kicker {
+  margin-top: 1.1rem;
+  font-family: var(--font-technical);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v6-navy);
+}
+.rw-name { margin-top: 0.4rem; font-size: clamp(20px, 0.9rem + 0.8vw, 24px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
+.rw-line { margin-top: 0.35rem; font-size: 15.5px; line-height: 1.45; color: #4a5562; }
+.rw-cta { margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.35rem; font-size: 14px; font-weight: 600; color: var(--v6-navy); }
+.rw-card:hover .rw-cta { text-decoration: underline; text-underline-offset: 3px; }
+.rw-card:focus-visible { outline: 3px solid var(--v6-focus); outline-offset: 6px; border-radius: 16px; }
+@media (max-width: 599px) {
+  .rw-grid { grid-template-columns: 1fr; gap: 2.25rem; max-width: 30rem; }
+}
+
+/* Industries we serve: six marks, three across, on the light ground. */
+.ri { background: var(--v6-light-bg); padding-block: var(--v6-rhythm); }
+.ri .rx-eyebrow { color: #4a5562; }
+.ri-grid {
+  margin: 3rem auto 0;
+  max-width: 48rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1rem;
+}
+.ri-item { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; }
+.ri-icon { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 14px; background: #fff; color: var(--v6-navy); box-shadow: inset 0 0 0 1px rgba(16, 61, 145, 0.12); }
+.ri-icon svg { width: 55%; height: 55%; }
+.ri-name { font-size: 15.5px; font-weight: 600; color: #0b1a33; }
+.ri-foot { margin-top: 2.75rem; display: flex; justify-content: center; }
+.ri-more { color: var(--v6-navy); }
+@media (max-width: 519px) {
+  .ri-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 0.75rem; }
+  .ri-name { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html[data-motion="on"] .rs-card,
+    html[data-motion="on"] .rw-card,
+    html[data-motion="on"] .ri-item {
+      animation: v6-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    html[data-motion="on"] .rs-card:nth-child(3n+2),
+    html[data-motion="on"] .rw-grid > li:nth-child(2n) .rw-card,
+    html[data-motion="on"] .ri-item:nth-child(3n+2) { animation-range: entry 8% entry 78%; }
+    html[data-motion="on"] .rs-card:nth-child(3n),
+    html[data-motion="on"] .ri-item:nth-child(3n) { animation-range: entry 16% entry 86%; }
+  }
+}
+
+/* ----------------------------------------------------------------------
+   Refined edition, inner pages: the same template as the homepage (Alex,
+   2 Dec: "match the template so it looks like it all ties together").
+   White ground, the homepage's Inter headlines in place of Bebas, the
+   opening centred, navy instead of black for the closing band, soft
+   rounded cards and photographs. Markup is unchanged.
+   ---------------------------------------------------------------------- */
+
+html[data-edition="refined"] {
+  --paper: #fff;
+  --bone: #fff;
+  --rule: #e3e7ec;
+}
+html[data-edition="refined"] body { background: #fff; }
+html[data-edition="refined"] .o-display {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: -0.03em !important;
+  line-height: 1.06 !important;
+  text-wrap: balance;
+}
+/* The opening: eyebrow, headline and lede in one centred column. */
+html[data-edition="refined"] .o-page-hero { border-bottom: 0; }
+html[data-edition="refined"] .o-page-hero .o-band-in {
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-items: center;
+  text-align: center;
+  gap: 1.25rem !important;
+}
+html[data-edition="refined"] .o-page-hero h1 { font-size: clamp(2.4rem, 1.8rem + 2.6vw, 3.8rem) !important; }
+html[data-edition="refined"] .o-page-hero .o-label {
+  font-size: 12.5px !important;
+  letter-spacing: 0.14em;
+  color: var(--v6-navy) !important;
+}
+html[data-edition="refined"] .o-page-hero .o-band-in > div:last-child { justify-items: center; padding-right: 0 !important; }
+html[data-edition="refined"] .o-page-hero .o-band-in > div:last-child > p:first-child {
+  margin-inline: auto;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #4a5562;
+}
+html[data-edition="refined"] .o-page-hero ul { justify-content: center; }
+/* The closing band and any other dark band: the homepage navy. */
+html[data-edition="refined"] .bg-\[\#111214\] { background: var(--v6-navy) !important; }
+/* Cards and photographs: rounded, quiet. */
+html[data-edition="refined"] .o-list-block {
+  border: 0;
+  border-radius: 16px;
+  background: var(--v6-light-bg);
+  box-shadow: inset 0 0 0 1px rgba(16, 61, 145, 0.08);
+}
+html[data-edition="refined"] .o-list-block li::before { background: var(--v6-navy); }
+html[data-edition="refined"] .o-card { border-radius: 16px; border-color: #e3e7ec; }
+html[data-edition="refined"] main .o-band-in img { border-radius: 16px; }
+html[data-edition="refined"] .o-chip { border-color: #dfe5ec; background: var(--v6-light-bg); }
+/* One column for every band, as on the homepage: no empty rail on the
+   left. A band whose first column holds a heading stacks it on top. */
+html[data-edition="refined"] main .o-band-in {
+  grid-template-columns: minmax(0, 1fr) !important;
+  max-width: 56rem;
+  padding-left: var(--v6-gutter) !important;
+}
+html[data-edition="refined"] main .o-band-in > div:empty { display: none; }
+html[data-edition="refined"] main .o-band-in > * { padding-right: 0 !important; }
+/* The closing band, centred like the homepage sections. */
+html[data-edition="refined"] .bg-\[\#111214\] .o-band-in { justify-items: center; text-align: center; }
+html[data-edition="refined"] .bg-\[\#111214\] .o-band-in .flex { justify-content: center; }
+html[data-edition="refined"] .bg-\[\#111214\] .o-band-in p { margin-inline: auto; color: rgba(255, 255, 255, 0.78); }
+html[data-edition="refined"] .bg-\[\#111214\] h2 span { display: inline; }
+html[data-edition="refined"] .bg-\[\#111214\] h2 span + span::before { content: " "; }
+html[data-edition="refined"] .bg-\[\#111214\] a[href^="tel:"] {
+  min-height: 48px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* History, words only (ORRAVAN_STORY=text): Danny's mockups show the six
+   milestones as text, so each card is a quiet panel with a rule on top. */
+.rs-plain { gap: 0.75rem; }
+.rs-card-plain {
+  aspect-ratio: auto;
+  min-height: 11.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+}
+.rs-card-plain::after { content: none; }
+.rs-card-plain .rs-text { position: static; padding: 1.5rem 1.4rem 1.4rem; justify-content: flex-end; width: 100%; }
+.rs-card-plain .rs-year { font-size: clamp(2.2rem, 1.4rem + 2vw, 3.2rem); margin-bottom: 0.6rem; color: #fff; }
+@media (max-width: 679px) {
+  .rs-card-plain { aspect-ratio: auto; min-height: 9.5rem; }
+  .rs-card-plain .rs-text { padding: 1.1rem 1rem 1rem; }
+  .rs-card-plain .rs-year { font-size: 2rem; }
+}
+
+/* ----------------------------------------------------------------------
+   Round 3 on Version 1 (Alex, 7 Dec; ORRAVAN_R3=on).
+   ---------------------------------------------------------------------- */
+
+/* The team's headshots, three at a time, under the hero. */
+.tc { background: #fff; padding-bottom: var(--v6-rhythm); }
+.tc-eyebrow { text-align: center; color: var(--v6-navy); opacity: 1; }
+.tc-row {
+  margin: 1.5rem auto 0;
+  max-width: 48rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.tc-card { display: flex; flex-direction: column; align-items: center; text-align: center; animation: tc-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.tc-card:nth-child(2) { animation-delay: 80ms; }
+.tc-card:nth-child(3) { animation-delay: 160ms; }
+.tc-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: var(--v6-light-bg); }
+.tc-name { margin-top: 0.85rem; font-size: 16px; font-weight: 600; color: #0b1a33; }
+.tc-role { margin-top: 0.15rem; font-size: 14px; color: #4a5562; }
+.tc-foot { margin-top: 2rem; display: flex; justify-content: center; }
+.tc-more { color: var(--v6-navy); }
+@keyframes tc-in {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-card { animation: none; }
+}
+@media (max-width: 519px) {
+  .tc-row { gap: 0.6rem; }
+  .tc-name { font-size: 13.5px; }
+  .tc-role { font-size: 12px; }
+}
+
+/* The history scrolls inside the blue band: header and link stay put,
+   the six milestones move under a soft fade. */
+.rs-scroll {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  max-height: min(62vh, 34rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+  padding-right: 0.4rem;
+  border-radius: 16px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
+  padding-bottom: 2.5rem;
+}
+.rs-scroll:focus-visible { outline: 3px solid var(--v6-focus-dark); outline-offset: 4px; }
+.rs-scroll .rs-grid { margin-top: 0; }
+
+/* 2018: Orravan's own SBE and MBE certificates in place of the initials. */
+.rs-logos {
+  position: absolute;
+  inset: 0 0 40% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+.rs-logos li { height: 100%; max-height: 7.5rem; aspect-ratio: 1; display: grid; place-items: center; background: #fff; border-radius: 14px; padding: 0.4rem; }
+.rs-logos img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ======================================================================
+   The 7 Dec call with Alex (ORRAVAN_R3=on), both versions.
+   ====================================================================== */
+
+/* Tighter: one shorter rhythm between sections, and less air inside
+   each, so the page reads as one piece instead of spread out. */
+html[data-r3="on"] {
+  --v6-rhythm: clamp(3rem, 5.5vw, 4.5rem);
+  --band-y: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+html[data-r3="on"] .hx { padding-top: clamp(2.5rem, 5.5vw, 4rem); }
+html[data-r3="on"] .hx-sub { margin-top: 1rem; }
+html[data-r3="on"] .hx-actions { margin-top: 1.5rem; }
+html[data-r3="on"] .hx-media { margin-top: clamp(2rem, 4vw, 2.75rem); }
+html[data-r3="on"] .rx-eyebrow { margin-bottom: 0.6rem; }
+html[data-r3="on"] .rx-copy { margin-top: 0.75rem; }
+html[data-r3="on"] .rs { padding-block: var(--v6-rhythm); }
+html[data-r3="on"] .rs-scroll { margin-top: 2rem; }
+html[data-r3="on"] .tr-more, html[data-r3="on"] .tx-more { margin-top: 1.5rem; }
+html[data-r3="on"] .rw-grid { margin-top: 2.25rem; gap: 2rem 1.25rem; }
+html[data-r3="on"] .ri-grid { margin-top: 2.25rem; gap: 1.75rem 1rem; }
+html[data-r3="on"] .ri-foot { margin-top: 2rem; }
+html[data-r3="on"] .fx .o-band-in { gap: 2rem; }
+
+/* "Where mechanical meets intelligence": the same type, in a box as wide
+   as the photo row, so it reaches out to the cards' edges. */
+html[data-r3="on"] .rw-head { max-width: 56rem; margin-inline: auto; }
+html[data-r3="on"] .rw-head .rx-h2,
+html[data-r3="on"] .rw-head .rx-copy { max-width: none; }
+
+/* Meet the team: under the industries, above the FAQ. */
+html[data-r3="on"] .tc { background: #fff; padding-block: var(--v6-rhythm); }
+.tc-head { margin-bottom: 0; }
+html[data-r3="on"] .tc-row { margin-top: 2.25rem; max-width: 52rem; }
+.tc-link { display: flex; flex-direction: column; align-items: center; color: inherit; border-radius: 18px; }
+.tc-link:focus-visible { outline: 3px solid var(--v6-focus); outline-offset: 6px; }
+.tc-photo { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 18px; }
+.tc-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0 !important; transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tc-link:hover .tc-photo img { transform: scale(1.04); }
+.tc-link:hover .tc-name { color: var(--v6-navy); }
+.tc-card img { border-radius: 0; }
+.tc-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: var(--v6-navy);
+  color: #fff;
+  font-family: var(--font-technical);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: tag-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes tag-in {
+  from { opacity: 0; transform: translate(-10px, -6px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-tag { animation: none; }
+  .tc-link:hover .tc-photo img { transform: none; }
+}
+@media (max-width: 519px) {
+  .tc-tag { top: 0.4rem; left: 0.4rem; padding: 0.25rem 0.45rem; font-size: 9px; }
+}
+
+/* 2018: the SBE and MBE certificates, framed and hung (Nelson, 8 Dec:
+   "more realistic, less AI"). Each frame is a rendered picture: walnut
+   moulding with mitred corners, a cream mat with a bevel cut, the logo
+   printed on paper, a faint glass sheen (scripts: plaque.py). The card is
+   a plain painted wall, lit from above, and each frame casts a soft
+   shadow on it. The photographic version still waits on Nelson's yes. */
+html[data-r3="on"] .rs-card-logos {
+  background:
+    radial-gradient(90% 60% at 50% -10%, rgba(255, 255, 255, 0.55), transparent 70%),
+    linear-gradient(180deg, #ebe6dc 0%, #ddd6c9 100%);
+}
+html[data-r3="on"] .rs-card-logos::after {
+  content: "";
+  background: linear-gradient(to top, rgba(8, 24, 60, 0.92) 0%, rgba(8, 24, 60, 0.55) 34%, rgba(8, 24, 60, 0) 56%);
+}
+html[data-r3="on"] .rs-logos { inset: 0 0 36% 0; gap: 7%; padding: 1rem 1rem 0.25rem; }
+html[data-r3="on"] .rs-logos li {
+  height: auto;
+  max-height: 100%;
+  width: min(38%, 9.5rem);
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border-radius: 1px;
+  background: transparent;
+  border: 0;
+  box-shadow: 0 1px 1px rgba(40, 28, 12, 0.35), 0 6px 10px -2px rgba(40, 28, 12, 0.28), 0 18px 30px -8px rgba(40, 28, 12, 0.3);
+}
+html[data-r3="on"] .rs-logos img { object-fit: cover; border-radius: 1px; }
+html[data-r3="on"] .rs-logos li:nth-child(2) { transform: translateY(3%); }
+
+/* Team page: softer grey behind the photos (done in the files), the dark
+   corners gone, a simple thicker border, and a corner tag on each photo
+   that slides in as the card arrives. */
+html[data-r3="on"] .o-team-portrait {
+  position: relative;
+  background: #e2e6eb;
+  border: 6px solid #eef2f6;
+  border-radius: 20px;
+}
+html[data-r3="on"] main .o-band-in .o-team-portrait img { border-radius: 14px; }
+html[data-r3="on"] .o-team-portrait img { filter: none; }
+html[data-r3="on"] .o-team-portrait[data-big] { border-width: 4px; border-radius: 16px; }
+.o-team-portrait .o-team-tag {
+  position: absolute;
+  z-index: 1;
+  line-height: 1;
+  white-space: nowrap;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--v6-navy);
+  font-family: var(--font-technical);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(11, 35, 80, 0.12);
+  opacity: 0;
+  transform: translate(-8px, -6px);
+  transition: opacity 500ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 500ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 200ms, color 200ms;
+}
+.o-reveal[data-in="true"] .o-team-portrait .o-team-tag { opacity: 1; transform: none; }
+.o-team-card:hover .o-team-portrait .o-team-tag,
+.o-team-card:focus-visible .o-team-portrait .o-team-tag { background: var(--v6-navy); color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .o-team-portrait .o-team-tag { opacity: 1; transform: none; transition: none; }
+}
+/* The careers points: no black boxes on the navy, just quiet panels. */
+html[data-r3="on"] .o-team-values { background: transparent; border: 0; gap: 0.75rem; }
+html[data-r3="on"] .o-team-values li {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 1.1rem 1rem;
+}
+html[data-r3="on"] .o-team-values p { color: rgba(255, 255, 255, 0.78); font-size: 14px; }
+html[data-r3="on"] .o-team-values span { color: #fff; font-size: 11px; }
+
+/* Inner pages: title and paragraph closer, and less air between the
+   opening and the first section (the Automation page, and the rest). */
+html[data-r3="on"][data-edition="refined"] .o-page-hero .o-band-in {
+  gap: 0.9rem !important;
+  padding-bottom: 0 !important;
+}
+html[data-r3="on"][data-edition="refined"] .o-page-hero h1 { margin-top: 0.6rem; }
+
+/* ======================================================================
+   Version 2 (ORRAVAN_BLUE=on): one blue field from the history to the
+   FAQ, after Apple's iPad Pro page in Orravan's colours. Second pass
+   (Nelson, 8 Dec, "think like Apple"): no drawing, no grid, no moving
+   air. Big type, one idea per screen, a hero picture that grows to fill
+   the screen as you scroll, headlines that light up as they arrive, and
+   photographs that settle from a slight zoom.
+   ====================================================================== */
+
+html[data-blue="on"] {
+  --bz-ink: #fff;
+  --bz-soft: rgba(255, 255, 255, 0.74);
+  --bz-ice: #9fd6ff;
+  --bz-panel: rgba(255, 255, 255, 0.06);
+  --bz-rule: rgba(255, 255, 255, 0.14);
+}
+
+/* The hero stays white and minimal (Alex and Danny like the first page
+   as it is); the headline gets the bigger, tighter Apple set. */
+html[data-blue="on"] .hx-h1 {
+  font-size: clamp(2.8rem, 1.6rem + 5vw, 5.6rem);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+html[data-blue="on"] .hx { padding-bottom: 0; }
+
+html[data-blue="on"] .bz {
+  position: relative;
+  isolation: isolate;
+  color: var(--bz-ink);
+  background: linear-gradient(180deg, #103d91 0%, #0f3a8a 50%, #0d337c 100%);
+}
+.bz-body { position: relative; z-index: 1; }
+
+/* The field's light: three soft pools of lighter blue that drift on long,
+   unrelated cycles (70 to 110 seconds), so nothing reads as a loop. They
+   hold still under reduced motion. Transform only. */
+.bz-glow {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-bottom: -100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.bz-glow span {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(84, 154, 255, 0.38) 0%, rgba(58, 125, 240, 0.15) 38%, rgba(36, 95, 206, 0) 68%);
+  will-change: transform;
+}
+.bz-glow span:nth-child(1) { left: -18vmax; top: -22vmax; animation: bz-drift-a 90s ease-in-out infinite alternate; }
+.bz-glow span:nth-child(2) { right: -22vmax; top: 18vh; width: 54vmax; height: 54vmax; opacity: 0.8; animation: bz-drift-b 110s ease-in-out infinite alternate; }
+.bz-glow span:nth-child(3) { left: 22vw; bottom: -30vmax; width: 48vmax; height: 48vmax; opacity: 0.6; animation: bz-drift-c 70s ease-in-out infinite alternate; }
+@keyframes bz-drift-a { to { transform: translate3d(14vw, 10vh, 0) scale(1.08); } }
+@keyframes bz-drift-b { to { transform: translate3d(-16vw, -8vh, 0) scale(0.92); } }
+@keyframes bz-drift-c { to { transform: translate3d(10vw, -12vh, 0) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) {
+  .bz-glow span { animation: none; }
+}
+
+/* Every section on the field: no ground of its own, white type. */
+html[data-blue="on"] .bz .rs, html[data-blue="on"] .bz .rw, html[data-blue="on"] .bz .ri, html[data-blue="on"] .bz .tc, html[data-blue="on"] .bz .fx > section{ background: transparent; color: var(--bz-ink); }
+html[data-blue="on"] .bz .rx-eyebrow, html[data-blue="on"] .bz .rw .rx-eyebrow, html[data-blue="on"] .bz .ri .rx-eyebrow, html[data-blue="on"] .bz .tc-eyebrow{ color: #ffc72c; opacity: 1; }
+html[data-blue="on"] .bz .rx-copy, html[data-blue="on"] .bz .rs-copy, html[data-blue="on"] .bz .fx h2 + p{ color: var(--bz-soft); }
+html[data-blue="on"] .bz .tx-h2, html[data-blue="on"] .bz .fx h2{
+  font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+/* The second line of each headline in ice blue, as Apple tints theirs. */
+html[data-blue="on"] .bz .rx-h2 > span + span,
+html[data-blue="on"] .bz .rw .rx-h2{
+  background: linear-gradient(90deg, #ffffff 0%, var(--bz-ice) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-blue="on"] .bz .rs, html[data-blue="on"] .bz .rw, html[data-blue="on"] .bz .ri, html[data-blue="on"] .bz .tc{ padding-block: clamp(4rem, 8vw, 6.5rem); }
+html[data-blue="on"] .bz .v6-link, html[data-blue="on"] .bz .tx-more, html[data-blue="on"] .bz .ri-more, html[data-blue="on"] .bz .tc-more{ color: #fff; }
+html[data-blue="on"] .bz :focus-visible{ outline-color: var(--v6-focus-dark); }
+
+/* History: the heading holds on the left while the six milestones pass
+   it on the right, so the story reads in the blue without a box of its
+   own to scroll. */
+@media (min-width: 1000px) {
+  html[data-blue="on"] .bz .rs-in{
+    max-width: 72rem;
+    display: grid;
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    column-gap: 3.5rem;
+    align-items: start;
+  }
+  html[data-blue="on"] .bz .rs .tx-head{
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--bar-h) + 3rem);
+    align-items: flex-start;
+    text-align: left;
+  }
+  html[data-blue="on"] .bz .rs .tx-h2{ font-size: clamp(2.6rem, 1.4rem + 2.6vw, 3.9rem); }
+  html[data-blue="on"] .bz .rs-flow{ grid-column: 2; grid-row: 1 / span 2; }
+  html[data-blue="on"] .bz .rs-flow .rs-grid{ margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  html[data-blue="on"] .bz .rs .tr-foot{ grid-column: 2; grid-row: 3; }
+  html[data-blue="on"] .bz .rs .tr-more{ margin: 2rem 0 0; }
+}
+html[data-blue="on"] .bz .rs-flow .rs-grid{ margin-top: 2rem; }
+html[data-blue="on"] .bz .rs-card{ border-radius: 22px; aspect-ratio: 4 / 5; box-shadow: 0 30px 60px rgba(4, 14, 40, 0.35); }
+html[data-blue="on"] .bz .rs-year{ font-size: clamp(2.2rem, 1.4rem + 2vw, 3.2rem); }
+
+/* Expertise: four glass panels, photo on top, roomier than Version 1. */
+html[data-blue="on"] .bz .rw-grid { max-width: 64rem; gap: 1.25rem; }
+html[data-blue="on"] .bz .rw-head{ max-width: 64rem; }
+html[data-blue="on"] .bz .rw-card{
+  height: 100%;
+  padding: 0.75rem 0.75rem 1.4rem;
+  border-radius: 26px;
+  background: var(--bz-panel);
+  border: 1px solid var(--bz-rule);
+  color: #fff;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 300ms, border-color 300ms, transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html[data-blue="on"] .bz .rw-card:hover{ background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-4px); }
+html[data-blue="on"] .bz .rw-media{ border-radius: 18px; background: rgba(255, 255, 255, 0.05); }
+html[data-blue="on"] .bz .rw-kicker, html[data-blue="on"] .bz .rw-name, html[data-blue="on"] .bz .rw-line, html[data-blue="on"] .bz .rw-cta{ padding-inline: 0.6rem; }
+html[data-blue="on"] .bz .rw-kicker{ color: var(--bz-ice); }
+html[data-blue="on"] .bz .rw-line{ color: var(--bz-soft); }
+html[data-blue="on"] .bz .rw-cta{ color: #ffc72c; }
+html[data-blue="on"] .bz .rw-grid > li{ height: 100%; }
+
+/* Industries: white line marks on glass tiles. */
+html[data-blue="on"] .bz .ri-icon { background: var(--bz-panel); color: #fff; box-shadow: inset 0 0 0 1px var(--bz-rule); width: 4rem; height: 4rem; border-radius: 18px; }
+html[data-blue="on"] .bz .ri-name{ color: #fff; }
+html[data-blue="on"] .bz .ri .rx-eyebrow{ color: #ffc72c; }
+
+/* Meet the team, on the blue. */
+html[data-blue="on"] .bz .tc-name { color: #fff; }
+html[data-blue="on"] .bz .tc-role{ color: var(--bz-soft); }
+html[data-blue="on"] .bz .tc-link:hover .tc-name{ color: var(--bz-ice); }
+html[data-blue="on"] .bz .tc-photo{ border-radius: 22px; box-shadow: 0 24px 50px rgba(4, 14, 40, 0.35); }
+html[data-blue="on"] .bz .tc-tag{ background: #ffc72c; color: #0b2350; }
+
+/* FAQ, on the blue: hairlines and the open answer in white. */
+html[data-blue="on"] .bz .fx .o-faq { border-top-color: var(--bz-rule); }
+html[data-blue="on"] .bz .fx .o-faq-item{ border-bottom-color: var(--bz-rule); }
+html[data-blue="on"] .bz .fx .o-faq-q, html[data-blue="on"] .bz .fx .o-faq-mark, html[data-blue="on"] .bz .fx button{ color: #fff; }
+html[data-blue="on"] .bz .fx .o-faq-n{ color: var(--bz-ice); }
+html[data-blue="on"] .bz .fx .o-faq-a p{ color: var(--bz-soft); }
+html[data-blue="on"] .bz .fx .o-faq-item[data-on] .o-faq-mark{ color: #ffc72c; }
+html[data-blue="on"] .bz .fx .o-band-in{ padding-top: clamp(4rem, 8vw, 6rem) !important; padding-bottom: clamp(5rem, 10vw, 8rem) !important; }
+
+/* The scroll-driven card entrances of Version 1 give way to the field's
+   own: each piece rises and settles as it arrives. */
+html[data-blue="on"] .bz .rs-card, html[data-blue="on"] .bz .rw-card, html[data-blue="on"] .bz .ri-item{ animation: none !important; }
+html[data-blue="on"] .bz[data-live] [data-rise]{
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition: opacity 1000ms cubic-bezier(0.25, 0.1, 0.25, 1), transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Headline lines are lit by the scroll; photos settle from a zoom. */
+html[data-blue="on"] .bz[data-live] .rx-h2 > span,
+html[data-blue="on"] .bz[data-live] .fx h2 { transition: opacity 120ms linear; }
+html[data-blue="on"] .bz .rs-card > img { will-change: scale; }
+html[data-blue="on"] .bz[data-live] [data-rise][data-in]{ opacity: 1; transform: none; }
+html[data-blue="on"] .bz[data-live] .rs-card:nth-child(2n)[data-rise],
+html[data-blue="on"] .bz[data-live] .rw-grid > li:nth-child(2n)[data-rise],
+html[data-blue="on"] .bz[data-live] .ri-item:nth-child(3n+2)[data-rise]{ transition-delay: 90ms; }
+html[data-blue="on"] .bz[data-live] .ri-item:nth-child(3n)[data-rise]{ transition-delay: 180ms; }
+
+@media (max-width: 699px) {
+  html[data-blue="on"] .bz .rs-card{ aspect-ratio: 4 / 5; }
+}
+
+/* ---- Version 2 hero: the picture grows to fill the screen ------------
+   Static (phones, reduced motion, no JavaScript): the Version 1 picture.
+   Live: a 200vh track; the stage holds while the frame scales from the
+   column width to full bleed, the photo settles, a navy veil comes up
+   and one line rises over it. Transforms and opacity only. */
+html[data-blue="on"] .hx { padding-bottom: 0; }
+.ah {
+  --ah-inset: min(calc(var(--v6-max) - 2 * var(--v6-gutter)), calc(100vw - 2 * var(--v6-gutter)));
+  max-width: var(--v6-max);
+  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+  padding: 0 var(--v6-gutter) var(--v6-rhythm);
+  animation: v6-rise 900ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.ah-frame { position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 16 / 9; background: #103d91; }
+.ah-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ah-veil, .ah-line { display: none; }
+.ah[data-live] {
+  max-width: none;
+  height: 220vh;
+  padding: 0;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  animation: none;
+}
+.ah[data-live] .ah-stage {
+  position: sticky;
+  top: var(--bar-h);
+  height: calc(100vh - var(--bar-h));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.ah[data-live] .ah-frame {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+.ah[data-live] .ah-img { will-change: transform; }
+.ah[data-live] .ah-veil {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 61, 145, 0.35) 0%, rgba(16, 61, 145, 0.75) 60%, #103d91 100%);
+  opacity: 0;
+}
+.ah[data-live] .ah-line {
+  display: block;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0 var(--v6-gutter);
+  max-width: 16ch;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(3rem, 1.4rem + 5.5vw, 6.5rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Team page (8 Dec, Nelson's screenshot): the old two-column layout
+   pinned the team heading beside the list. Here the heading sits above
+   the list, so a pinned heading stayed put while the photos scrolled
+   over it and the big type showed through behind them. Let it scroll
+   away with the page. */
+@media (min-width: 1024px) {
+  #org > div > :first-child { position: static; top: auto; }
+}
+
+/* ======================================================================
+   Version 1, Alex's 8 Dec notes (ORRAVAN_R4=on): one blue field from the
+   history to the FAQ, as on Version 2, with Version 1's own type and
+   motion. The blue starts right where the hero photo ends: no white gap.
+   ====================================================================== */
+html[data-r4="on"] {
+  --bz-ink: #fff;
+  --bz-soft: rgba(255, 255, 255, 0.74);
+  --bz-ice: #9fd6ff;
+  --bz-panel: rgba(255, 255, 255, 0.06);
+  --bz-rule: rgba(255, 255, 255, 0.14);
+}
+html[data-r4="on"] .hx,
+html[data-r4="on"][data-motion="on"] .hx { padding-bottom: 0; }
+/* While the photo is still inset (phones, or before it opens out), its
+   bottom edge sits square on the blue. */
+html[data-r4="on"] .hx-media img { border-bottom-left-radius: 0; border-bottom-right-radius: 0; display: block; }
+html[data-r4="on"] .b1 { background: var(--v6-navy); color: #fff; }
+/* Every section on the field: no ground of its own, white type. */
+html[data-r4="on"] .b1 .rs, html[data-r4="on"] .b1 .rw, html[data-r4="on"] .b1 .ri, html[data-r4="on"] .b1 .tc, html[data-r4="on"] .b1 .fx > section{ background: transparent; color: var(--bz-ink); }
+html[data-r4="on"] .b1 .rw .rx-eyebrow, html[data-r4="on"] .b1 .ri .rx-eyebrow, html[data-r4="on"] .b1 .tc-eyebrow{ color: #ffc72c; opacity: 1; }
+html[data-r4="on"] .b1 .rx-copy, html[data-r4="on"] .b1 .rs-copy, html[data-r4="on"] .b1 .fx h2 + p{ color: var(--bz-soft); }
+html[data-r4="on"] .b1 .v6-link, html[data-r4="on"] .b1 .tx-more, html[data-r4="on"] .b1 .ri-more, html[data-r4="on"] .b1 .tc-more{ color: #fff; }
+html[data-r4="on"] .b1 :focus-visible{ outline-color: var(--v6-focus-dark); }
+
+/* Expertise: four glass panels, photo on top, roomier than Version 1. */
+html[data-r4="on"] .b1 .rw-card{
+  height: 100%;
+  padding: 0.75rem 0.75rem 1.4rem;
+  border-radius: 26px;
+  background: var(--bz-panel);
+  border: 1px solid var(--bz-rule);
+  color: #fff;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 300ms, border-color 300ms, transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html[data-r4="on"] .b1 .rw-card:hover{ background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-4px); }
+html[data-r4="on"] .b1 .rw-media{ border-radius: 18px; background: rgba(255, 255, 255, 0.05); }
+html[data-r4="on"] .b1 .rw-kicker, html[data-r4="on"] .b1 .rw-name, html[data-r4="on"] .b1 .rw-line, html[data-r4="on"] .b1 .rw-cta{ padding-inline: 0.6rem; }
+html[data-r4="on"] .b1 .rw-kicker{ color: var(--bz-ice); }
+html[data-r4="on"] .b1 .rw-line{ color: var(--bz-soft); }
+html[data-r4="on"] .b1 .rw-cta{ color: #ffc72c; }
+html[data-r4="on"] .b1 .rw-grid > li{ height: 100%; }
+
+/* Industries: white line marks on glass tiles. */
+html[data-r4="on"] .b1 .ri-icon { background: var(--bz-panel); color: #fff; box-shadow: inset 0 0 0 1px var(--bz-rule); width: 4rem; height: 4rem; border-radius: 18px; }
+html[data-r4="on"] .b1 .ri-name{ color: #fff; }
+html[data-r4="on"] .b1 .ri .rx-eyebrow{ color: #ffc72c; }
+
+/* Meet the team, on the blue. */
+html[data-r4="on"] .b1 .tc-name { color: #fff; }
+html[data-r4="on"] .b1 .tc-role{ color: var(--bz-soft); }
+html[data-r4="on"] .b1 .tc-link:hover .tc-name{ color: var(--bz-ice); }
+html[data-r4="on"] .b1 .tc-photo{ border-radius: 22px; box-shadow: 0 24px 50px rgba(4, 14, 40, 0.35); }
+html[data-r4="on"] .b1 .tc-tag{ background: #ffc72c; color: #0b2350; }
+
+/* FAQ, on the blue: hairlines and the open answer in white. */
+html[data-r4="on"] .b1 .fx .o-faq { border-top-color: var(--bz-rule); }
+html[data-r4="on"] .b1 .fx .o-faq-item{ border-bottom-color: var(--bz-rule); }
+html[data-r4="on"] .b1 .fx .o-faq-q, html[data-r4="on"] .b1 .fx .o-faq-mark, html[data-r4="on"] .b1 .fx button{ color: #fff; }
+html[data-r4="on"] .b1 .fx .o-faq-n{ color: var(--bz-ice); }
+html[data-r4="on"] .b1 .fx .o-faq-a p{ color: var(--bz-soft); }
+html[data-r4="on"] .b1 .fx .o-faq-item[data-on] .o-faq-mark{ color: #ffc72c; }
+
