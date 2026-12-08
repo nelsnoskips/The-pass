@@ -11,7 +11,7 @@ import {
 import { Band, Head } from "./sections-a";
 import { Reveal } from "./ui";
 import { asset } from "@/lib/images";
-import { R3, tagFor, teamPhoto } from "@/lib/r3";
+import { R3, R4, tagFor, teamPhoto } from "@/lib/r3";
 
 /**
  * Meet the team.
@@ -110,7 +110,8 @@ function Portrait({ p, big }: { p: Person; big?: boolean }) {
       )}
       {/* 7 Dec call: a corner tag on each photo that slides in as the
           card arrives, and turns blue on hover. */}
-      {R3 && !big && <span className="o-team-tag">{tagFor(p)}</span>}
+      {/* Alex, 8 Dec: keep the tags on the homepage, not on this page. */}
+      {R3 && !R4 && !big && <span className="o-team-tag">{tagFor(p)}</span>}
     </span>
   );
 }

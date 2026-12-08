@@ -15,7 +15,10 @@ import { Band, Head } from "./sections-a";
  * rendered from the same array, so they cannot drift apart.
  */
 export function Faq() {
-  const [open, setOpen] = useState<number | null>(0);
+  /* Alex, 8 Dec: every question starts closed, so the list takes less room. */
+  const [open, setOpen] = useState<number | null>(
+    process.env.NEXT_PUBLIC_ORRAVAN_R4 === "on" ? null : 0,
+  );
 
   const ld = {
     "@context": "https://schema.org",

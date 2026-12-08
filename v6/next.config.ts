@@ -48,10 +48,14 @@ const r3 = process.env.ORRAVAN_R3 ?? "off";
     iPad Pro page (Nelson, 8 Dec). Needs ORRAVAN_R3=on. */
 const blue = process.env.ORRAVAN_BLUE ?? "off";
 
+/** ORRAVAN_R4=on applies Alex's 8 Dec notes on Version 1: one blue field
+    from the history to the FAQ, the FAQ closed, one "Meet the team". */
+const r4 = process.env.ORRAVAN_R4 ?? "off";
+
 const nextConfig: NextConfig = {
   output: "export",
   basePath: base,
-  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_ORRAVAN_STYLE: style, NEXT_PUBLIC_ORRAVAN_TILES: tiles, NEXT_PUBLIC_ORRAVAN_MOTION: motion, NEXT_PUBLIC_ORRAVAN_TIMELINE: timeline, NEXT_PUBLIC_ORRAVAN_EDITION: edition, NEXT_PUBLIC_ORRAVAN_STORY: story, NEXT_PUBLIC_ORRAVAN_CARDS: cards, NEXT_PUBLIC_ORRAVAN_R3: r3, NEXT_PUBLIC_ORRAVAN_BLUE: blue },
+  env: { NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_ORRAVAN_STYLE: style, NEXT_PUBLIC_ORRAVAN_TILES: tiles, NEXT_PUBLIC_ORRAVAN_MOTION: motion, NEXT_PUBLIC_ORRAVAN_TIMELINE: timeline, NEXT_PUBLIC_ORRAVAN_EDITION: edition, NEXT_PUBLIC_ORRAVAN_STORY: story, NEXT_PUBLIC_ORRAVAN_CARDS: cards, NEXT_PUBLIC_ORRAVAN_R3: r3, NEXT_PUBLIC_ORRAVAN_BLUE: blue, NEXT_PUBLIC_ORRAVAN_R4: r4 },
   // The repo's root lockfile makes Next infer the workspace root one
   // level up, which drags the studio app's middleware into this build.
   turbopack: { root: path.join(__dirname) },

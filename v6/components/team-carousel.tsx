@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { DEPARTMENTS, LEADERSHIP } from "@/lib/company";
 import { asset } from "@/lib/images";
-import { tagFor, teamPhoto } from "@/lib/r3";
+import { R4, tagFor, teamPhoto } from "@/lib/r3";
 
 /**
  * Meet the team.
@@ -98,7 +98,8 @@ export function TeamCarousel() {
         </ul>
         <div className="tc-foot">
           <a href={team} className="v6-link tc-more">
-            Meet the whole team
+            {/* Alex, 8 Dec: "Meet the Whole Team" reads "Meet the Team". */}
+            {R4 ? "Meet the team" : "Meet the whole team"}
           </a>
         </div>
       </div>

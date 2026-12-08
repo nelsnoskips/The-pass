@@ -14,6 +14,8 @@ const R3 = process.env.NEXT_PUBLIC_ORRAVAN_R3 === "on";
 /** The second version from the 7 Dec call: one blue field from the
     history to the FAQ. */
 const BLUE = process.env.NEXT_PUBLIC_ORRAVAN_BLUE === "on";
+/** Alex's 8 Dec notes on Version 1. */
+const R4 = process.env.NEXT_PUBLIC_ORRAVAN_R4 === "on";
 
 /**
  * The homepage, round 4 (Alex and Nelson, 1 Dec): hero, a short stacked
@@ -41,7 +43,9 @@ export default function Home() {
               </FaqFrame>
             </BlueZone>
           ) : (
-            <>
+            /* Alex, 8 Dec: on Version 1 the blue runs from the history to
+               the FAQ, like Version 2, without Version 2's motion. */
+            <div className={R4 ? "b1" : undefined}>
               <Story />
               <Expertise />
               <Industries />
@@ -49,7 +53,7 @@ export default function Home() {
               <FaqFrame>
                 <Faq />
               </FaqFrame>
-            </>
+            </div>
           )
         ) : (
           <>

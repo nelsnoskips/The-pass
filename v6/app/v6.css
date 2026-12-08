@@ -1547,3 +1547,69 @@ html[data-blue="on"] .hx { padding-bottom: 0; }
 @media (min-width: 1024px) {
   #org > div > :first-child { position: static; top: auto; }
 }
+
+/* ======================================================================
+   Version 1, Alex's 8 Dec notes (ORRAVAN_R4=on): one blue field from the
+   history to the FAQ, as on Version 2, with Version 1's own type and
+   motion. The blue starts right where the hero photo ends: no white gap.
+   ====================================================================== */
+html[data-r4="on"] {
+  --bz-ink: #fff;
+  --bz-soft: rgba(255, 255, 255, 0.74);
+  --bz-ice: #9fd6ff;
+  --bz-panel: rgba(255, 255, 255, 0.06);
+  --bz-rule: rgba(255, 255, 255, 0.14);
+}
+html[data-r4="on"] .hx,
+html[data-r4="on"][data-motion="on"] .hx { padding-bottom: 0; }
+/* While the photo is still inset (phones, or before it opens out), its
+   bottom edge sits square on the blue. */
+html[data-r4="on"] .hx-media img { border-bottom-left-radius: 0; border-bottom-right-radius: 0; display: block; }
+html[data-r4="on"] .b1 { background: var(--v6-navy); color: #fff; }
+/* Every section on the field: no ground of its own, white type. */
+html[data-r4="on"] .b1 .rs, html[data-r4="on"] .b1 .rw, html[data-r4="on"] .b1 .ri, html[data-r4="on"] .b1 .tc, html[data-r4="on"] .b1 .fx > section{ background: transparent; color: var(--bz-ink); }
+html[data-r4="on"] .b1 .rw .rx-eyebrow, html[data-r4="on"] .b1 .ri .rx-eyebrow, html[data-r4="on"] .b1 .tc-eyebrow{ color: #ffc72c; opacity: 1; }
+html[data-r4="on"] .b1 .rx-copy, html[data-r4="on"] .b1 .rs-copy, html[data-r4="on"] .b1 .fx h2 + p{ color: var(--bz-soft); }
+html[data-r4="on"] .b1 .v6-link, html[data-r4="on"] .b1 .tx-more, html[data-r4="on"] .b1 .ri-more, html[data-r4="on"] .b1 .tc-more{ color: #fff; }
+html[data-r4="on"] .b1 :focus-visible{ outline-color: var(--v6-focus-dark); }
+
+/* Expertise: four glass panels, photo on top, roomier than Version 1. */
+html[data-r4="on"] .b1 .rw-card{
+  height: 100%;
+  padding: 0.75rem 0.75rem 1.4rem;
+  border-radius: 26px;
+  background: var(--bz-panel);
+  border: 1px solid var(--bz-rule);
+  color: #fff;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 300ms, border-color 300ms, transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html[data-r4="on"] .b1 .rw-card:hover{ background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-4px); }
+html[data-r4="on"] .b1 .rw-media{ border-radius: 18px; background: rgba(255, 255, 255, 0.05); }
+html[data-r4="on"] .b1 .rw-kicker, html[data-r4="on"] .b1 .rw-name, html[data-r4="on"] .b1 .rw-line, html[data-r4="on"] .b1 .rw-cta{ padding-inline: 0.6rem; }
+html[data-r4="on"] .b1 .rw-kicker{ color: var(--bz-ice); }
+html[data-r4="on"] .b1 .rw-line{ color: var(--bz-soft); }
+html[data-r4="on"] .b1 .rw-cta{ color: #ffc72c; }
+html[data-r4="on"] .b1 .rw-grid > li{ height: 100%; }
+
+/* Industries: white line marks on glass tiles. */
+html[data-r4="on"] .b1 .ri-icon { background: var(--bz-panel); color: #fff; box-shadow: inset 0 0 0 1px var(--bz-rule); width: 4rem; height: 4rem; border-radius: 18px; }
+html[data-r4="on"] .b1 .ri-name{ color: #fff; }
+html[data-r4="on"] .b1 .ri .rx-eyebrow{ color: #ffc72c; }
+
+/* Meet the team, on the blue. */
+html[data-r4="on"] .b1 .tc-name { color: #fff; }
+html[data-r4="on"] .b1 .tc-role{ color: var(--bz-soft); }
+html[data-r4="on"] .b1 .tc-link:hover .tc-name{ color: var(--bz-ice); }
+html[data-r4="on"] .b1 .tc-photo{ border-radius: 22px; box-shadow: 0 24px 50px rgba(4, 14, 40, 0.35); }
+html[data-r4="on"] .b1 .tc-tag{ background: #ffc72c; color: #0b2350; }
+
+/* FAQ, on the blue: hairlines and the open answer in white. */
+html[data-r4="on"] .b1 .fx .o-faq { border-top-color: var(--bz-rule); }
+html[data-r4="on"] .b1 .fx .o-faq-item{ border-bottom-color: var(--bz-rule); }
+html[data-r4="on"] .b1 .fx .o-faq-q, html[data-r4="on"] .b1 .fx .o-faq-mark, html[data-r4="on"] .b1 .fx button{ color: #fff; }
+html[data-r4="on"] .b1 .fx .o-faq-n{ color: var(--bz-ice); }
+html[data-r4="on"] .b1 .fx .o-faq-a p{ color: var(--bz-soft); }
+html[data-r4="on"] .b1 .fx .o-faq-item[data-on] .o-faq-mark{ color: #ffc72c; }
+

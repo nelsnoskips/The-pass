@@ -37,7 +37,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-style={process.env.NEXT_PUBLIC_ORRAVAN_STYLE ?? "blue"} data-motion={process.env.NEXT_PUBLIC_ORRAVAN_MOTION ?? "off"} data-edition={process.env.NEXT_PUBLIC_ORRAVAN_EDITION ?? "review"} data-r3={process.env.NEXT_PUBLIC_ORRAVAN_R3 ?? "off"} data-blue={process.env.NEXT_PUBLIC_ORRAVAN_BLUE ?? "off"} className={`${inter.variable} ${bebas.variable} ${plex.variable}`}>
+    <html lang="en" data-style={process.env.NEXT_PUBLIC_ORRAVAN_STYLE ?? "blue"} data-motion={process.env.NEXT_PUBLIC_ORRAVAN_MOTION ?? "off"} data-edition={process.env.NEXT_PUBLIC_ORRAVAN_EDITION ?? "review"} data-r3={process.env.NEXT_PUBLIC_ORRAVAN_R3 ?? "off"} data-blue={process.env.NEXT_PUBLIC_ORRAVAN_BLUE ?? "off"} data-r4={process.env.NEXT_PUBLIC_ORRAVAN_R4 ?? "off"} className={`${inter.variable} ${bebas.variable} ${plex.variable}`}>
       <body>
         {children}
         <Analytics />

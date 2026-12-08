@@ -14,6 +14,7 @@ const R3 = process.env.NEXT_PUBLIC_ORRAVAN_R3 === "on";
 /** Version 2 from the 7 Dec call: the history flows with the page on the
     blue field instead of scrolling inside its own box. */
 const BLUE = process.env.NEXT_PUBLIC_ORRAVAN_BLUE === "on";
+const R4 = process.env.NEXT_PUBLIC_ORRAVAN_R4 === "on";
 const INNER_SCROLL = R3 && !BLUE;
 
 function initials(words: string) {
@@ -96,11 +97,15 @@ export function Story() {
         </ol>
         </div>
 
-        <div className="tr-foot">
-          <a href={asset("/team")} className="v6-link tx-more tr-more">
-            {R3 ? REFINED_STORY.r3Cta : REFINED_STORY.cta}
-          </a>
-        </div>
+        {/* Alex, 8 Dec: one "Meet the team" on the page, the one under
+            the team photos, so this one comes out. */}
+        {!R4 && (
+          <div className="tr-foot">
+            <a href={asset("/team")} className="v6-link tx-more tr-more">
+              {R3 ? REFINED_STORY.r3Cta : REFINED_STORY.cta}
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

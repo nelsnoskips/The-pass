@@ -2,6 +2,8 @@ import { DEPARTMENTS, TIERS, type Person } from "./company";
 
 /** Alex's round 3 notes and the 7 Dec call (ORRAVAN_R3=on). */
 export const R3 = process.env.NEXT_PUBLIC_ORRAVAN_R3 === "on";
+/** Alex's 8 Dec notes on Version 1 (ORRAVAN_R4=on). */
+export const R4 = process.env.NEXT_PUBLIC_ORRAVAN_R4 === "on";
 /** The second version from the 7 Dec call (ORRAVAN_BLUE=on). */
 export const BLUE = process.env.NEXT_PUBLIC_ORRAVAN_BLUE === "on";
 
