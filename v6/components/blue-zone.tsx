@@ -13,7 +13,8 @@ import { useEffect, useRef } from "react";
  *  - each headline line lights up from dim to white as it reaches the
  *    middle of the screen, the way Apple's product pages read;
  *  - photographs settle from a slight zoom as they travel up the screen;
- *  - cards and panels fade up once as they arrive.
+ *  - cards and panels fade up once as they arrive;
+ *  - behind it all, three soft pools of lighter blue drift very slowly.
  *
  * Under reduced motion none of it runs and everything simply shows.
  */
@@ -85,6 +86,13 @@ export function BlueZone({ children }: { children: React.ReactNode }) {
 
   return (
     <div ref={root} className="bz">
+      {/* Nelson (8 Dec): the blue with a few soft spots of lighter blue,
+          moving very slowly, so the field feels lit rather than flat. */}
+      <div className="bz-glow" aria-hidden>
+        <span />
+        <span />
+        <span />
+      </div>
       <div className="bz-body">{children}</div>
     </div>
   );

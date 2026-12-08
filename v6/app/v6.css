@@ -1323,9 +1323,39 @@ html[data-blue="on"] .bz {
   position: relative;
   isolation: isolate;
   color: var(--bz-ink);
-  background: linear-gradient(180deg, #0b2a66 0%, #0a275f 40%, #08214f 100%);
+  background: linear-gradient(180deg, #103d91 0%, #0f3a8a 50%, #0d337c 100%);
 }
 .bz-body { position: relative; z-index: 1; }
+
+/* The field's light: three soft pools of lighter blue that drift on long,
+   unrelated cycles (70 to 110 seconds), so nothing reads as a loop. They
+   hold still under reduced motion. Transform only. */
+.bz-glow {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-bottom: -100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.bz-glow span {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(84, 154, 255, 0.38) 0%, rgba(58, 125, 240, 0.15) 38%, rgba(36, 95, 206, 0) 68%);
+  will-change: transform;
+}
+.bz-glow span:nth-child(1) { left: -18vmax; top: -22vmax; animation: bz-drift-a 90s ease-in-out infinite alternate; }
+.bz-glow span:nth-child(2) { right: -22vmax; top: 18vh; width: 54vmax; height: 54vmax; opacity: 0.8; animation: bz-drift-b 110s ease-in-out infinite alternate; }
+.bz-glow span:nth-child(3) { left: 22vw; bottom: -30vmax; width: 48vmax; height: 48vmax; opacity: 0.6; animation: bz-drift-c 70s ease-in-out infinite alternate; }
+@keyframes bz-drift-a { to { transform: translate3d(14vw, 10vh, 0) scale(1.08); } }
+@keyframes bz-drift-b { to { transform: translate3d(-16vw, -8vh, 0) scale(0.92); } }
+@keyframes bz-drift-c { to { transform: translate3d(10vw, -12vh, 0) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) {
+  .bz-glow span { animation: none; }
+}
 
 /* Every section on the field: no ground of its own, white type. */
 html[data-blue="on"] .bz .rs, html[data-blue="on"] .bz .rw, html[data-blue="on"] .bz .ri, html[data-blue="on"] .bz .tc, html[data-blue="on"] .bz .fx > section{ background: transparent; color: var(--bz-ink); }
@@ -1456,7 +1486,7 @@ html[data-blue="on"] .hx { padding-bottom: 0; }
   padding: 0 var(--v6-gutter) var(--v6-rhythm);
   animation: v6-rise 900ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-.ah-frame { position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 16 / 9; background: #0b2a66; }
+.ah-frame { position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 16 / 9; background: #103d91; }
 .ah-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ah-veil, .ah-line { display: none; }
 .ah[data-live] {
@@ -1487,7 +1517,7 @@ html[data-blue="on"] .hx { padding-bottom: 0; }
   display: block;
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 33, 79, 0.35) 0%, rgba(8, 33, 79, 0.75) 60%, #0b2a66 100%);
+  background: linear-gradient(180deg, rgba(16, 61, 145, 0.35) 0%, rgba(16, 61, 145, 0.75) 60%, #103d91 100%);
   opacity: 0;
 }
 .ah[data-live] .ah-line {
