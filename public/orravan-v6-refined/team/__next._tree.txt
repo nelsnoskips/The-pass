@@ -1,7 +1,7 @@
-:HL["/orravan-v6-refined/_next/static/chunks/e310c1d064740d73.css","style"]
+:HL["/orravan-v6-refined/_next/static/chunks/c7c603c0d92b5779.css","style"]
 :HL["/orravan-v6-refined/_next/static/media/23b7a97ae3b5c134-s.p.1b2ccc0a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/orravan-v6-refined/_next/static/media/83afe278b6a6bb3c-s.p.3a6ba036.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/orravan-v6-refined/_next/static/media/99e609270109b47d-s.p.35f00e06.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/orravan-v6-refined/_next/static/media/effe91970fc4db64-s.p.59d516ed.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/orravan-v6-refined/_next/static/media/fabcf92ba1ccea36-s.p.19f28380.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"buildId":"Z06_UqXl7Ebw-tLf4nQo2","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"team","paramType":null,"paramKey":"team","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
+0:{"buildId":"7BabD7BdZGX7oCzR3_XXY","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"team","paramType":null,"paramKey":"team","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}

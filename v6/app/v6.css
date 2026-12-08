@@ -1538,3 +1538,12 @@ html[data-blue="on"] .hx { padding-bottom: 0; }
   opacity: 0;
   will-change: transform, opacity;
 }
+
+/* Team page (8 Dec, Nelson's screenshot): the old two-column layout
+   pinned the team heading beside the list. Here the heading sits above
+   the list, so a pinned heading stayed put while the photos scrolled
+   over it and the big type showed through behind them. Let it scroll
+   away with the page. */
+@media (min-width: 1024px) {
+  #org > div > :first-child { position: static; top: auto; }
+}
