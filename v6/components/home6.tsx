@@ -2,6 +2,7 @@ import { ENTRANCE, PILLARS } from "@/lib/site";
 import { CHAPTERS, STORY } from "@/lib/company";
 import { ENTRY_SLIDES, IMAGES, asset } from "@/lib/images";
 import { REFINED_HERO_SUB } from "@/lib/refined";
+import { HeroFilm } from "@/components/hero-film";
 
 /**
  * Round 4, second pass (Nelson and Alex, 1 Dec): less to read, more to
@@ -49,10 +50,16 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <div className="hx-media">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset(plate.src)} alt={plate.alt} style={{ objectPosition: plate.focus }} fetchPriority="high" />
-      </div>
+      {process.env.NEXT_PUBLIC_ORRAVAN_BLUE === "on" ? (
+        /* Version 2 (Nelson, 8 Dec): the picture grows to fill the screen
+           as you scroll, then hands over to the blue. */
+        <HeroFilm src={asset(plate.src)} alt={plate.alt} focus={plate.focus} line="Fifty people. One standard." />
+      ) : (
+        <div className="hx-media">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset(plate.src)} alt={plate.alt} style={{ objectPosition: plate.focus }} fetchPriority="high" />
+        </div>
+      )}
     </section>
   );
 }

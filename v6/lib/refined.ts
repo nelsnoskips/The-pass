@@ -56,7 +56,7 @@ export type Milestone = {
 export const MILESTONES: Milestone[] = [
   { year: "2014", title: "The foundation", line: "Orravan established.", slot: "story-2014", focus: "50% 30%" },
   { year: "2016", title: "Technical expansion", line: "Building automation and controls.", slot: "story-2016", focus: "50% 50%" },
-  { year: "2018", title: "Industry recognition", line: "SBE and MBE certifications.", marks: ["Small Business Enterprise", "Minority Business Enterprise"], logos: ["/images/certs/sbe.webp", "/images/certs/mbe.webp"] },
+  { year: "2018", title: "Industry recognition", line: "SBE and MBE certifications.", marks: ["Small Business Enterprise", "Minority Business Enterprise"], logos: ["/images/certs/sbe-framed.webp", "/images/certs/mbe-framed.webp"] },
   { year: "2020", title: "Operational expansion", line: "Dedicated company facility.", slot: "story-2020", focus: "50% 35%" },
   { year: "2023", title: "Workforce investment", line: "Union craftsmanship.", slot: "story-2023", r3Slot: "story-2023-crew", focus: "50% 35%" },
   { year: "2025", title: "Continued growth", line: "A team of fifty.", slot: "story-2024", focus: "50% 55%" },

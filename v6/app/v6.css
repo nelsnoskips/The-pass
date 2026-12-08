@@ -1206,30 +1206,34 @@ html[data-r3="on"] .tc-row { margin-top: 2.25rem; max-width: 52rem; }
   .tc-tag { top: 0.4rem; left: 0.4rem; padding: 0.25rem 0.45rem; font-size: 9px; }
 }
 
-/* 2018: the SBE and MBE certificates as framed plaques on an office wall
-   (Nelson offered a photographic version on the call; this is the drawn
-   stand-in until that is approved). */
+/* 2018: the SBE and MBE certificates, framed and hung (Nelson, 8 Dec:
+   "more realistic, less AI"). Each frame is a rendered picture: walnut
+   moulding with mitred corners, a cream mat with a bevel cut, the logo
+   printed on paper, a faint glass sheen (scripts: plaque.py). The card is
+   a plain painted wall, lit from above, and each frame casts a soft
+   shadow on it. The photographic version still waits on Nelson's yes. */
 html[data-r3="on"] .rs-card-logos {
   background:
-    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.16), transparent 60%),
-    linear-gradient(180deg, #e9e4da 0%, #d9d2c5 100%);
+    radial-gradient(90% 60% at 50% -10%, rgba(255, 255, 255, 0.55), transparent 70%),
+    linear-gradient(180deg, #ebe6dc 0%, #ddd6c9 100%);
 }
 html[data-r3="on"] .rs-card-logos::after {
-  background: linear-gradient(to top, rgba(8, 24, 60, 0.92) 0%, rgba(8, 24, 60, 0.55) 38%, rgba(8, 24, 60, 0) 62%);
+  background: linear-gradient(to top, rgba(8, 24, 60, 0.92) 0%, rgba(8, 24, 60, 0.55) 34%, rgba(8, 24, 60, 0) 56%);
 }
-html[data-r3="on"] .rs-logos { inset: 0 0 34% 0; gap: 1.1rem; padding: 1.1rem 1rem 0.5rem; }
+html[data-r3="on"] .rs-logos { inset: 0 0 36% 0; gap: 7%; padding: 1rem 1rem 0.25rem; }
 html[data-r3="on"] .rs-logos li {
   height: auto;
-  max-height: none;
-  width: min(38%, 8.5rem);
+  max-height: 100%;
+  width: min(38%, 9.5rem);
   aspect-ratio: 4 / 5;
-  padding: 0.5rem;
-  border-radius: 2px;
-  background: #fff;
-  border: 6px solid #2a2118;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 10px 18px rgba(40, 28, 12, 0.35), 0 2px 4px rgba(40, 28, 12, 0.3);
+  padding: 0;
+  border-radius: 1px;
+  background: transparent;
+  border: 0;
+  box-shadow: 0 1px 1px rgba(40, 28, 12, 0.35), 0 6px 10px -2px rgba(40, 28, 12, 0.28), 0 18px 30px -8px rgba(40, 28, 12, 0.3);
 }
-html[data-r3="on"] .rs-logos li:nth-child(2) { transform: translateY(6%); }
+html[data-r3="on"] .rs-logos img { object-fit: cover; border-radius: 1px; }
+html[data-r3="on"] .rs-logos li:nth-child(2) { transform: translateY(3%); }
 
 /* Team page: softer grey behind the photos (done in the files), the dark
    corners gone, a simple thicker border, and a corner tag on each photo
@@ -1291,9 +1295,11 @@ html[data-r3="on"][data-edition="refined"] .o-page-hero h1 { margin-top: 0.6rem;
 
 /* ======================================================================
    Version 2 (ORRAVAN_BLUE=on): one blue field from the history to the
-   FAQ, after Apple's iPad Pro page in Orravan's colours: big type, one
-   idea per screen, glass panels, depth on scroll, and an HVAC line
-   drawing with cold air running through it behind everything.
+   FAQ, after Apple's iPad Pro page in Orravan's colours. Second pass
+   (Nelson, 8 Dec, "think like Apple"): no drawing, no grid, no moving
+   air. Big type, one idea per screen, a hero picture that grows to fill
+   the screen as you scroll, headlines that light up as they arrive, and
+   photographs that settle from a slight zoom.
    ====================================================================== */
 
 html[data-blue="on"] {
@@ -1317,42 +1323,8 @@ html[data-blue="on"] .bz {
   position: relative;
   isolation: isolate;
   color: var(--bz-ink);
-  background:
-    radial-gradient(90% 50% at 50% 0%, #1a4fb0 0%, transparent 70%),
-    linear-gradient(180deg, #103d91 0%, #0c2f72 45%, #0a2862 100%);
+  background: linear-gradient(180deg, #0b2a66 0%, #0a275f 40%, #08214f 100%);
 }
-.bz-art {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  margin-bottom: -100vh;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-.bz-grid {
-  position: absolute;
-  inset: -10% 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-  transform: translate3d(0, calc(var(--bz-p, 0) * -8vh), 0);
-  -webkit-mask-image: radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 85%);
-  mask-image: radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 85%);
-}
-.bz-hvac {
-  position: absolute;
-  inset: -6% -4%;
-  width: 108%;
-  height: 112%;
-  opacity: 0.9;
-  transform: translate3d(0, calc(var(--bz-p, 0) * -14vh), 0);
-}
-.bz-line { fill: none; stroke: rgba(255, 255, 255, 0.11); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.bz-air { fill: none; stroke: var(--bz-ice); stroke-opacity: 0.55; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 22; animation: bz-flow 2.6s linear infinite; }
-.bz-water { fill: none; stroke: #7cc4ff; stroke-opacity: 0.35; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 10 16; animation: bz-flow 4s linear infinite; }
-@keyframes bz-flow { to { stroke-dashoffset: -96; } }
 .bz-body { position: relative; z-index: 1; }
 
 /* Every section on the field: no ground of its own, white type. */
@@ -1454,20 +1426,84 @@ html[data-blue="on"] .bz .fx .o-band-in{ padding-top: clamp(4rem, 8vw, 6rem) !im
 html[data-blue="on"] .bz .rs-card, html[data-blue="on"] .bz .rw-card, html[data-blue="on"] .bz .ri-item{ animation: none !important; }
 html[data-blue="on"] .bz[data-live] [data-rise]{
   opacity: 0;
-  transform: translate3d(0, 48px, 0) scale(0.97);
-  transition: opacity 900ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 32px, 0);
+  transition: opacity 1000ms cubic-bezier(0.25, 0.1, 0.25, 1), transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+/* Headline lines are lit by the scroll; photos settle from a zoom. */
+html[data-blue="on"] .bz[data-live] .rx-h2 > span,
+html[data-blue="on"] .bz[data-live] .fx h2 { transition: opacity 120ms linear; }
+html[data-blue="on"] .bz .rs-card > img { will-change: scale; }
 html[data-blue="on"] .bz[data-live] [data-rise][data-in]{ opacity: 1; transform: none; }
 html[data-blue="on"] .bz[data-live] .rs-card:nth-child(2n)[data-rise],
 html[data-blue="on"] .bz[data-live] .rw-grid > li:nth-child(2n)[data-rise],
 html[data-blue="on"] .bz[data-live] .ri-item:nth-child(3n+2)[data-rise]{ transition-delay: 90ms; }
 html[data-blue="on"] .bz[data-live] .ri-item:nth-child(3n)[data-rise]{ transition-delay: 180ms; }
 
-@media (prefers-reduced-motion: reduce) {
-  .bz-air, .bz-water { animation: none; }
-  .bz-grid, .bz-hvac { transform: none; }
-}
 @media (max-width: 699px) {
-  .bz-hvac { opacity: 0.6; }
   html[data-blue="on"] .bz .rs-card{ aspect-ratio: 4 / 5; }
+}
+
+/* ---- Version 2 hero: the picture grows to fill the screen ------------
+   Static (phones, reduced motion, no JavaScript): the Version 1 picture.
+   Live: a 200vh track; the stage holds while the frame scales from the
+   column width to full bleed, the photo settles, a navy veil comes up
+   and one line rises over it. Transforms and opacity only. */
+html[data-blue="on"] .hx { padding-bottom: 0; }
+.ah {
+  --ah-inset: min(calc(var(--v6-max) - 2 * var(--v6-gutter)), calc(100vw - 2 * var(--v6-gutter)));
+  max-width: var(--v6-max);
+  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+  padding: 0 var(--v6-gutter) var(--v6-rhythm);
+  animation: v6-rise 900ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.ah-frame { position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 16 / 9; background: #0b2a66; }
+.ah-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ah-veil, .ah-line { display: none; }
+.ah[data-live] {
+  max-width: none;
+  height: 220vh;
+  padding: 0;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  animation: none;
+}
+.ah[data-live] .ah-stage {
+  position: sticky;
+  top: var(--bar-h);
+  height: calc(100vh - var(--bar-h));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.ah[data-live] .ah-frame {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+.ah[data-live] .ah-img { will-change: transform; }
+.ah[data-live] .ah-veil {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 33, 79, 0.35) 0%, rgba(8, 33, 79, 0.75) 60%, #0b2a66 100%);
+  opacity: 0;
+}
+.ah[data-live] .ah-line {
+  display: block;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0 var(--v6-gutter);
+  max-width: 16ch;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(3rem, 1.4rem + 5.5vw, 6.5rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+  opacity: 0;
+  will-change: transform, opacity;
 }
