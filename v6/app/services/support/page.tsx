@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { CallToAction, PageHero, PageShell } from "@/components/pages";
 import { Band } from "@/components/sections-a";
 import { asset } from "@/lib/images";
-import { SUPPORT_PAGE } from "@/lib/pages";
+import { R4_PAGES, SUPPORT_PAGE } from "@/lib/pages";
+
+const R4 = process.env.NEXT_PUBLIC_ORRAVAN_R4 === "on";
 
 export const metadata: Metadata = {
   title: "Support and remote monitoring — Orravan Mechanical",
@@ -14,7 +16,11 @@ export default function SupportPage() {
   const { monitoring, panels, techs, inventory } = SUPPORT_PAGE;
   return (
     <PageShell>
-      <PageHero eyebrow={SUPPORT_PAGE.eyebrow} head={SUPPORT_PAGE.head} lede={SUPPORT_PAGE.lede} />
+      <PageHero
+        eyebrow={R4 ? R4_PAGES.serviceEyebrow : SUPPORT_PAGE.eyebrow}
+        head={SUPPORT_PAGE.head}
+        lede={R4 ? R4_PAGES.serviceLede : SUPPORT_PAGE.lede}
+      />
       <Band>
         <div className="hidden lg:block" />
         <div className="grid gap-8 lg:grid-cols-[1fr_minmax(240px,34%)] lg:pr-10">
@@ -29,9 +35,10 @@ export default function SupportPage() {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={asset("/images/45-difference-controls-panel.webp")}
-            alt="An Orravan-built controls panel with two building controllers"
+            src={asset(R4 ? R4_PAGES.serviceImg.src : "/images/45-difference-controls-panel.webp")}
+            alt={R4 ? R4_PAGES.serviceImg.alt : "An Orravan-built controls panel with two building controllers"}
             className="aspect-[3/4] w-full object-cover"
+            style={R4 ? { objectPosition: R4_PAGES.serviceImg.focus } : undefined}
             loading="lazy"
           />
         </div>

@@ -25,17 +25,20 @@ export function PageHero({
   head,
   lede,
   aside,
+  oneLine = false,
 }: {
   eyebrow: string;
   head: readonly string[];
   lede: string;
   aside?: React.ReactNode;
+  /** Keep the title on a single line at every width (Alex, 13 Dec). */
+  oneLine?: boolean;
 }) {
   return (
     <Band className="o-page-hero">
       <div>
         <p className="o-label text-[10px] text-[var(--orravan-blue)]">{eyebrow}</p>
-        <h1 className="o-display mt-3 text-[clamp(2.4rem,4.6vw,4.6rem)] leading-[0.88]">
+        <h1 className={`o-display mt-3 text-[clamp(2.4rem,4.6vw,4.6rem)] leading-[0.88]${oneLine ? " o-h1-one" : ""}`}>
           {head.map((l) => (
             <span key={l} className="block">
               {l}

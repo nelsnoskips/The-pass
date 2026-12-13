@@ -106,6 +106,17 @@ export const HVAC_PAGE = {
   ],
 } as const;
 
+/** Alex, 13 Dec: the HVAC page title on one line, and new copy and
+    photos for the Mechanical Retrofit and Mechanical Service pages. */
+export const R4_PAGES = {
+  hvacHead: ["No one-size-fits-all HVAC."],
+  hvacImg: { src: "/images/58-service-retrofit-alex.webp", alt: "An Orravan crew installing ductwork beside rooftop units", focus: "50% 78%" },
+  serviceEyebrow: "Mechanical Service",
+  serviceLede:
+    "Orravan provides comprehensive mechanical services designed to keep commercial buildings comfortable, reliable, and operating at peak performance. Our team delivers responsive solutions and protects the long-term performance of critical mechanical systems.",
+  serviceImg: { src: "/images/56-service-rigging-alex.webp", alt: "A crane lifting a unit onto a rooftop while the Orravan crew sets the base", focus: "50% 40%" },
+} as const;
+
 export const SUPPORT_PAGE = {
   eyebrow: "Support",
   head: ["Watching over", "your building."],

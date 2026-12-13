@@ -126,7 +126,7 @@ export function Expertise() {
         </header>
         <ul className="rw-grid">
           {EXPERTISE.cards.map((c) => {
-            const slot = ALT_CARDS ? c.altSlot : R3 && "r3Slot" in c ? c.r3Slot : c.slot;
+            const slot = ALT_CARDS ? c.altSlot : R4 && "r4Slot" in c ? c.r4Slot : R3 && "r3Slot" in c ? c.r3Slot : c.slot;
             const photo = IMAGES[slot];
             return (
               <li key={c.name}>

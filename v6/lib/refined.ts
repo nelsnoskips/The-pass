@@ -73,7 +73,7 @@ export const EXPERTISE = {
   cta: "Explore capabilities",
   cards: [
     { n: "01", kicker: "Modernization", name: "Mechanical Retrofit", line: "Modernizing infrastructure. Extending asset life.", slot: "service-hvac", altSlot: "difference-experience", r3Slot: "difference-experience", href: "/services/hvac" },
-    { n: "02", kicker: "Intelligence", name: "Building Automation", line: "Intelligent control. Complete system visibility.", slot: "service-automation", altSlot: "difference-software", href: "/services/building-automation" },
+    { n: "02", kicker: "Intelligence", name: "Building Automation", line: "Intelligent control. Complete system visibility.", slot: "service-automation", altSlot: "difference-software", r4Slot: "service-automation-alex", href: "/services/building-automation" },
     { n: "03", kicker: "Reliability", name: "Mechanical Service", line: "Technical expertise when performance matters.", slot: "decision-field", altSlot: "story-2023", r3Slot: "story-2023", href: "/services/support" },
     { n: "04", kicker: "Asset Performance", name: "Preventive Maintenance", line: "Protecting assets. Preserving performance.", slot: "service-monitoring", altSlot: "decision-remote", href: "/services/support" },
   ],

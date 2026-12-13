@@ -105,6 +105,12 @@ export const IMAGES: Record<string, Slot> = {
     alt: "An Orravan-built controls panel with Metasys building controllers",
     brief: "Real job photo (Nov 2025).",
   },
+  /* Alex, 13 Dec. */
+  "service-automation-alex": {
+    src: img("57-service-automation-alex.webp"),
+    alt: "A Johnson Controls panel with Facility Explorer controllers and relays",
+    brief: "Alex's 13 Dec email, via Nelson. Portrait.",
+  },
   "service-hvac": {
     src: img("51-service-hvac-real.webp"),
     alt: "A rooftop air handler with new copper piping and valve actuators",
