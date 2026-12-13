@@ -88,6 +88,8 @@ export function Controls() {
 
 /* ------------------------------- software sees, experience decides --- */
 
+const R4_DIFF = process.env.NEXT_PUBLIC_ORRAVAN_R4 === "on";
+
 export function Difference() {
   return (
     <Band dark>
@@ -96,24 +98,36 @@ export function Difference() {
         lines={DIFFERENCE.head}
         copy={DIFFERENCE.copy}
         aside={
-          <a
-            href={asset("/team")}
-            className="mt-5 inline-flex min-h-[44px] items-center border border-bone/45 px-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-bone transition-colors hover:bg-bone/10"
-          >
-            {DIFFERENCE.cta}
-          </a>
+          /* Alex, 13 Dec: no "Our difference" link on this page (R4). */
+          R4_DIFF ? undefined : (
+            <a
+              href={asset("/team")}
+              className="mt-5 inline-flex min-h-[44px] items-center border border-bone/45 px-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-bone transition-colors hover:bg-bone/10"
+            >
+              {DIFFERENCE.cta}
+            </a>
+          )
         }
       />
 
       <div className="grid gap-3 sm:grid-cols-2">
-        {["difference-software", "difference-experience"].map((slot) => (
+        {(R4_DIFF
+          ? ["difference-software-alex", "difference-experience-alex"]
+          : ["difference-software", "difference-experience"]
+        ).map((slot) => (
           <Reveal key={slot}>
             <Plate
               slot={slot}
               parallax={12}
               className="h-[max(175px,14.5vw)] overflow-hidden"
               imgClassName={`h-full w-full object-cover ${
-                slot === "difference-experience" ? "object-[50%_74%]" : "object-[50%_42%]"
+                slot === "difference-experience"
+                  ? "object-[50%_74%]"
+                  : slot === "difference-experience-alex"
+                    ? "object-[50%_30%]"
+                    : slot === "difference-software-alex"
+                      ? "object-[50%_46%]"
+                      : "object-[50%_42%]"
               }`}
             />
           </Reveal>

@@ -141,6 +141,18 @@ export const IMAGES: Record<string, Slot> = {
     brief: "Experience Decides. Supplied 2015-chiller-room.jpg, 4:3.",
   },
 
+  /* Alex, 13 Dec: two of his new job photos replace the pair above (R4). */
+  "difference-software-alex": {
+    src: img("59-experience-cooling-tower-alex.webp"),
+    alt: "A rooftop cooling tower with its pump, piping and control panel",
+    brief: "Software Sees. Alex's Photos_NEW IMG_0895, portrait.",
+  },
+  "difference-experience-alex": {
+    src: img("60-experience-crew-chiller-alex.webp"),
+    alt: "Two Orravan Mechanical technicians working on a chiller",
+    brief: "Experience Decides. Alex's Photos_NEW IMG_0522, portrait.",
+  },
+
   /* --- build what buildings become ------------------------------------- */
   team: {
     src: img("32-team-lunch.webp"),
