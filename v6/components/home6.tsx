@@ -1,4 +1,4 @@
-import { ENTRANCE, PILLARS } from "@/lib/site";
+import { ENTRANCE, NAV, PILLARS } from "@/lib/site";
 import { CHAPTERS, STORY } from "@/lib/company";
 import { ENTRY_SLIDES, IMAGES, asset } from "@/lib/images";
 import { REFINED_HERO_SUB } from "@/lib/refined";
@@ -42,9 +42,16 @@ export function Hero() {
           {process.env.NEXT_PUBLIC_ORRAVAN_EDITION === "refined" ? REFINED_HERO_SUB : "Commercial mechanical and HVAC, backed by intelligence."}
         </p>
         <div className="hx-actions">
-          <a href={asset("/request-quote")} className="v6-btn">
-            {ENTRANCE.primary}
-          </a>
+          {process.env.NEXT_PUBLIC_ORRAVAN_R4 === "on" ? (
+            /* Alex, 12 Dec: the orange button opens the Service Portal. */
+            <a href={NAV.portalHref} className="v6-btn" target="_blank" rel="noopener noreferrer">
+              {NAV.portal}
+            </a>
+          ) : (
+            <a href={asset("/request-quote")} className="v6-btn">
+              {ENTRANCE.primary}
+            </a>
+          )}
           <a href={asset("/request-quote")} className="v6-btn-line hx-line">
             {ENTRANCE.secondary}
           </a>

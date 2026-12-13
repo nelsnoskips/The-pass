@@ -1613,3 +1613,87 @@ html[data-r4="on"] .b1 .fx .o-faq-n{ color: var(--bz-ice); }
 html[data-r4="on"] .b1 .fx .o-faq-a p{ color: var(--bz-soft); }
 html[data-r4="on"] .b1 .fx .o-faq-item[data-on] .o-faq-mark{ color: #ffc72c; }
 
+
+/* ======================================================================
+   Alex, 12 Dec (ORRAVAN_R4=on, Version 1 only).
+   ====================================================================== */
+
+/* The blue gets depth: soft radial glows of lighter brand blue, and a
+   faint blueprint grid that comes and goes down the page. */
+html[data-r4="on"] .b1 {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(55% 28% at 12% 6%, rgba(76, 146, 255, 0.34), transparent 70%),
+    radial-gradient(45% 24% at 92% 30%, rgba(62, 132, 250, 0.26), transparent 70%),
+    radial-gradient(55% 26% at 8% 58%, rgba(44, 112, 236, 0.28), transparent 70%),
+    radial-gradient(50% 24% at 90% 86%, rgba(76, 146, 255, 0.24), transparent 70%),
+    linear-gradient(180deg, #11429a 0%, #0f3b8c 50%, #0c3277 100%);
+}
+html[data-r4="on"] .b1::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px) 0 0 / 160px 160px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.075) 1px, transparent 1px) 0 0 / 160px 160px,
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 32px 32px;
+  -webkit-mask-image:
+    radial-gradient(40% 18% at 85% 12%, #000, transparent 75%),
+    radial-gradient(42% 16% at 10% 40%, #000, transparent 75%),
+    radial-gradient(40% 16% at 88% 70%, #000, transparent 75%),
+    radial-gradient(45% 14% at 15% 96%, #000, transparent 75%);
+  mask-image:
+    radial-gradient(40% 18% at 85% 12%, #000, transparent 75%),
+    radial-gradient(42% 16% at 10% 40%, #000, transparent 75%),
+    radial-gradient(40% 16% at 88% 70%, #000, transparent 75%),
+    radial-gradient(45% 14% at 15% 96%, #000, transparent 75%);
+}
+
+/* Two halves, white then blue: less air between the blue sections,
+   and the footer joins the blue, so the page reads short. */
+html[data-r4="on"] .b1 { --v6-rhythm: clamp(2.5rem, 4.5vw, 3.5rem); }
+html[data-r4="on"] .b1 .rs,
+html[data-r4="on"] .b1 .rw,
+html[data-r4="on"] .b1 .ri,
+html[data-r4="on"] .b1 .tc { padding-block: var(--v6-rhythm); }
+html[data-r4="on"] .b1 .tc { padding-top: 0; }
+html[data-r4="on"] .b1 .ri-foot { margin-top: 2rem; }
+
+@media (min-width: 1024px) {
+  /* History: one row that slides sideways, instead of two rows. */
+  html[data-r4="on"] .b1 .rs-scroll {
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 0 0.75rem;
+    scroll-snap-type: x mandatory;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 4rem), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 4rem), transparent 100%);
+  }
+  html[data-r4="on"] .b1 .rs-scroll .rs-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2.25rem) / 3.25);
+  }
+  html[data-r4="on"] .b1 .rs-scroll .rs-card { scroll-snap-align: start; }
+
+  /* Expertise: the four squares in one row. */
+  html[data-r4="on"] .b1 .rw-grid { max-width: var(--v6-max); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  html[data-r4="on"] .b1 .rw-media { aspect-ratio: 4 / 3; }
+  html[data-r4="on"] .b1 .rw-name { font-size: 19px; }
+  html[data-r4="on"] .b1 .rw-line { font-size: 14px; }
+
+  /* Industries: all six in one row. */
+  html[data-r4="on"] .b1 .ri-grid { max-width: var(--v6-max); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* The footer continues the blue on the homepage. */
+html[data-r4="on"] body:has(.b1) #close { background: #0c3277; color: #fff; }
+html[data-r4="on"] body:has(.b1) #close .v6-foot-h { color: #fff; }
+html[data-r4="on"] body:has(.b1) #close .text-ink-mute { color: rgba(255, 255, 255, 0.6); }
+html[data-r4="on"] body:has(.b1) #close .text-ink-soft { color: rgba(255, 255, 255, 0.82); }
+html[data-r4="on"] body:has(.b1) #close a:hover { color: #9fd6ff; }
