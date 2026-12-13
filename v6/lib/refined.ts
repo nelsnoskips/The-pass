@@ -50,6 +50,8 @@ export type Milestone = {
   logos?: string[];
   /** The photo on the round 3 builds, where it differs. */
   r3Slot?: string;
+  /** The photo on Version 1 once Alex's 12 Dec photos are in (ORRAVAN_R4=on). */
+  r4Slot?: string;
   focus?: string;
 };
 
@@ -58,7 +60,7 @@ export const MILESTONES: Milestone[] = [
   { year: "2016", title: "Technical expansion", line: "Building automation and controls.", slot: "story-2016", focus: "50% 50%" },
   { year: "2018", title: "Industry recognition", line: "SBE and MBE certifications.", marks: ["Small Business Enterprise", "Minority Business Enterprise"], logos: ["/images/certs/sbe-framed.webp", "/images/certs/mbe-framed.webp"] },
   { year: "2020", title: "Operational expansion", line: "Dedicated company facility.", slot: "story-2020", focus: "50% 35%" },
-  { year: "2023", title: "Workforce investment", line: "Union craftsmanship.", slot: "story-2023", r3Slot: "story-2023-crew", focus: "50% 35%" },
+  { year: "2023", title: "Workforce investment", line: "Union craftsmanship.", slot: "story-2023", r3Slot: "story-2023-crew", r4Slot: "story-2023-field", focus: "50% 35%" },
   { year: "2025", title: "Continued growth", line: "A team of fifty.", slot: "story-2024", focus: "50% 55%" },
 ];
 

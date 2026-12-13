@@ -172,6 +172,13 @@ export const IMAGES: Record<string, Slot> = {
     alt: "Five Orravan technicians in hard hats in a mechanical room",
     brief: "Hero slide 4, the crew in a mechanical room.",
   },
+  /* Alex, 12 Dec: 2023 becomes the team at work, from his Photos_NEW
+     folder (IMG_0523). */
+  "story-2023-field": {
+    src: img("54-story-2023-field-alex.webp"),
+    alt: "Three Orravan technicians in safety vests working on a rooftop unit",
+    brief: "Alex's Photos_NEW, IMG_0523. Landscape.",
+  },
   "story-2023": {
     src: img("30-story-2023-crew.webp"),
     alt: "Nine Orravan technicians on a rooftop beside the equipment",

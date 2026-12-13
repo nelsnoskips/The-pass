@@ -56,7 +56,7 @@ export function Story() {
                 </li>
               );
             }
-            const slot = R3 && m.r3Slot ? m.r3Slot : m.slot;
+            const slot = R4 && m.r4Slot ? m.r4Slot : R3 && m.r3Slot ? m.r3Slot : m.slot;
             const photo = slot ? IMAGES[slot] : undefined;
             return (
               <li key={m.year} className={`rs-card${photo ? "" : " rs-card-marks"}${R3 && m.logos ? " rs-card-logos" : ""}`}>
