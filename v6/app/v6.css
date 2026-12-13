@@ -1665,3 +1665,12 @@ html[data-r4="on"] .b1 .ri-foot { margin-top: 2rem; }
 
 /* Alex, 13 Dec: history, expertise and industries back to their earlier
    stacked layouts, and the footer back to its grey-white. */
+
+/* Nelson, 13 Dec: no visible scroll bar on the right. The page and the
+   history list still scroll by wheel, touch and keyboard. */
+html[data-r4="on"],
+html[data-r4="on"] body,
+html[data-r4="on"] .rs-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+html[data-r4="on"]::-webkit-scrollbar,
+html[data-r4="on"] body::-webkit-scrollbar,
+html[data-r4="on"] .rs-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
