@@ -81,7 +81,8 @@ export const ENTRANCE = {
   body:
     "Commercial mechanical and HVAC, delivered by trained trades who stay with the job to resolution. Retrofit, automation, service and maintenance, backed by the intelligence to see what a building needs before it asks.",
   primary: "Request service",
-  secondary: "Start a project",
+  /* Alex, 13 Dec: "Start a project" reads "Request Service" on Version 1. */
+  secondary: process.env.NEXT_PUBLIC_ORRAVAN_R4 === "on" ? "Request Service" : "Start a project",
   anchor: "Who we are",
   /* Directly under the headline, per the 2 Oct call: the number to
      call and the licence that says they are allowed to do the work. */

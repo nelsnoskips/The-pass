@@ -1663,37 +1663,5 @@ html[data-r4="on"] .b1 .tc { padding-block: var(--v6-rhythm); }
 html[data-r4="on"] .b1 .tc { padding-top: 0; }
 html[data-r4="on"] .b1 .ri-foot { margin-top: 2rem; }
 
-@media (min-width: 1024px) {
-  /* History: one row that slides sideways, instead of two rows. */
-  html[data-r4="on"] .b1 .rs-scroll {
-    max-height: none;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 0 0 0.75rem;
-    scroll-snap-type: x mandatory;
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 4rem), transparent 100%);
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 4rem), transparent 100%);
-  }
-  html[data-r4="on"] .b1 .rs-scroll .rs-grid {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: calc((100% - 2.25rem) / 3.25);
-  }
-  html[data-r4="on"] .b1 .rs-scroll .rs-card { scroll-snap-align: start; }
-
-  /* Expertise: the four squares in one row. */
-  html[data-r4="on"] .b1 .rw-grid { max-width: var(--v6-max); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-  html[data-r4="on"] .b1 .rw-media { aspect-ratio: 4 / 3; }
-  html[data-r4="on"] .b1 .rw-name { font-size: 19px; }
-  html[data-r4="on"] .b1 .rw-line { font-size: 14px; }
-
-  /* Industries: all six in one row. */
-  html[data-r4="on"] .b1 .ri-grid { max-width: var(--v6-max); grid-template-columns: repeat(6, minmax(0, 1fr)); }
-}
-
-/* The footer continues the blue on the homepage. */
-html[data-r4="on"] body:has(.b1) #close { background: #0c3277; color: #fff; }
-html[data-r4="on"] body:has(.b1) #close .v6-foot-h { color: #fff; }
-html[data-r4="on"] body:has(.b1) #close .text-ink-mute { color: rgba(255, 255, 255, 0.6); }
-html[data-r4="on"] body:has(.b1) #close .text-ink-soft { color: rgba(255, 255, 255, 0.82); }
-html[data-r4="on"] body:has(.b1) #close a:hover { color: #9fd6ff; }
+/* Alex, 13 Dec: history, expertise and industries back to their earlier
+   stacked layouts, and the footer back to its grey-white. */

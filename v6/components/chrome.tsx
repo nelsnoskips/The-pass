@@ -24,9 +24,16 @@ export function TopBar({ waits = false }: { waits?: boolean }) {
           <Logo className="h-7" />
         </a>
         <div className="ml-auto flex items-center">
-          <a href={asset("/request-quote")} className="v6-btn v6-btn-sm">
-            {NAV.request}
-          </a>
+          {process.env.NEXT_PUBLIC_ORRAVAN_R4 === "on" ? (
+            /* Alex, 13 Dec: the orange tab top right opens the Service Portal. */
+            <a href={NAV.portalHref} className="v6-btn v6-btn-sm" target="_blank" rel="noopener noreferrer">
+              {NAV.portal}
+            </a>
+          ) : (
+            <a href={asset("/request-quote")} className="v6-btn v6-btn-sm">
+              {NAV.request}
+            </a>
+          )}
         </div>
       </div>
     </header>
