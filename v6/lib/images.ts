@@ -184,6 +184,12 @@ export const IMAGES: Record<string, Slot> = {
     alt: "Nine Orravan technicians on a rooftop beside the equipment",
     brief: "Rooftop crew, upscaled. Keep below full bleed; patch text is synthesised.",
   },
+  /* Alex, 12 Dec: his photo for 2025, the team at a company training. */
+  "story-2025-training": {
+    src: img("55-story-2025-training-alex.webp"),
+    alt: "The Orravan team at a company training session",
+    brief: "Alex's 12 Dec attachment (IMG_6841), via Nelson. Landscape 3:2.",
+  },
   "story-2024": {
     src: img("31-story-2024-team.webp"),
     alt: "The whole Orravan team and fleet outside the shop",
