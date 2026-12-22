@@ -25,10 +25,10 @@ const services = [
 ];
 
 const features = [
-  { title: "Warehouse Inventory", text: "Orravan offers unique parts and supplies for emergency situations.", link: { label: "See Inventory", href: "/inventory/" } },
-  { title: "Remote Monitoring", text: "Orravan provides a superior team of Tridium & Metasys Certified building technicians to watch over customer facilities." },
-  { title: "Fast & Efficient Panels", text: "Our controls panel shop has quick turn around times and will provide on-site support when problems occur." },
-  { title: "Technician Support", text: "Orravan provides fully qualified expertise with computer, phone and on-site support." },
+  { title: "Warehouse Inventory", icon: "M3 9 12 4l9 5v10H3V9Zm4 10v-6h10v6", text: "Orravan offers unique parts and supplies for emergency situations.", link: { label: "See Inventory", href: "/inventory/" } },
+  { title: "Remote Monitoring", icon: "M3 5h18v11H3zM8 20h8M12 16v4", text: "Orravan provides a superior team of Tridium & Metasys Certified building technicians to watch over customer facilities." },
+  { title: "Fast & Efficient Panels", icon: "M5 3h14v18H5zM9 7h6M9 11h6M9 15h3", text: "Our controls panel shop has quick turn around times and will provide on-site support when problems occur." },
+  { title: "Technician Support", icon: "M12 3a7 7 0 0 0-7 7v3a2 2 0 0 0 2 2h1v-5H5M19 10a7 7 0 0 0-7-7M19 10v3a2 2 0 0 1-2 2h-1v-5h3M16 15v1a3 3 0 0 1-3 3h-1", text: "Orravan provides fully qualified expertise with computer, phone and on-site support." },
 ];
 
 const markets = ["Health Care Facilities", "Restaurants", "Hotels", "Office Buildings", "Churches", "Schools"];
@@ -37,19 +37,25 @@ const check = "M5 12.5 9.5 17 19 7";
 <Base title="Orravan Mechanical, Inc">
   <!-- Hero -->
   <section class="relative isolate overflow-hidden bg-night">
-    <img src={url("/img/hero-rooftop.webp")} alt="" width="2000" height="1125" fetchpriority="high" class="absolute inset-0 -z-10 size-full object-cover object-[50%_60%]" />
-    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(100deg,oklch(0.17_0.02_260/0.92)_0%,oklch(0.17_0.02_260/0.75)_45%,oklch(0.17_0.02_260/0.25)_100%)]"></div>
-    <div class="wrap pb-44 pt-24 sm:pb-52 sm:pt-32 lg:pb-60">
-      <div class="max-w-3xl">
-        <h1 class="text-[clamp(2.4rem,5.6vw,4.4rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-white text-balance">
-          Effective Ventilation, Heating &amp; Air Conditioning Building Solutions
+    <img src={url("/img/hero-rooftop.webp")} alt="" width="2000" height="1125" fetchpriority="high" class="hero-img absolute inset-0 -z-20 size-full object-cover object-[50%_60%]" />
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(100deg,oklch(0.15_0.03_262/0.96)_0%,oklch(0.16_0.03_262/0.82)_42%,oklch(0.16_0.03_262/0.25)_100%)]"></div>
+    <div aria-hidden="true" class="blueprint absolute inset-0 -z-10"></div>
+    <div aria-hidden="true" class="absolute -left-40 top-1/3 -z-10 size-[560px] rounded-full bg-orange/20 blur-[120px]"></div>
+    <div class="wrap pb-44 pt-20 sm:pb-52 sm:pt-28 lg:pb-60 lg:pt-32">
+      <div class="max-w-[54rem]">
+        <p class="hero-in inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full bg-white/[0.07] px-4 py-2 text-[13px] font-semibold text-white/80 ring-1 ring-white/15 backdrop-blur">
+          <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-orange opacity-60"></span><span class="relative inline-flex size-2 rounded-full bg-orange"></span></span>
+          Long Beach, CA <span class="text-white/30">/</span> License #: 1025455
+        </p>
+        <h1 class="hero-in mt-7 text-[clamp(2.5rem,5.8vw,4.75rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white text-balance [animation-delay:80ms]">
+          Effective Ventilation, Heating &amp; Air&nbsp;Conditioning <span class="bg-[linear-gradient(90deg,#fff,oklch(0.82_0.12_45))] bg-clip-text text-transparent">Building Solutions</span>
         </h1>
-        <h2 class="mt-6 text-lg font-medium text-white/85 sm:text-xl">
+        <h2 class="hero-in mt-6 text-lg font-medium text-white/80 sm:text-xl [animation-delay:160ms]">
           <span class="text-orange">*</span>Guaranteed Quality Installations, Parts, and Labor.
         </h2>
-        <div class="mt-9 flex flex-wrap gap-3">
+        <div class="hero-in mt-10 flex flex-wrap gap-3 [animation-delay:240ms]">
           <a href={url("/services/")} class="btn-orange">Our Services <span aria-hidden="true">→</span></a>
-          <a href={url("/inventory/")} class="btn-light">See Inventory</a>
+          <a href={url("/inventory/")} class="btn bg-white/10 text-white ring-1 ring-white/30 backdrop-blur hover:-translate-y-0.5 hover:bg-white hover:text-ink">See Inventory</a>
         </div>
       </div>
     </div>
@@ -179,7 +185,7 @@ const check = "M5 12.5 9.5 17 19 7";
       <ul class="grid gap-4 sm:grid-cols-2">
         {features.map((f, i) => (
           <li class:list={["card reveal p-7", i % 2 === 1 && "sm:translate-y-6"]}>
-            <span class="block h-1 w-10 rounded-full bg-orange"></span>
+            <span class="grid size-11 place-items-center rounded-xl bg-ink text-white"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={f.icon} /></svg></span>
             <h3 class="mt-5 text-lg font-bold">{f.title}</h3>
             <p class="mt-2 text-[15px] leading-relaxed text-ink-soft">{f.text}</p>
             {f.link && <a href={url(f.link.href)} class="link-arrow mt-4">{f.link.label} <span aria-hidden="true">→</span></a>}
