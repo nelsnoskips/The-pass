@@ -1,0 +1,26 @@
+{
+  "name": "orravan-v6",
+  "version": "0.1.0",
+  "description": "Orravan — direction 2, round 4: minimal, narrow, three styles (Alex, 1 Dec). Versioned mock, hosted at /orravan-v6-light, -blue, -signature.",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "qa": "node qa.mjs /orravan-v6-blue"
+  },
+  "dependencies": {
+    "next": "16.1.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright": "^1.62.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

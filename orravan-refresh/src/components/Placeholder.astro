@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import { url, PHONE } from "../lib";
+interface Props { title: string; crumb?: string }
+const { title, crumb } = Astro.props;
+---
+<Base title={`${title} | Orravan Mechanical, Inc`}>
+  <section class="relative isolate overflow-hidden bg-night">
+    <img src={url("/img/hero-rooftop.webp")} alt="" class="absolute inset-0 -z-10 size-full object-cover object-[50%_60%] opacity-45" />
+    <div class="wrap py-24 sm:py-28">
+      <p class="text-[14px] font-semibold text-white/70"><a href={url("/")} class="hover:text-white">Home</a>{crumb && <> / {crumb}</>} / <span class="text-orange">{title}</span></p>
+      <h1 class="mt-4 text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold tracking-[-0.03em] text-white">{title}</h1>
+    </div>
+  </section>
+  <section class="py-24">
+    <div class="wrap">
+      <div class="card mx-auto max-w-2xl p-10 text-center">
+        <p class="eyebrow justify-center">Preview</p>
+        <p class="mt-4 text-lg leading-relaxed text-ink-soft">This page keeps its current content and layout. It will get the same refreshed look as the homepage once the direction is approved.</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a href={url("/")} class="btn-orange">Back to Home</a>
+          <a href={PHONE.href} class="btn-ghost">{PHONE.label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
