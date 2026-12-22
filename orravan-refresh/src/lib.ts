@@ -22,5 +22,6 @@ export const NAV = [
   },
   { label: "Inventory", href: "/all-products/" },
   { label: "Contact Us", href: "/contact-us/" },
-  { label: "Service Portal", href: "https://portal.orravan.ai/" },
 ];
+
+export const PORTAL = "https://portal.orravan.ai/";

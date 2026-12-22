@@ -2,36 +2,36 @@
 import { PHONE, EMAIL, url } from "../lib";
 const year = 2026;
 ---
-<footer class="relative mt-0 overflow-hidden bg-night text-white/75">
-  <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 size-[520px] rounded-full bg-blue/25 blur-3xl"></div>
+<footer class="relative overflow-hidden border-t border-line bg-[oklch(0.965_0.005_260)] text-ink-soft">
+  <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 size-[520px] rounded-full bg-blue/10 blur-3xl"></div>
   <div class="wrap relative grid gap-12 pb-14 pt-20 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.1fr_1.4fr]">
     <div>
-      <p class="text-sm font-bold uppercase tracking-[0.16em] text-white">About Us</p>
+      <p class="text-sm font-bold uppercase tracking-[0.16em] text-ink">About Us</p>
       <p class="mt-4 max-w-sm text-[15px] leading-relaxed">Orravan Mechanical, Inc. is a Heating, Ventilation &amp; Air Conditioning Company started on hard work, dedication and a commitment to customer satisfaction with high level expertise.</p>
       <a href={url("/about-us/")} class="link-arrow mt-5">Learn More <span aria-hidden="true">→</span></a>
     </div>
     <div>
-      <p class="text-sm font-bold uppercase tracking-[0.16em] text-white">Company</p>
+      <p class="text-sm font-bold uppercase tracking-[0.16em] text-ink">Company</p>
       <ul class="mt-4 grid gap-2.5 text-[15px]">
-        <li><a class="hover:text-white" href={url("/about-us/")}>About Us</a></li>
-        <li><a class="hover:text-white" href={url("/services/")}>Services</a></li>
+        <li><a class="hover:text-orange" href={url("/about-us/")}>About Us</a></li>
+        <li><a class="hover:text-orange" href={url("/services/")}>Services</a></li>
       </ul>
     </div>
     <div>
-      <p class="text-sm font-bold uppercase tracking-[0.16em] text-white">Solutions</p>
+      <p class="text-sm font-bold uppercase tracking-[0.16em] text-ink">Solutions</p>
       <ul class="mt-4 grid gap-2.5 text-[15px]">
-        <li><a class="hover:text-white" href={url("/services/building-automation-systems/")}>Building Automation Systems</a></li>
-        <li><a class="hover:text-white" href={url("/services/hvac-systems/")}>HVAC Systems</a></li>
-        <li><a class="hover:text-white" href={url("/services/support/")}>Support</a></li>
+        <li><a class="hover:text-orange" href={url("/services/building-automation-systems/")}>Building Automation Systems</a></li>
+        <li><a class="hover:text-orange" href={url("/services/hvac-systems/")}>HVAC Systems</a></li>
+        <li><a class="hover:text-orange" href={url("/services/support/")}>Support</a></li>
       </ul>
     </div>
     <div>
-      <p class="text-sm font-bold uppercase tracking-[0.16em] text-white">Quick Contact</p>
+      <p class="text-sm font-bold uppercase tracking-[0.16em] text-ink">Quick Contact</p>
       <p class="mt-4 text-[17px] font-bold text-orange">HVAC, Mechanical, DDC, and Building Automation</p>
       <p class="mt-2 text-[15px] leading-relaxed">If you have any questions or need help, feel free to contact our team.</p>
       <div class="mt-5 flex items-center gap-3">
-        <a href={PHONE.href} class="text-lg font-bold text-white hover:text-orange">{PHONE.label}</a>
-        <a href="https://www.linkedin.com/company/orravan-mechanical-inc." aria-label="Orravan Mechanical, Inc LinkedIn" class="grid size-9 place-items-center rounded-full bg-white/10 text-white transition hover:bg-orange">
+        <a href={PHONE.href} class="text-lg font-bold text-ink hover:text-orange">{PHONE.label}</a>
+        <a href="https://www.linkedin.com/company/orravan-mechanical-inc." aria-label="Orravan Mechanical, Inc LinkedIn" class="grid size-9 place-items-center rounded-full bg-ink text-white transition hover:bg-orange">
           <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.6 8.65 22 11 22 14v7h-4v-6.2c0-1.48-.03-3.38-2.06-3.38-2.06 0-2.38 1.6-2.38 3.27V21h-4V9Z"/></svg>
         </a>
       </div>
@@ -39,7 +39,7 @@ const year = 2026;
   </div>
 
   <div class="wrap relative pb-10">
-    <div class="grid overflow-hidden rounded-[var(--radius-card)] bg-white text-ink sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid overflow-hidden rounded-[var(--radius-card)] bg-white text-ink shadow-[var(--shadow-card)] ring-1 ring-line sm:grid-cols-2 lg:grid-cols-4">
       <div class="border-b border-line p-6 sm:border-r lg:border-b-0">
         <p class="text-[13px] font-semibold uppercase tracking-wider text-ink-soft">Call Us</p>
         <a href={PHONE.href} class="mt-1 block text-lg font-bold hover:text-orange">{PHONE.label}</a>
@@ -56,6 +56,6 @@ const year = 2026;
         <a href={url("/contact-us/")} class="btn-orange w-full">Schedule Consultation</a>
       </div>
     </div>
-    <p class="mt-8 text-center text-[13px] text-white/50">Copyright © {year} Orravan Mechanical, Inc. All Rights Reserved</p>
+    <p class="mt-8 text-center text-[13px] text-ink-soft/80">Copyright © {year} Orravan Mechanical, Inc. All Rights Reserved</p>
   </div>
 </footer>

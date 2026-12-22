@@ -1,5 +1,5 @@
 ---
-import { NAV, PHONE, url } from "../lib";
+import { NAV, PHONE, PORTAL, url } from "../lib";
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
 const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 ---
@@ -17,7 +17,7 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
     </div>
     <div class="flex items-center gap-4">
       <span class="hidden md:inline">License #: 1025455</span>
-      <a href={url("/request-quote/")} class="rounded-full bg-orange px-3.5 py-1 text-[12.5px] font-bold text-white transition hover:bg-orange-deep">Request Quote</a>
+      <a href={url("/request-quote/")} class="font-semibold text-white underline-offset-4 hover:text-orange hover:underline">Request Service</a>
     </div>
   </div>
 </div>
@@ -51,6 +51,7 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
             )}
           </li>
         ))}
+        <li class="ml-2"><a href={PORTAL} class="btn-orange px-5 py-2.5 text-[14px]">Service Portal</a></li>
       </ul>
     </nav>
 
@@ -72,7 +73,8 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
             </li>
           ))}
         </ul>
-        <a href={url("/request-quote/")} class="btn-orange mt-3 w-full">Request Quote</a>
+        <a href={PORTAL} class="btn-orange mt-3 w-full">Service Portal</a>
+        <a href={url("/request-quote/")} class="btn-ghost mt-2 w-full">Request Service</a>
       </nav>
     </details>
   </div>
