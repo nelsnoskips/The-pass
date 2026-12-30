@@ -111,24 +111,7 @@ function render(first){
 render(true)
 setInterval(()=>{if(!paused&&!reduced.matches&&!document.hidden){index++;render(false)}},6500)
 $('#pause').onclick=()=>{paused=!paused;$('.feed').classList.toggle('paused',paused);$('#pause').innerHTML=paused?`<svg class="i" aria-hidden="true"><use href="#play"/></svg>`:`<svg class="i" aria-hidden="true"><use href="#pause"/></svg>`;$('#pause').setAttribute('aria-label',paused?'Resume feed':'Pause feed')}
-// The brand mark as four solid columns, standing on the machine's top plate.
-// `up` holds each bar's growth from 0 to 1. Proportions follow the logo file (31 x 28).
-function levels(q,scale,cx,cy,a,pitch,phi,up){
- const c=Math.cos(phi),s=Math.sin(phi),u=a*.43/31,depth=5.5*u*.62
- q.save();q.setTransform(scale,0,0,scale,0,0)
- const at=(x,v,z=0)=>[cx+c*x-s*v,cy+(s*x+c*v)*pitch-z]
- const face=(pts,fill)=>{q.beginPath();pts.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.closePath();q.fillStyle=fill;q.fill();q.strokeStyle='#ffffffb0';q.lineWidth=.7;q.stroke()}
- for(let i=3;i>=0;i--){
-  const l=(i*8.5-15.5)*u,r=l+5.5*u,z=(14+i*14/3)*u*(.12+.88*up[i])
-  q.fillStyle='rgba(12,28,140,.28)';q.beginPath();[at(l,depth),at(r,depth),at(r+z*.34,depth+z*.3),at(l+z*.34,depth+z*.3)].forEach((p,n)=>n?q.lineTo(...p):q.moveTo(...p));q.fill()
-  const front=q.createLinearGradient(0,at(l,depth,z)[1],0,at(l,depth)[1]);front.addColorStop(0,'#fff');front.addColorStop(1,'#d5ddff')
-  face([at(l,-depth),at(l,depth),at(l,depth,z),at(l,-depth,z)],'#9fb0f6')
-  face([at(l,depth),at(r,depth),at(r,depth,z),at(l,depth,z)],front)
-  face([at(l,-depth,z),at(r,-depth,z),at(r,depth,z),at(l,depth,z)],'#fff')
- }
- q.restore()
-}
-// Hero animation: the original build, with the mark rising bar by bar after the light lands.
+// Hero animation: unchanged from the original build.
 ;(()=>{
 const machine=$('#machine'),screen=$('.theatre'),film=$('#engine'),ctx=film.getContext('2d'),spark=$('#spark')
 const tags=[...document.querySelectorAll('#legend span')],wins=[...document.querySelectorAll('.results span')]
@@ -142,6 +125,7 @@ const flat=matchMedia('(max-height:540px)')
 const ease=x=>clamp(x)**2*(3-2*clamp(x))
 const tau=2*Math.PI
 let w,h,dpr,prev=-1,raf=0,visible=false,chapter=-1
+const symbol=new Path2D('M0 14h5.5v14H0zM8.5 9.333H14V28H8.5zM17 4.667h5.5V28H17zM25.5 0H31v28h-5.5z')
 function resize(){
  w=film.clientWidth;h=film.clientHeight;dpr=Math.min(devicePixelRatio,2)
  film.width=w*dpr;film.height=h*dpr;prev=-1;draw()
@@ -253,7 +237,8 @@ function draw(){
    box(a*.62,a*.12,metal(a*.62,['#a3adbf','#fff','#909caf']),'white',1.5)
    box(a*.585,a*.105,metal(a*.6,['#788fff','#3d5afe','#1f36ca']),'#bfcaff',2)
    box(a*.55,a*.09,null,'#ffffff66',1)
-   levels(ctx,dpr,cx,y,a,pitch,-.4+theta*.05,[0,1,2,3].map(n=>.3+.7*f(.142+n*.022,.2+n*.022)))
+   ctx.save();ctx.rotate(-theta*.92);ctx.scale(a*.0098,a*.0098);ctx.translate(-15.5,-14)
+   ctx.fillStyle='white';ctx.fill(symbol);ctx.restore()
   }else{
    for(let n=0;n<4;n++){
     ctx.rotate(Math.PI*.5)
@@ -430,6 +415,7 @@ document.fonts.ready.then(layout)
 const box=$('.fly'),cv=$('.fly canvas'),g=cv.getContext('2d'),num=$('.fly .turn span')
 const chips=[...document.querySelectorAll('.stations span')],items=[...document.querySelectorAll('.turns li')]
 const tau=2*Math.PI,ease=x=>clamp(x)**2*(3-2*clamp(x)),LAYERS=4,CRUISE=.15
+const mark=new Path2D('M0 14h5.5v14H0zM8.5 9.333H14V28H8.5zM17 4.667h5.5V28H17zM25.5 0H31v28h-5.5z')
 const rand=n=>{const v=Math.sin(n*127.1+11.7)*43758.5453;return v-Math.floor(v)}
 const dots=Array.from({length:210},(_,i)=>({ring:i%3,a:Math.floor(i/3)/70*tau,off:rand(i)-.5,lift:rand(i+500)-.5,drift:rand(i+900)-.5,r:.9+rand(i+300)*1.3}))
 let w,h,d,R,cx,cy,turns=0,speed=CRUISE,visible=false,raf=0,last=0,active=-1,shown=-1,grab=null
@@ -451,7 +437,7 @@ function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,tau);g.fill(
 function glow(x,y,r,col){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,'rgba(61,90,254,0)');g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
 function metal(a,cols){const q=g.createLinearGradient(-a*.5,-a*.4,a*.5,a*.48);cols.forEach((c,i)=>q.addColorStop(i/(cols.length-1),c));return q}
 function slab(a,r,fill,stroke,width=1){g.beginPath();g.roundRect(-a/2,-a/2,a,a,r);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}}
-function plate(y,a,th,theta,kind,up){
+function plate(y,a,th,theta,kind){
  const c=Math.cos(theta),s=Math.sin(theta),r=a*.155
  const plane=v=>g.setTransform(d*c,d*s*pitch,-d*s,d*c*pitch,d*cx,d*v)
  plane(y)
@@ -469,7 +455,7 @@ function plate(y,a,th,theta,kind,up){
  if(kind==='cap'){
   slab(a*.62,a*.12,metal(a*.62,['#a3adbf','#fff','#909caf']),'white',1.5)
   slab(a*.585,a*.105,metal(a*.6,['#788fff','#3d5afe','#1f36ca']),'#bfcaff',2)
-  levels(g,d,cx,y,a,pitch,-.36,up)
+  g.rotate(-theta);g.scale(a*.0098,a*.0098);g.translate(-15.5,-14);g.fillStyle='white';g.fill(mark)
  }
  g.setTransform(d,0,0,d,0,0)
 }
@@ -522,7 +508,7 @@ function paint(){
  })
  y-=step
  const landing=grown.find(k=>k>0&&k<1)||0
- plate(y-Math.sin(landing*Math.PI)*R*.2,a*.93,th,theta+wob(20,.6),'cap',grown.map(k=>.12+.88*k))
+ plate(y-Math.sin(landing*Math.PI)*R*.2,a*.93,th,theta+wob(20,.6),'cap')
  if(landing)glow(cx,y,R*1.1,'rgba(120,176,255,'+.55*Math.sin(landing*Math.PI)+')')
  if(station===1||station===2)pulse()
  cloud(true);comet(true)
