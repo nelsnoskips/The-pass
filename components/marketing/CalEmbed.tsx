@@ -7,7 +7,7 @@ const CAL_LINK = "the-pass-team-ht7tto/book";
 
 /**
  * Cal.com inline embed. Keeping the booking flow on madisonfour.com is
- * what lets analytics and ad platforms attribute a booked First Look to
+ * what lets analytics and ad platforms attribute a booked call to
  * the visit that caused it; the old /book redirect handed visitors off
  * before any measurement could see them. Falls back to a plain link if
  * the embed script cannot load.
@@ -57,10 +57,10 @@ export function CalEmbed() {
     });
     w.Cal.ns.book("ui", {
       cssVarsPerTheme: {
-        light: { "cal-brand": "#4B1719" },
-        dark: { "cal-brand": "#B79A68" },
+        light: { "cal-brand": "#3D5AFE" },
+        dark: { "cal-brand": "#3D5AFE" },
       },
-      hideEventTypeDetails: false,
+      hideEventTypeDetails: true,
     });
     // A completed booking is the site's primary conversion.
     w.Cal.ns.book("on", {
@@ -83,14 +83,14 @@ export function CalEmbed() {
         Calendar not loading?{" "}
         <a
           href={`https://cal.com/${CAL_LINK}`}
-          className="text-[#4B1719] underline underline-offset-2"
+          className="text-[#3D5AFE] underline underline-offset-2"
         >
           Open the booking page directly
         </a>{" "}
         or email{" "}
         <a
           href="mailto:hello@madisonfour.com"
-          className="text-[#4B1719] underline underline-offset-2"
+          className="text-[#3D5AFE] underline underline-offset-2"
         >
           hello@madisonfour.com
         </a>

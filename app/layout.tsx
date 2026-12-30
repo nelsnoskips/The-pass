@@ -39,33 +39,24 @@ const GA_ENABLED = process.env.NODE_ENV === "production" && GA_ID.length > 0;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://madisonfour.com"),
-  title: "The Pass by Madison Four | Restaurant Websites, Crafted.",
+  title: "Madison 4 | AI systems for consumer brands",
   description:
-    "The Pass by Madison Four builds custom restaurant websites across the United States — engineered for search, AI answers, and turning lookers into guests.",
+    "AI systems for consumer brands. Operations, marketing and sales in one system that sells.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "The Pass by Madison Four",
-    description: "Restaurant websites, crafted.",
+    title: "Madison 4",
+    description: "AI systems for consumer brands.",
     type: "website",
     url: "https://madisonfour.com",
-    siteName: "Madison Four",
-    images: [
-      {
-        url: "/images/og-card.jpg",
-        width: 1200,
-        height: 630,
-        alt: "The Pass by Madison Four — restaurant websites, crafted.",
-      },
-    ],
+    siteName: "Madison 4",
+    images: [{ url: "/m4/og.jpg", width: 1200, height: 630, alt: "Madison 4: AI systems for consumer brands." }],
   },
-  /* Without this block X falls back to a small thumbnail, which for a
-     studio is the difference between a link that looks like work and a
-     link that looks like a URL. */
+  /* Without this block X falls back to a small thumbnail. */
   twitter: {
     card: "summary_large_image",
-    title: "The Pass by Madison Four",
-    description: "Restaurant websites, crafted.",
-    images: ["/images/og-card.jpg"],
+    title: "Madison 4",
+    description: "AI systems for consumer brands.",
+    images: ["/m4/og.jpg"],
   },
 };
 
