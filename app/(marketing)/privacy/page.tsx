@@ -47,6 +47,42 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
+      <LegalSection heading="Photo requests">
+        <p>
+          When you use our photo request page, we receive the products, links,
+          notes and number of photos you submit. If you add pictures or
+          screenshots, Claude, an AI service from Anthropic, uses them to
+          describe the style you want. We don&rsquo;t save those pictures. We do
+          save the request, which can include a short description of the style.
+          We use it only to plan and produce your photos.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="Pinterest">
+        <p>
+          If you share a Pinterest link or screenshots, we use them only as a
+          style reference. We never ask for your Pinterest password.
+        </p>
+        <p>
+          If we offer a Pinterest connection and you choose to use it, you sign
+          in on Pinterest and approve read-only access to your boards and Pins.
+          We show you the board you choose and, when you ask, send selected Pin
+          images to Anthropic to describe their style. We don&rsquo;t store your
+          Pins, images or board details. We keep Pinterest&rsquo;s access token
+          encrypted, only for your session, and delete it when you disconnect or
+          the session ends.
+        </p>
+        <p>
+          We don&rsquo;t sell Pinterest data, use it for advertising, or use it
+          to train AI models. You can disconnect at any time in the app or in
+          your Pinterest settings. To have related information deleted, email{" "}
+          <a className="text-[#3D5AFE] underline" href="mailto:hello@madisonfour.com">
+            hello@madisonfour.com
+          </a>
+          . We complete these requests within 30 days.
+        </p>
+      </LegalSection>
+
       <LegalSection heading="How we use it">
         <p>
           To respond to your inquiry, provide and improve our services,
@@ -59,8 +95,10 @@ export default function PrivacyPage() {
       <LegalSection heading="Service providers">
         <p>
           We rely on a small set of processors to run our business: Netlify
-          (website hosting and form handling), Cal.com (scheduling), and Google
-          (email, calendar, and site analytics).
+          (website hosting and form handling), Cal.com (scheduling), Google
+          (email, calendar, and site analytics), Anthropic (AI processing and
+          photo request storage), Higgsfield (AI image generation) and GitHub
+          (project files and requests).
           Each processes data on our behalf under its own security and privacy
           commitments.
         </p>
