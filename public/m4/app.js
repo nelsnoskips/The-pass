@@ -12,7 +12,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 ;(()=>{
 // The Cal.com event visitors book. This is the existing 15-minute event.
 // Swap in the systems audit event ("team/event-name") once it exists.
-const CAL_LINK='the-pass-team-ht7tto/book'
+const CAL_LINK='madisonfour/book'
 const dialog=$('dialog'),form=$('form')
 const live=/^(www\.)?madisonfour\.com$/.test(location.hostname)
 if(live){
