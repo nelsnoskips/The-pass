@@ -13,7 +13,7 @@ export const json = (body: unknown, status = 200) =>
 export async function withPinterest(run: (token: string) => Promise<Response>): Promise<Response> {
   if (!(await getSessionEmail())) return json({ error: "studio" }, 401);
   const c = config();
-  const token = c && unseal((await cookies()).get(TOKEN_COOKIE)?.value, c.secret);
+  const token = c && unseal("session", (await cookies()).get(TOKEN_COOKIE)?.value, c.secret)?.token;
   if (!token) return json({ error: "signed_out" }, 401);
   try {
     return await run(token);

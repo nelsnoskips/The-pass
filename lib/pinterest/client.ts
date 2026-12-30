@@ -13,7 +13,7 @@ const API = "https://api.pinterest.com/v5";
 export const TOKEN_COOKIE = "m4-pin";
 export const STATE_COOKIE = "m4-pin-state";
 const SCOPES = "boards:read,pins:read";
-const SESSION_HOURS = 8;
+export const SESSION_SECONDS = 8 * 3600;
 
 const env = (k: string) => process.env[k]?.trim() || undefined;
 
@@ -51,22 +51,24 @@ export function authorizeUrl(c: Config, state: string) {
 // The key comes from the app secret, so changing the secret signs everyone out.
 const key = (secret: string) => createHash("sha256").update(`m4-pinterest-session:${secret}`).digest();
 
-export function seal(token: string, seconds: number, secret: string) {
-  const exp = Date.now() + Math.min(seconds, SESSION_HOURS * 3600) * 1000;
+/** What a sealed value is for. One kind can never be opened as another. */
+type Kind = "session" | "connect" | "code" | "access";
+
+export function seal(kind: Kind, data: Record<string, string>, seconds: number, secret: string) {
   const iv = randomBytes(12);
-  const c = createCipheriv("aes-256-gcm", key(secret), iv);
-  const body = Buffer.concat([c.update(JSON.stringify({ token, exp }), "utf8"), c.final()]);
+  const c = createCipheriv("aes-256-gcm", key(secret), iv).setAAD(Buffer.from(kind));
+  const body = Buffer.concat([c.update(JSON.stringify({ data, exp: Date.now() + seconds * 1000 }), "utf8"), c.final()]);
   return Buffer.concat([iv, c.getAuthTag(), body]).toString("base64url");
 }
 
-export function unseal(value: string | undefined, secret: string): string | null {
+export function unseal(kind: Kind, value: string | undefined, secret: string): Record<string, string> | null {
   if (!value) return null;
   try {
     const b = Buffer.from(value, "base64url");
-    const d = createDecipheriv("aes-256-gcm", key(secret), b.subarray(0, 12), { authTagLength: 16 });
+    const d = createDecipheriv("aes-256-gcm", key(secret), b.subarray(0, 12), { authTagLength: 16 }).setAAD(Buffer.from(kind));
     d.setAuthTag(b.subarray(12, 28));
-    const { token, exp } = JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString("utf8"));
-    return typeof token === "string" && exp > Date.now() ? token : null;
+    const { data, exp } = JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString("utf8"));
+    return exp > Date.now() ? data : null;
   } catch {
     return null;
   }

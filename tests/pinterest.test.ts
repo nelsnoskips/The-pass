@@ -13,15 +13,16 @@ describe("pinterest", () => {
   });
 
   it("encrypts the token and rejects tampering, another key and expiry", () => {
-    const v = seal("tok_abc", 3600, c.secret);
+    const v = seal("session", { token: "tok_abc" }, 3600, c.secret);
     expect(Buffer.from(v, "base64url").toString("latin1")).not.toContain("tok_abc");
-    expect(unseal(v, c.secret)).toBe("tok_abc");
-    expect(unseal(v, "other")).toBeNull();
+    expect(unseal("session", v, c.secret)).toEqual({ token: "tok_abc" });
+    expect(unseal("access", v, c.secret)).toBeNull();
+    expect(unseal("session", v, "other")).toBeNull();
     const bad = Buffer.from(v, "base64url");
     bad[bad.length - 1] ^= 1;
-    expect(unseal(bad.toString("base64url"), c.secret)).toBeNull();
-    expect(unseal(seal("tok_abc", -1, c.secret), c.secret)).toBeNull();
-    expect(unseal("junk", c.secret)).toBeNull();
+    expect(unseal("session", bad.toString("base64url"), c.secret)).toBeNull();
+    expect(unseal("session", seal("session", { token: "tok_abc" }, -1, c.secret), c.secret)).toBeNull();
+    expect(unseal("session", "junk", c.secret)).toBeNull();
   });
 
   it("only accepts images on Pinterest's image host", () => {
