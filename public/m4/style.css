@@ -256,10 +256,15 @@ dialog label{display:block;text-align:left;font-size:14px;line-height:20px;font-
 .person{text-align:left}.person img{display:block;width:200px;height:200px;object-fit:cover;border-radius:16px}
 .person h3{margin-top:24px}.person p{margin:12px 0 0;font-size:16px;line-height:25px}
 .agency{display:flex;align-items:center;justify-content:space-between;gap:32px;text-align:left;margin-top:48px;padding:28px 32px;background:#fff;border:1px solid var(--line);border-radius:16px}.agency p{margin:8px 0 0;font-size:16px;line-height:25px}.agency .btn{flex:none}
+.wheel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;margin-top:56px;text-align:left}.wheel>svg{width:100%;height:auto;max-width:440px;margin:auto;overflow:visible}
+.wheel .track{fill:none;stroke:var(--line);stroke-width:2}.wheel .arc{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round}.wheel .lead{fill:var(--blue)}.wheel .spin{transform-origin:200px 200px;animation:wheel 12s linear infinite}@keyframes wheel{to{transform:rotate(360deg)}}
+.wheel .stops circle{fill:#fff;stroke:var(--line);stroke-width:1.5}.wheel text{text-anchor:middle;dominant-baseline:central;fill:var(--ink);font-size:17px;font-weight:600}.wheel .hub{font-size:22px}
+.wheel ol{list-style:none;counter-reset:w;margin:0;padding:0}.wheel li{border:0;counter-increment:w;position:relative;padding:0 0 28px 44px}.wheel li:last-child{padding-bottom:0}.wheel li:before{content:counter(w);position:absolute;left:0;top:1px;font-size:18px;font-weight:600;color:var(--blue)}.wheel li h3{color:var(--ink)}.wheel li p{margin:6px 0 0;font-size:16px;line-height:25px}
+@media(prefers-reduced-motion:reduce){.wheel .spin{animation:none}}
 @media(max-width:940px){.teams{grid-template-columns:1fr;gap:28px}.teams>div{grid-template-columns:1fr 1fr;grid-template-rows:auto}.teams>div>.label{grid-column:1/-1}}
 @media(max-width:740px){
 .hero{margin-top:36px}.hero h1{font-size:40px}.byline{margin-top:22px;font-size:13px;line-height:18px;max-width:340px}
-.teams>div,.two{grid-template-columns:1fr}.agency{flex-direction:column;align-items:flex-start;gap:20px;padding:24px}
+.teams>div,.two{grid-template-columns:1fr}.wheel{grid-template-columns:1fr;gap:40px}.wheel>svg{max-width:300px}.agency{flex-direction:column;align-items:flex-start;gap:20px;padding:24px}
 #how{padding:26px 14px 22px;margin-top:36px}.circuit{height:390px}#storyCopy{font-size:15px;line-height:22px;min-height:44px}
 dialog{padding:36px 20px 22px}dialog.wide{padding-inline:8px}
 }
