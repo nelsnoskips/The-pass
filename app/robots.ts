@@ -23,6 +23,8 @@ export default function robots(): MetadataRoute.Robots {
           "/api/",
           "/auth/",
           "/pinterest",
+          "/oauth/",
+          "/mcp",
         ],
       },
     ],

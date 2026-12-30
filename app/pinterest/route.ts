@@ -10,5 +10,5 @@ export async function GET() {
   if (!(await getSessionEmail())) redirect("/studio/login");
   const c = config();
   if (!c) return pinterestPage("setup");
-  return pinterestPage(unseal((await cookies()).get(TOKEN_COOKIE)?.value, c.secret) ? "connected" : "ready");
+  return pinterestPage(unseal("session", (await cookies()).get(TOKEN_COOKIE)?.value, c.secret) ? "connected" : "ready");
 }

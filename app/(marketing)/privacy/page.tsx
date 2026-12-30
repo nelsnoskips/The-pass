@@ -80,6 +80,13 @@ export default function PrivacyPage() {
           the session ends.
         </p>
         <p>
+          If you connect Pinterest through Claude instead, Claude holds that
+          access in encrypted form for up to 30 days, and we keep no copy. The
+          Pins Claude looks at become part of your own Claude conversation,
+          under your Claude account&rsquo;s settings. To end access, remove the
+          connector in Claude and remove Madison 4 in your Pinterest settings.
+        </p>
+        <p>
           We don&rsquo;t sell Pinterest data, use it for advertising, or use it
           to train AI models. You can disconnect at any time in the app or in
           your Pinterest settings. To have related information deleted, email{" "}

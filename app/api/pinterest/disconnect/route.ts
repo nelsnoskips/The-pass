@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function POST() {
   const c = config();
   const jar = await cookies();
-  const token = c && unseal(jar.get(TOKEN_COOKIE)?.value, c.secret);
+  const token = c && unseal("session", jar.get(TOKEN_COOKIE)?.value, c.secret)?.token;
   jar.delete(TOKEN_COOKIE);
   const revoked = !!token && (await revoke(c, token).then(() => true, () => false));
   return json({ revoked });
