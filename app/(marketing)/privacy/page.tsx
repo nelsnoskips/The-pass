@@ -50,8 +50,8 @@ export default function PrivacyPage() {
       <LegalSection heading="Photo requests">
         <p>
           When you use our photo request page, we receive the products, colours,
-          links, notes, number of photos and any ideas you approve. We also see
-          the name on your Claude account. If you add pictures or
+          links, notes, number of photos and any ideas you approve. Each
+          request is linked to your Claude account. If you add pictures or
           screenshots, Claude, an AI service from Anthropic, uses them to
           describe the style you want. We don&rsquo;t save those pictures. We do
           save the request, which can include a short description of the style.
