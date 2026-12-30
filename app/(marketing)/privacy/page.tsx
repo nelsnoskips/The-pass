@@ -49,8 +49,9 @@ export default function PrivacyPage() {
 
       <LegalSection heading="Photo requests">
         <p>
-          When you use our photo request page, we receive the products, links,
-          notes and number of photos you submit. If you add pictures or
+          When you use our photo request page, we receive the products, colours,
+          links, notes, number of photos and any ideas you approve. We also see
+          the name on your Claude account. If you add pictures or
           screenshots, Claude, an AI service from Anthropic, uses them to
           describe the style you want. We don&rsquo;t save those pictures. We do
           save the request, which can include a short description of the style.
@@ -62,6 +63,12 @@ export default function PrivacyPage() {
         <p>
           If you share a Pinterest link or screenshots, we use them only as a
           style reference. We never ask for your Pinterest password.
+        </p>
+        <p>
+          If you ask Claude to look through a board in your own browser, it is
+          told only to look, and not to save, download or change anything. We
+          don&rsquo;t keep its notes, apart from the short style description
+          that can be part of your request.
         </p>
         <p>
           If we offer a Pinterest connection and you choose to use it, you sign
