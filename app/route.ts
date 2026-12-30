@@ -10,6 +10,24 @@ import { join } from "node:path";
  */
 export const dynamic = "force-static";
 
+/** FAQ structured data, built from the visible FAQ so the two always match. */
+function faqJsonLd(page: string): string {
+  const items = [
+    ...page.matchAll(
+      /<details name="faq"><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g,
+    ),
+  ];
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(([, name, text]) => ({
+      "@type": "Question",
+      name,
+      acceptedAnswer: { "@type": "Answer", text },
+    })),
+  });
+}
+
 export async function GET() {
   const read = (path: string) => readFile(join(process.cwd(), path), "utf8");
   const [page, css] = await Promise.all([
@@ -17,10 +35,16 @@ export async function GET() {
     read("public/m4/style.css"),
   ]);
   // Inlined so the page never renders, or measures itself, without styles.
-  const html = page.replace(
-    '<link rel="stylesheet" href="/m4/style.css">',
-    () => `<style>${css}</style>`,
-  );
+  const html = page
+    .replace(
+      '<link rel="stylesheet" href="/m4/style.css">',
+      () => `<style>${css}</style>`,
+    )
+    .replace(
+      "</head>",
+      () =>
+        `<script type="application/ld+json">${faqJsonLd(page)}</script>\n</head>`,
+    );
   return new Response(html, {
     headers: { "Content-Type": "text/html; charset=utf-8" },
   });
