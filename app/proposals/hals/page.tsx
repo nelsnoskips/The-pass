@@ -173,7 +173,7 @@ export default function HalsProposalPage() {
             Reply to this quote
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </a>
-          <a className="orv-btn orv-ghost" href="https://cal.com/the-pass-team-ht7tto/book" target="_blank" rel="noopener">
+          <a className="orv-btn orv-ghost" href="https://cal.com/madisonfour/book" target="_blank" rel="noopener">
             Or book a call
           </a>
         </div>

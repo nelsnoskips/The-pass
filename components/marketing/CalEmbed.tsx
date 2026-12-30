@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 
-const CAL_LINK = "the-pass-team-ht7tto/book";
+const CAL_LINK = "madisonfour/book";
 
 /**
  * Cal.com inline embed. Keeping the booking flow on madisonfour.com is
