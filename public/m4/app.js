@@ -116,9 +116,9 @@ $('#pause').onclick=()=>{paused=!paused;$('.feed').classList.toggle('paused',pau
 const machine=$('#machine'),screen=$('.theatre'),film=$('#engine'),ctx=film.getContext('2d'),spark=$('#spark')
 const tags=[...document.querySelectorAll('#legend span')],wins=[...document.querySelectorAll('.results span')]
 const titles=[
- ['Before you <em>log in.</em>','Orders came in overnight. Customers wrote in. Campaigns kept running.'],
- ['The pieces <em>connect.</em>','Your agents bring sales, ad spend and customer questions together.'],
- ['Work moves <em>forward.</em>','Sales gets the new leads. Support gets replies ready to review.'],
+ ['Wake up to <em>new sales.</em>','Orders came in overnight. Customers wrote in. Campaigns kept running.'],
+ ['The pieces <em>connect.</em>','Operations, marketing and sales share what they know.'],
+ ['Work moves <em>forward.</em>','Sales gets the new leads. Marketing gets the stock warning before the ad runs.'],
  ['Start the day <em>ahead.</em>','Walk into your first meeting ready to make decisions. Everyone already has the numbers.']
 ]
 const flat=matchMedia('(max-height:540px)')

@@ -14,4 +14,4 @@ SET UP
 ADOPT
 [ ] Train the team on a real task, including error recovery.
 [ ] Review output quality and usage costs each week.
-[ ] Compare time saved and correction rates after 30 days.
+[ ] Compare time saved and correction rates after 30 days and again after 60.
