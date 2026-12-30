@@ -250,10 +250,10 @@ dialog{border-radius:20px;padding:40px 32px 28px;width:460px;max-height:calc(100
 dialog.wide{width:1000px;max-width:min(1000px,96%)}dialog h3{font-size:26px}
 dialog label{display:block;text-align:left;font-size:14px;line-height:20px;font-weight:550;margin-top:18px}dialog label input,dialog label textarea{margin-top:6px;font:16px/24px Geist,sans-serif;border-color:#c9c7c0;color:var(--ink);background:#fff}
 .trap{position:absolute;left:-9999px}#cal{min-height:520px;margin-top:16px}#close{padding:10px;top:10px;right:12px}
-.faces{display:flex;flex:none}.mono{display:grid;place-items:center;font:italic 400 24px/1 Serif,serif;color:var(--blue);background:#e6eaff}
-.byline .mono{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);margin-left:-12px}
+.faces{display:flex;flex:none}
+.faces img+img{margin-left:-12px}
 .founders{max-width:960px}.founders>h2{margin-bottom:22px}.founders .grid{margin-top:48px;gap:40px}
-.person{text-align:left}.person img,.person>.mono{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:16px}.person>.mono{display:grid;font-size:120px}
+.person{text-align:left}.person img{display:block;width:200px;height:200px;object-fit:cover;border-radius:16px}
 .person h3{margin-top:24px}.person p{margin:12px 0 0;font-size:16px;line-height:25px}
 .agency{display:flex;align-items:center;justify-content:space-between;gap:32px;text-align:left;margin-top:48px;padding:28px 32px;background:#fff;border:1px solid var(--line);border-radius:16px}.agency p{margin:8px 0 0;font-size:16px;line-height:25px}.agency .btn{flex:none}
 @media(max-width:940px){.teams{grid-template-columns:1fr;gap:28px}.teams>div{grid-template-columns:1fr 1fr;grid-template-rows:auto}.teams>div>.label{grid-column:1/-1}}
