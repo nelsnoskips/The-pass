@@ -1,7 +1,7 @@
 import { LegalPage, LegalSection } from "@/components/marketing/LegalPage";
 
 export const metadata = {
-  title: "Privacy Policy | Madison Four",
+  title: "Privacy Policy | Madison 4",
   description: "How Madison Four collects, uses, and protects your information.",
   alternates: { canonical: "/privacy" },
 };
@@ -11,11 +11,11 @@ export default function PrivacyPage() {
     <LegalPage label="Legal" title="Privacy Policy" updated="December 30, 2026">
       <LegalSection heading="Who we are">
         <p>
-          Madison Four (&ldquo;we,&rdquo; &ldquo;us&rdquo;) builds
-          websites for restaurants and sets up AI agents for consumer brands. This policy describes how we handle information
+          Madison Four (&ldquo;we,&rdquo; &ldquo;us&rdquo;) sets up
+          AI systems for consumer brands and builds websites. This policy describes how we handle information
           collected through madisonfour.com and in the course of providing our
           services. Questions are welcome at{" "}
-          <a className="text-[#4B1719] underline" href="mailto:hello@madisonfour.com">
+          <a className="text-[#3D5AFE] underline" href="mailto:hello@madisonfour.com">
             hello@madisonfour.com
           </a>
           .
@@ -24,8 +24,8 @@ export default function PrivacyPage() {
 
       <LegalSection heading="What we collect">
         <p>
-          <strong>Consultation requests.</strong> When you submit the form on
-          this site, we receive the details you provide: your name, restaurant,
+          <strong>Consultation requests.</strong> When you send us a request
+          form, we receive the details you provide: your name, business,
           number of locations, email address, and message.
         </p>
         <p>
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
       <LegalSection heading="Cookies">
         <p>
           The public site uses no advertising or cross-site tracking cookies.
-          The client platform (The Pass) uses functional cookies strictly to
+          Our client platform uses functional cookies strictly to
           operate the product, such as keeping you signed in.
         </p>
       </LegalSection>
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
           you and meet our obligations, then delete it. You may request a copy
           of the personal information we hold about you, or ask us to correct
           or delete it, by emailing{" "}
-          <a className="text-[#4B1719] underline" href="mailto:hello@madisonfour.com">
+          <a className="text-[#3D5AFE] underline" href="mailto:hello@madisonfour.com">
             hello@madisonfour.com
           </a>
           . We respond to every request.

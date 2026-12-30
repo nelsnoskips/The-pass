@@ -43,6 +43,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The Pass, its sales pages, its concept rooms and an old quote are
+      // retired. Temporary redirects, so bringing one back is one deletion.
+      ...[
+        "/the-pass", "/switch", "/brief", "/vs/:path*", "/work/:path*",
+        "/serein/:path*", "/house-issue/:path*", "/feedback/:path*", "/blue/:path*",
+        "/proposals/hals",
+      ].map((source) => ({ source, destination: "/", permanent: false })),
       // /book is now a real page with the scheduler embedded on-domain,
       // so the old external redirect is gone — printed links still work.
       {

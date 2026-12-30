@@ -1,5 +1,4 @@
-import { MarketingHeader } from "@/components/marketing/MarketingHeader";
-import { MarketingFooter } from "@/components/marketing/MarketingFooter";
+import { SiteFooter, SiteHeader } from "@/components/marketing/SiteShell";
 import { ScrollMotion } from "@/components/marketing/ScrollMotion";
 
 export default function MarketingLayout({
@@ -22,10 +21,10 @@ export default function MarketingLayout({
       >
         Skip to content
       </a>
-      <MarketingHeader />
+      <SiteHeader />
       <ScrollMotion />
       <main id="main-content">{children}</main>
-      <MarketingFooter />
+      <SiteFooter />
     </div>
   );
 }
