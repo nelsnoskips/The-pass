@@ -7,6 +7,87 @@ function menu(open){$('#nav').classList.toggle('open',open);$('#menu').setAttrib
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'))
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+// Booking. Runs before the animations so nothing below can block it.
+// Save the request, then show the live calendar.
+;(()=>{
+// The Cal.com event visitors book. This is the existing 15-minute event.
+// Swap in the systems audit event ("team/event-name") once it exists.
+const CAL_LINK='the-pass-team-ht7tto/book'
+const dialog=$('dialog'),form=$('form')
+const live=/^(www\.)?madisonfour\.com$/.test(location.hostname)
+if(live){
+ window.dataLayer=window.dataLayer||[]
+ window.gtag=function(){dataLayer.push(arguments)}
+ gtag('js',new Date());gtag('config','G-FCXWZB4R7M')
+ const tag=document.createElement('script');tag.async=true
+ tag.src='https://www.googletagmanager.com/gtag/js?id=G-FCXWZB4R7M';document.head.append(tag)
+}
+const track=(name,method)=>{if(live)gtag('event',name,{method})}
+function show(id){
+ for(const step of ['ask','pick','done'])$('#'+step).hidden=step!==id
+ dialog.classList.toggle('wide',id==='pick')
+ dialog.setAttribute('aria-labelledby',{ask:'bookTitle',pick:'pickTitle',done:'doneTitle'}[id])
+ dialog.scrollTop=0
+ if(id!=='ask')$('#'+id+' h3').focus()
+}
+document.querySelectorAll('.book').forEach(a=>a.onclick=e=>{
+ e.preventDefault();menu(false);show('ask');dialog.showModal();form.elements.email.focus()
+})
+$('#close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+
+// Cal.com's loader: queues calls until embed.js arrives.
+function loadCal(){
+ if(window.Cal)return
+ const queue=(api,args)=>api.q.push(args)
+ const Cal=window.Cal=function(){
+  const args=arguments
+  if(!Cal.loaded){
+   Cal.ns={};Cal.q=Cal.q||[]
+   document.head.appendChild(document.createElement('script')).src='https://app.cal.com/embed/embed.js'
+   Cal.loaded=true
+  }
+  if(args[0]==='init'){
+   const api=function(){queue(api,arguments)},ns=args[1]
+   api.q=api.q||[]
+   if(typeof ns==='string'){Cal.ns[ns]=Cal.ns[ns]||api;queue(Cal.ns[ns],args);queue(Cal,['initNamespace',ns])}
+   else queue(Cal,args)
+   return
+  }
+  queue(Cal,args)
+ }
+ Cal('init','audit',{origin:'https://app.cal.com'})
+ Cal.ns.audit('ui',{theme:'light',cssVarsPerTheme:{light:{'cal-brand':'#3d5afe'},dark:{'cal-brand':'#3d5afe'}},hideEventTypeDetails:true})
+ Cal.ns.audit('on',{action:'bookingSuccessful',callback:()=>{track('generate_lead','systems_audit_booking');show('done')}})
+}
+function calendar(email,workflow){
+ const notes='Systems audit request\n\nWhat took too long or nearly slipped through?\n'+workflow
+ $('#calLink').href='https://cal.com/'+CAL_LINK+'?'+new URLSearchParams({email,notes})
+ $('#cal').replaceChildren()
+ loadCal()
+ Cal.ns.audit('inline',{elementOrSelector:'#cal',calLink:CAL_LINK,config:{layout:'month_view',theme:'light',email,notes}})
+}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const data=new FormData(form),button=form.querySelector('.btn')
+ button.disabled=true
+ let saved=false
+ try{
+  const res=await fetch('/__forms.html',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()})
+  saved=res.ok
+ }catch{}
+ button.disabled=false
+ if(saved)track('audit_request','systems_audit_form')
+ // Never promise a reply to a note that wasn't saved: the booking carries it instead.
+ $('#pickNote').textContent=saved
+  ?'We have your note and will reply within one business day. Pick a time now to skip the wait.'
+  :'Pick a time to send your request. Your note goes with the booking.'
+ show('pick')
+ calendar(data.get('email'),data.get('workflow'))
+}
+if(location.hash==='#book'){show('ask');dialog.showModal()}
+})()
+
 for(let i=0;i<46;i++){
  const t=i/45
  $('#wave').insertAdjacentHTML('beforeend','<path d="M-10 '+(94+238*t)+' C 170 '+(40+408*t)+' 213 '+(462-382*t)+' 466 '+(336-74*t)+' S 900 440 1090 '+(230+60*t)+' S 1300 '+(4+384*t)+' 1470 '+(160+132*t)+'"/>')
@@ -325,84 +406,4 @@ new ResizeObserver(layout).observe(canvas)
 reduced.addEventListener('change',()=>{cancelAnimationFrame(tween);paint(1)})
 layout()
 document.fonts.ready.then(layout)
-})()
-
-// Booking: save the request, then show the live calendar.
-;(()=>{
-// The Cal.com event visitors book. This is the existing 15-minute event.
-// Swap in the systems audit event ("team/event-name") once it exists.
-const CAL_LINK='the-pass-team-ht7tto/book'
-const dialog=$('dialog'),form=$('form')
-const live=/^(www\.)?madisonfour\.com$/.test(location.hostname)
-if(live){
- window.dataLayer=window.dataLayer||[]
- window.gtag=function(){dataLayer.push(arguments)}
- gtag('js',new Date());gtag('config','G-FCXWZB4R7M')
- const tag=document.createElement('script');tag.async=true
- tag.src='https://www.googletagmanager.com/gtag/js?id=G-FCXWZB4R7M';document.head.append(tag)
-}
-const track=(name,method)=>{if(live)gtag('event',name,{method})}
-function show(id){
- for(const step of ['ask','pick','done'])$('#'+step).hidden=step!==id
- dialog.classList.toggle('wide',id==='pick')
- dialog.setAttribute('aria-labelledby',{ask:'bookTitle',pick:'pickTitle',done:'doneTitle'}[id])
- dialog.scrollTop=0
- if(id!=='ask')$('#'+id+' h3').focus()
-}
-document.querySelectorAll('.book').forEach(a=>a.onclick=e=>{
- e.preventDefault();menu(false);show('ask');dialog.showModal();form.elements.email.focus()
-})
-$('#close').onclick=()=>dialog.close()
-dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
-
-// Cal.com's loader: queues calls until embed.js arrives.
-function loadCal(){
- if(window.Cal)return
- const queue=(api,args)=>api.q.push(args)
- const Cal=window.Cal=function(){
-  const args=arguments
-  if(!Cal.loaded){
-   Cal.ns={};Cal.q=Cal.q||[]
-   document.head.appendChild(document.createElement('script')).src='https://app.cal.com/embed/embed.js'
-   Cal.loaded=true
-  }
-  if(args[0]==='init'){
-   const api=function(){queue(api,arguments)},ns=args[1]
-   api.q=api.q||[]
-   if(typeof ns==='string'){Cal.ns[ns]=Cal.ns[ns]||api;queue(Cal.ns[ns],args);queue(Cal,['initNamespace',ns])}
-   else queue(Cal,args)
-   return
-  }
-  queue(Cal,args)
- }
- Cal('init','audit',{origin:'https://app.cal.com'})
- Cal.ns.audit('ui',{theme:'light',cssVarsPerTheme:{light:{'cal-brand':'#3d5afe'},dark:{'cal-brand':'#3d5afe'}},hideEventTypeDetails:true})
- Cal.ns.audit('on',{action:'bookingSuccessful',callback:()=>{track('generate_lead','systems_audit_booking');show('done')}})
-}
-function calendar(email,workflow){
- const notes='Systems audit request\n\nWhat took too long or nearly slipped through?\n'+workflow
- $('#calLink').href='https://cal.com/'+CAL_LINK+'?'+new URLSearchParams({email,notes})
- $('#cal').replaceChildren()
- loadCal()
- Cal.ns.audit('inline',{elementOrSelector:'#cal',calLink:CAL_LINK,config:{layout:'month_view',theme:'light',email,notes}})
-}
-form.onsubmit=async e=>{
- e.preventDefault()
- const data=new FormData(form),button=form.querySelector('.btn')
- button.disabled=true
- let saved=false
- try{
-  const res=await fetch('/__forms.html',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()})
-  saved=res.ok
- }catch{}
- button.disabled=false
- if(saved)track('audit_request','systems_audit_form')
- // Never promise a reply to a note that wasn't saved: the booking carries it instead.
- $('#pickNote').textContent=saved
-  ?'We have your note and will reply within one business day. Pick a time now to skip the wait.'
-  :'Pick a time to send your request. Your note goes with the booking.'
- show('pick')
- calendar(data.get('email'),data.get('workflow'))
-}
-if(location.hash==='#book'){show('ask');dialog.showModal()}
 })()

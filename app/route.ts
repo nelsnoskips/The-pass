@@ -11,7 +11,16 @@ import { join } from "node:path";
 export const dynamic = "force-static";
 
 export async function GET() {
-  const html = await readFile(join(process.cwd(), "app/m4-home.html"), "utf8");
+  const read = (path: string) => readFile(join(process.cwd(), path), "utf8");
+  const [page, css] = await Promise.all([
+    read("app/m4-home.html"),
+    read("public/m4/style.css"),
+  ]);
+  // Inlined so the page never renders, or measures itself, without styles.
+  const html = page.replace(
+    '<link rel="stylesheet" href="/m4/style.css">',
+    () => `<style>${css}</style>`,
+  );
   return new Response(html, {
     headers: { "Content-Type": "text/html; charset=utf-8" },
   });
