@@ -13,6 +13,7 @@
     "invoice": "node scripts/invoice.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@next/third-parties": "^16.3.1",
     "clsx": "^2.1.1",
     "lenis": "^1.3.26",
