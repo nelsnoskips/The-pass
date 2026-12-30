@@ -1,0 +1,17 @@
+MADISON 4    /    AI AGENT SETUP CHECKLIST
+
+AUDIT
+[ ] Pick one recurring task. Record time spent and the desired outcome.
+[ ] List source tools, account owners and sensitive fields.
+[ ] Collect three representative examples and one exception.
+
+SET UP
+[ ] Connect only the accounts and permissions required.
+[ ] Define when to stop and ask for human approval.
+[ ] Test against the examples before enabling write access.
+[ ] Document the owner, logs, alert route and shutdown steps.
+
+ADOPT
+[ ] Train the team on a real task, including error recovery.
+[ ] Review output quality and usage costs each week.
+[ ] Compare time saved and correction rates after 30 days and again after 60.

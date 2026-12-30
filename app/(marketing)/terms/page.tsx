@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage label="Legal" title="Terms of Service" updated="August 15, 2026">
+    <LegalPage label="Legal" title="Terms of Service" updated="December 30, 2026">
       <LegalSection heading="Agreement">
         <p>
           These terms govern your use of madisonfour.com and, where applicable,
@@ -22,7 +22,8 @@ export default function TermsPage() {
       <LegalSection heading="Our services">
         <p>
           Madison Four designs and builds websites and digital experiences for
-          restaurants, including search visibility work and client reporting.
+          restaurants, including search visibility work and client reporting,
+          and sets up AI agents for consumer brands.
           Descriptions on this site are general; the scope of any engagement
           is defined in its written agreement.
         </p>

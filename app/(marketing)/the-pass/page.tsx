@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/marketing/Hero";
 import { Disciplines } from "@/components/marketing/Disciplines";
 import { DigitalExperiences } from "@/components/marketing/DigitalExperiences";
@@ -8,7 +9,30 @@ import { PassStory } from "@/components/marketing/PassStory";
 import { Consultation } from "@/components/marketing/Consultation";
 import { FAQS } from "@/lib/faq";
 
-export default function HomePage() {
+// The rest of the metadata is inherited from the root layout, which still
+// describes The Pass. Only the address changed.
+const URL = "https://madisonfour.com/the-pass";
+
+export const metadata: Metadata = {
+  alternates: { canonical: URL },
+  openGraph: {
+    title: "The Pass by Madison Four",
+    description: "Restaurant websites, crafted.",
+    type: "website",
+    url: URL,
+    siteName: "Madison Four",
+    images: [
+      {
+        url: "/images/og-card.jpg",
+        width: 1200,
+        height: 630,
+        alt: "The Pass by Madison Four — restaurant websites, crafted.",
+      },
+    ],
+  },
+};
+
+export default function ThePassPage() {
   return (
     <>
       <Hero />
@@ -129,7 +153,7 @@ export default function HomePage() {
             areaServed: { "@type": "Country", name: "United States" },
             availableChannel: {
               "@type": "ServiceChannel",
-              serviceUrl: "https://madisonfour.com/#consultation",
+              serviceUrl: "https://madisonfour.com/the-pass#consultation",
             },
             audience: {
               "@type": "BusinessAudience",

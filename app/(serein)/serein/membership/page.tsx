@@ -327,7 +327,7 @@ export default function MembershipPage() {
           <p className="srn-label text-[#E9E5DB]/45">Santa Barbara, California</p>
           <p className="text-[12.5px] text-[#E9E5DB]/55">
             A concept room by{" "}
-            <a href="/" className="border-b border-[#6E8CA6]/40 text-[#6E8CA6] transition-colors hover:border-[#6E8CA6]">
+            <a href="/the-pass" className="border-b border-[#6E8CA6]/40 text-[#6E8CA6] transition-colors hover:border-[#6E8CA6]">
               The Pass
             </a>
           </p>

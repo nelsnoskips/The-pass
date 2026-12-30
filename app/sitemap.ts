@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    { url: "https://madisonfour.com/the-pass", lastModified: built, changeFrequency: "monthly", priority: 0.9 },
     // The Test Kitchen case pages are the portfolio — indexable marketing
     // content, unlike the concept rooms themselves, which are noindex.
     // Driven from WORK so a new room lists itself.

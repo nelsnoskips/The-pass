@@ -68,7 +68,7 @@ export default async function WorkCasePage({
         </div>
         <div className="relative mx-auto max-w-[1200px] px-5 pb-20 pt-36 sm:px-8 sm:pt-40">
           <Link
-            href="/#work"
+            href="/the-pass#work"
             className="mk-label text-[#F1EDE5]/50 transition-colors hover:text-[#F1EDE5]"
           >
             ← The Test Kitchen
@@ -93,7 +93,7 @@ export default async function WorkCasePage({
               </span>
             </Link>
             <a
-              href="/#consultation"
+              href="/the-pass#consultation"
               className="mk-label py-4 text-[#F1EDE5]/65 transition-colors hover:text-[#F1EDE5]"
             >
               Build one for your room
@@ -203,7 +203,7 @@ export default async function WorkCasePage({
                 "@type": "BreadcrumbList",
                 itemListElement: [
                   { "@type": "ListItem", position: 1, name: "The Pass", item: "https://madisonfour.com" },
-                  { "@type": "ListItem", position: 2, name: "Selected Work", item: "https://madisonfour.com/#work" },
+                  { "@type": "ListItem", position: 2, name: "Selected Work", item: "https://madisonfour.com/the-pass#work" },
                   { "@type": "ListItem", position: 3, name: work.name },
                 ],
               },

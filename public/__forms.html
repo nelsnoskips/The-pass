@@ -11,6 +11,11 @@
       <input type="text" name="locations" />
       <textarea name="message"></textarea>
     </form>
+    <!-- Posted by the booking dialog in public/m4/app.js. -->
+    <form name="audit" netlify netlify-honeypot="bot-field" action="/" method="POST" hidden>
+      <input type="email" name="email" />
+      <textarea name="workflow"></textarea>
+    </form>
     <form name="brief" netlify netlify-honeypot="bot-field" action="/" method="POST" hidden>
       <input type="text" name="name" />
       <input type="text" name="company" />

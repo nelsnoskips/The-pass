@@ -107,7 +107,7 @@ export default function FeedbackLayout({
                   <p className="fbk-label text-[rgba(232,225,211,0.4)]">
                     A concept room by The Pass
                   </p>
-                  <Link href="/" className="fbk-link fbk-mono text-[12px]">
+                  <Link href="/the-pass" className="fbk-link fbk-mono text-[12px]">
                     madisonfour.com
                   </Link>
                 </div>

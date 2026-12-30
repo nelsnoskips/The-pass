@@ -467,7 +467,7 @@ export default function BluePage() {
 
           <div className="md:col-span-2 md:text-right">
             <p className="blu-label text-[#BEBAB2]">Site by</p>
-            <Link href="/" className="blu-label mt-6 inline-flex min-h-[38px] items-center">
+            <Link href="/the-pass" className="blu-label mt-6 inline-flex min-h-[38px] items-center">
               The Pass
             </Link>
           </div>

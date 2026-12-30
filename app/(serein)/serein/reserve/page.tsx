@@ -50,7 +50,7 @@ export default function ReservePage() {
           <p className="srn-label text-[#E9E5DB]/45">Santa Barbara, California</p>
           <p className="text-[12.5px] text-[#E9E5DB]/55">
             A concept room by{" "}
-            <a href="/" className="border-b border-[#C9884B]/40 text-[#C9884B] transition-colors hover:border-[#C9884B]">
+            <a href="/the-pass" className="border-b border-[#C9884B]/40 text-[#C9884B] transition-colors hover:border-[#C9884B]">
               The Pass
             </a>
           </p>
