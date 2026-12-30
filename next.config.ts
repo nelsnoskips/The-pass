@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return {
+      // The Madison 4 homepage is a self-contained static page in
+      // public/m4/. The Pass, which used to sit at /, is at /the-pass.
+      beforeFiles: [{ source: "/", destination: "/m4/index.html" }],
       afterFiles: [
         {
           // Client spec builds are static exports dropped into

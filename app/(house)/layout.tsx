@@ -73,7 +73,7 @@ export default function HouseLayout({
             <p className="hse-label text-[#14120F]/45">
               A concept room by The Pass
             </p>
-            <a href="/" className="hse-link text-[13px]">
+            <a href="/the-pass" className="hse-link text-[13px]">
               madisonfour.com
             </a>
           </div>

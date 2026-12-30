@@ -8,11 +8,11 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage label="Legal" title="Privacy Policy" updated="August 15, 2026">
+    <LegalPage label="Legal" title="Privacy Policy" updated="December 30, 2026">
       <LegalSection heading="Who we are">
         <p>
-          Madison Four (&ldquo;we,&rdquo; &ldquo;us&rdquo;) is a restaurant
-          growth agency. This policy describes how we handle information
+          Madison Four (&ldquo;we,&rdquo; &ldquo;us&rdquo;) builds
+          websites for restaurants and sets up AI agents for consumer brands. This policy describes how we handle information
           collected through madisonfour.com and in the course of providing our
           services. Questions are welcome at{" "}
           <a className="text-[#4B1719] underline" href="mailto:hello@madisonfour.com">
@@ -27,6 +27,12 @@ export default function PrivacyPage() {
           <strong>Consultation requests.</strong> When you submit the form on
           this site, we receive the details you provide: your name, restaurant,
           number of locations, email address, and message.
+        </p>
+        <p>
+          <strong>Systems audit requests.</strong> When you ask to book a
+          systems audit, we receive your work email and your description of
+          the task. If you pick a time, our scheduling provider also collects
+          your name and the time you chose.
         </p>
         <p>
           <strong>Correspondence.</strong> If you email us, we keep the
@@ -53,7 +59,8 @@ export default function PrivacyPage() {
       <LegalSection heading="Service providers">
         <p>
           We rely on a small set of processors to run our business: Netlify
-          (website hosting and form handling) and Google Workspace (email).
+          (website hosting and form handling), Cal.com (scheduling), and Google
+          (email, calendar, and site analytics).
           Each processes data on our behalf under its own security and privacy
           commitments.
         </p>

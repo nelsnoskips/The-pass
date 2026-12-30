@@ -124,7 +124,7 @@ export default async function ComparisonPage({
               </span>
             </Link>
             <a
-              href="/#work"
+              href="/the-pass#work"
               className="mk-label py-4 text-[#F1EDE5]/65 transition-colors hover:text-[#F1EDE5]"
             >
               See the work

@@ -503,7 +503,7 @@ export default function SereinPage() {
           <p className="text-[12.5px] text-[#E9E5DB]/55">
             A concept room by{" "}
             <a
-              href="/"
+              href="/the-pass"
               className="border-b border-[#C9884B]/40 text-[#C9884B] transition-colors hover:border-[#C9884B]"
             >
               The Pass
