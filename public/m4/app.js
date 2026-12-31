@@ -13,22 +13,25 @@ const box=$('#stack'),buttons=[...box.querySelectorAll('[data-group]')]
 const and=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l.at(-1)
 const on=g=>buttons.filter(b=>b.dataset.group===g&&b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.name)
 const line=(k,t)=>{const el=box.querySelector('[data-line='+k+']');if(el.textContent!==t)el.textContent=t}
+// These add to a group but can't stand alone in it.
+const extra=['Canva','Slack','Notion']
 function write(){
- const store=on('store'),ads=and(on('ads')),email=and(on('email')),report=on('report')
+ const store=on('store'),ads=and(on('ads').filter(n=>n!=='Canva')),email=and(on('email')),ops=on('ops'),report=on('report')
  const amazon=store.includes('Amazon'),own=store.filter(s=>s!=='Amazon')
  const pages=and([own.length&&and(own)+' product pages',amazon&&'Amazon listings'].filter(Boolean))
  line('store','Finds '+pages+' with plenty of visits and few orders, then drafts a better version.')
- line('ops','Checks '+and(store)+' stock against what’s live on '+ads+', and warns your team early.')
- line('ads','Compares '+ads+' spend with '+and(store)+' sales, then drafts new ads from what sold.')
+ const also=and([ops.includes('Gorgias')&&'drafts Gorgias replies',ops.includes('AfterShip')&&'flags late AfterShip deliveries',ops.includes('QuickBooks')&&'sorts QuickBooks costs'].filter(Boolean))
+ line('ops','Checks '+and([...store,...ops.filter(n=>n==='ShipBob')])+' stock against your live ads.'+(also?' Also '+also+'.':''))
+ line('ads','Matches '+ads+' to your '+and(store)+' orders, then drafts new ads '+(on('ads').includes('Canva')?'in Canva ':'')+'from what sold.')
  // Amazon doesn't pass shopper emails or carts to sellers for marketing.
- line('email',own.length?'Drafts '+email+' emails for abandoned '+(amazon?and(own)+' ':'')+'carts and repeat orders, using the exact product.':'Drafts '+email+' emails to your own list for launches and restocks. Amazon keeps its shoppers’ emails.')
- const ga=report.includes('Google Analytics'),other=report.includes('other')
- line('report','Every Monday, one report brings it together'+(ga?' with Google Analytics':'')+(other?(ga?', sent to':' in')+' the reporting tool you already use':'')+'.')
+ line('email',own.length?'Drafts '+email+' messages for abandoned '+(amazon?and(own)+' ':'')+'carts and repeat orders, using the exact product.':'Drafts '+email+' messages to your own list for launches and restocks. Amazon keeps its shoppers’ emails.')
+ const data=and(report.filter(n=>!extra.includes(n))),post=and(report.filter(n=>extra.includes(n)))
+ line('report','Every Monday, one report brings it together with '+data+(post?' and lands in '+post:'')+'.')
 }
 buttons.forEach(b=>b.onclick=()=>{
  const pressed=b.getAttribute('aria-pressed')==='true'
- // Keep at least one tool in each group.
- if(pressed&&on(b.dataset.group).length===1)return
+ // Keep at least one main tool in every group but operations.
+ if(pressed&&b.dataset.group!=='ops'&&!extra.includes(b.dataset.name)&&on(b.dataset.group).filter(n=>!extra.includes(n)).length===1)return
  b.setAttribute('aria-pressed',String(!pressed));write()
 })
 })()
