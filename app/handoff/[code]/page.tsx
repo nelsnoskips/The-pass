@@ -1,52 +1,18 @@
-import { createHash } from "node:crypto";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { hostOf, loadHandoff } from "@/lib/handoff";
 import { CopyLine } from "./CopyLine";
 import "./handoff.css";
 
 /**
  * A private page that hands a client their finished system: download it,
- * give it to Claude, connect.
- *
- * This repo is public, so nothing here names a client. Each handoff has its
- * own private file host, and the code in the URL says which one. Only codes
- * whose fingerprint is listed below open, so nobody can point this page at a
- * host of their own and have it speak for Madison 4.
- *
- * To add a client: put handoff.json and the files on the host, then add the
- * output of: printf 'the-code' | sha256sum
+ * give it to Claude, connect. lib/handoff.ts says which codes open.
  */
-const CODES = new Set([
-  "4abf700ec1ea1eee517208d8a7c89abcff48d9cc288adceea9c2e5596248e54e",
-]);
-
-type Handoff = {
-  title: string;
-  accent: string;
-  intro: string;
-  download: { heading: string; note: string; label: string; file: string };
-  say: string;
-  connect: { heading: string; note: string; label: string; href: string };
-  extra: { lead: string; label: string; file: string };
-  picture: { file: string; alt: string };
-};
-
-const hostOf = (code: string) => `https://${code}.higgsfield.app`;
-
-async function load(code: string): Promise<Handoff | null> {
-  if (!/^[a-z0-9-]{8,60}$/.test(code)) return null;
-  if (!CODES.has(createHash("sha256").update(code).digest("hex"))) return null;
-  const res = await fetch(`${hostOf(code)}/handoff.json`, { next: { revalidate: 300 } });
-  // Throwing, not a 404: a slow host is not a wrong link.
-  if (!res.ok) throw new Error(`Handoff host answered ${res.status}`);
-  return res.json();
-}
-
 type Props = { params: Promise<{ code: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
-  const h = await load(code);
+  const h = await loadHandoff(code);
   if (!h) return { title: "Madison 4", robots: { index: false, follow: false } };
   const title = `${h.title} | Madison 4`;
   const images = [`${hostOf(code)}/${h.picture.file}`];
@@ -62,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HandoffPage({ params }: Props) {
   const { code } = await params;
-  const h = await load(code);
+  const h = await loadHandoff(code);
   if (!h) notFound();
   const at = (file: string) => `${hostOf(code)}/${file}`;
 
