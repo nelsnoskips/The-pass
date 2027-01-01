@@ -42,3 +42,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .qa/
+
+# Orravan live-site refresh (Astro source; built copy lives in public/orravan-refresh)
+/orravan-refresh/node_modules
+/orravan-refresh/dist
+/orravan-refresh/.astro
